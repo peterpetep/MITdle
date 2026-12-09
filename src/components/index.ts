@@ -13,3 +13,4 @@ export * from './PreviewRoute';
 export * from './format';
 export * from './IntroModal';
 export * from './BadgeReveal';
+export * from './useCountUp';

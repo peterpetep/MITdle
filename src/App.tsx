@@ -125,6 +125,7 @@ function Game() {
       <ResultScreen
         view={mode.view}
         shareText={shareText}
+        animateEp={mode.animate}
         onNewDay={() => {
           setHomeKey((k) => k + 1);
           showInitial(data);
