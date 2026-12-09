@@ -42,10 +42,13 @@ body { font-family: var(--font-ui); background: var(--site-bg); color: var(--pro
 .reveal-stagger > div > * { animation: 0.5s ease-out both fade-in-up; }
 .reveal-stagger > div > :nth-child(1) { animation: none; }
 .reveal-stagger > div > :nth-child(2), .reveal-stagger > div > :nth-child(3), .reveal-stagger > div > :nth-child(4) { animation-delay: 0.3s; }
-.reveal-stagger > div > :nth-child(5) { animation-delay: 1.2s; }
-.reveal-stagger > div > :nth-child(6) { animation-delay: 1.5s; }
-.reveal-stagger > div > :nth-child(7) { animation-delay: 1.8s; }
-.reveal-stagger > div > :nth-child(8) { animation-delay: 2.6s; }
-.reveal-stagger > div > :nth-child(9) { animation-delay: 3s; }
-.reveal-stagger > div > :nth-child(n+10) { animation-delay: 3.2s; }
+.reveal-stagger > div > :nth-child(5) { animation-delay: 0.6s; }
+.reveal-stagger > div > :nth-child(6) { animation-delay: 0.9s; }
+.reveal-stagger > div > :nth-child(7) { animation-delay: 1.2s; }
+.reveal-stagger > div > :nth-child(8) { animation-delay: 1.5s; }
+.reveal-stagger > div > :nth-child(9) { animation-delay: 1.8s; }
+.reveal-stagger > div > :nth-child(n+10) { animation-delay: 2s; }
 @media (prefers-reduced-motion: reduce) { .reveal-stagger > div > * { animation: none !important; } }
+@keyframes badge-pop { 0% { opacity: 0; transform: translateY(-10px) scale(0.92); } 60% { opacity: 1; transform: scale(1.03); } 100% { transform: none; } }
+.badge-pop { animation: 0.45s cubic-bezier(.2,.8,.3,1.2) both badge-pop; }
+@media (prefers-reduced-motion: reduce) { .badge-pop { animation: none; } }
