@@ -1,1 +1,91 @@
-/* §7.4 keyframes — Agent owning reveal fills this in. */
+/* §7.4 Animations — owned by Agent D. */
+
+@property --cta-ring-a { syntax: "<color>"; inherits: false; initial-value: #ec4899; }
+@property --cta-ring-b { syntax: "<color>"; inherits: false; initial-value: #a855f7; }
+
+.roll-button-charged {
+  background: linear-gradient(var(--black), var(--black)) padding-box,
+              linear-gradient(100deg, var(--cta-ring-a), var(--cta-ring-b)) border-box;
+  border: 2px solid #0000;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--cta-ring-a) 32%, transparent),
+              0 0 36px color-mix(in srgb, var(--cta-ring-b) 15%, transparent);
+  animation: 14s linear infinite cta-rarity-cycle, 2.8s ease-in-out infinite cta-breathe;
+}
+.roll-button-charged:hover:not(:disabled) {
+  box-shadow: 0 0 22px color-mix(in srgb, var(--cta-ring-a) 48%, transparent),
+              0 0 52px color-mix(in srgb, var(--cta-ring-b) 26%, transparent);
+  animation: 14s linear infinite cta-rarity-cycle;
+}
+.roll-button-charged:disabled { animation-play-state: paused, paused; }
+
+@keyframes cta-rarity-cycle {
+  0%, 100% { --cta-ring-a: #ec4899; --cta-ring-b: #a855f7; }
+  20% { --cta-ring-a: #a855f7; --cta-ring-b: #3b82f6; }
+  40% { --cta-ring-a: #3b82f6; --cta-ring-b: #10b981; }
+  60% { --cta-ring-a: #10b981; --cta-ring-b: #f97316; }
+  80% { --cta-ring-a: #f97316; --cta-ring-b: #ec4899; }
+}
+/* Empty like RNGdle's; the breathing scale is driven by GSAP in RollButton. */
+@keyframes cta-breathe { }
+
+@keyframes float-up-fade { 0% { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-20px); } }
+.animate-float-up-fade { animation: 1.5s ease-out forwards float-up-fade; }
+
+/* Errors */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+.animate-shake { animation: 0.4s ease-in-out shake; }
+
+/* Shimmering tier text (uncommon and up) */
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.animate-shimmer {
+  background-image: linear-gradient(110deg, currentColor 40%, rgba(255, 255, 255, 0.85) 50%, currentColor 60%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: 3s linear infinite shimmer;
+}
+
+/* Mythic holographic overlay: place inside a relative, overflow-hidden card */
+@keyframes holographic-shift {
+  0% { background-position: 0% 50%; opacity: 0.6; }
+  50% { background-position: 100% 50%; opacity: 0.8; }
+  100% { background-position: 0% 50%; opacity: 0.6; }
+}
+.holographic-overlay {
+  position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(115deg, rgba(244, 114, 182, 0.25), rgba(168, 85, 247, 0.2), rgba(34, 211, 238, 0.25), rgba(250, 204, 21, 0.2), rgba(244, 114, 182, 0.25));
+  background-size: 300% 300%;
+  mix-blend-mode: soft-light;
+  animation: 6s ease-in-out infinite holographic-shift;
+}
+
+/* Finale glow: box-shadow pulse when the tier lands. Set --finale-glow per tier. */
+@keyframes finale-glow {
+  0% { box-shadow: 0 0 0 0 transparent; }
+  35% { box-shadow: var(--finale-glow); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.animate-finale-glow { animation: 1.6s ease-out finale-glow; }
+.finale-trash { --finale-glow: 0 0 20px 8px rgba(251, 191, 36, 0.45); }
+.finale-common { --finale-glow: 0 0 20px 8px rgba(156, 163, 175, 0.35); }
+.finale-uncommon { --finale-glow: 0 0 22px 10px rgba(16, 185, 129, 0.4); }
+.finale-rare { --finale-glow: 0 0 22px 10px rgba(59, 130, 246, 0.4); }
+.finale-epic { --finale-glow: 0 0 25px 12px rgba(168, 85, 247, 0.4); }
+.finale-anomaly { --finale-glow: 0 0 25px 12px rgba(249, 115, 22, 0.45); }
+.finale-mythic { --finale-glow: 0 0 30px 14px rgba(236, 72, 153, 0.4), 0 0 45px 20px rgba(168, 85, 247, 0.2); }
+
+/* Fade helpers for the home → reveal transition */
+@keyframes fade-in-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.animate-fade-in-up { animation: 0.5s ease-out both fade-in-up; }
+
+@media (prefers-reduced-motion: reduce) {
+  .roll-button-charged, .animate-shimmer, .holographic-overlay,
+  .animate-finale-glow, .animate-shake, .animate-fade-in-up, .animate-float-up-fade { animation: none !important; }
+}
