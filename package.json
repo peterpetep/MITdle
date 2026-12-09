@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "scrape": "tsx scripts/scrape-catalog.ts",
+    "scrape": "NODE_USE_ENV_PROXY=1 tsx scripts/scrape-catalog.ts",
     "fetch:hydrant": "tsx scripts/fetch-hydrant.ts",
     "build:data": "tsx scripts/build-data.ts",
     "report": "tsx scripts/report.ts"
@@ -29,6 +29,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "cheerio": "^1.2.0",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
