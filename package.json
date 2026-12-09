@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "scrape": "NODE_USE_ENV_PROXY=1 tsx scripts/scrape-catalog.ts",
-    "fetch:hydrant": "tsx scripts/fetch-hydrant.ts",
+    "fetch:hydrant": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-hydrant.ts",
     "build:data": "tsx scripts/build-data.ts",
     "report": "tsx scripts/report.ts"
   },

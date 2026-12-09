@@ -5,6 +5,7 @@ import { PercentileLabel } from './PercentileLabel';
 import { RankLine } from './RankLine';
 import { EpPill } from './EpPill';
 import { ShareButton } from './ShareButton';
+import { HydrantButton } from './HydrantButton';
 import { Countdown } from './Countdown';
 import { BadgeBreakdown } from './BadgeBreakdown';
 import { fmtInt } from './format';
@@ -65,6 +66,7 @@ export function ResultScreen({ view, shareText, onNewDay, animateEp = false }: R
       {/* 7. share + countdown */}
       <div className="mt-6 flex items-center gap-3">
         <ShareButton text={shareText} />
+        <HydrantButton id={cls.id} aliases={cls.al} />
         <div className="flex items-center gap-2">
           <span className={META_LABEL}>Next roll in</span>
           <Countdown msUntilNext={msUntilNext} onZero={onNewDay} className="text-sm" />
