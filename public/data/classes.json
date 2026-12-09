@@ -1,0 +1,184 @@
+[
+ {
+  "id": "15.S12",
+  "al": [],
+  "d": "15",
+  "t": "Special Studies in Management",
+  "x": "Individual study or research under faculty supervision; topics arranged.",
+  "b": [
+   "DEPT_15",
+   "UNITS_ARRANGED",
+   "REPEATABLE",
+   "LEVEL_G"
+  ],
+  "s": [
+   "DEPT_15",
+   "UNITS_ARRANGED",
+   "REPEATABLE",
+   "LEVEL_G"
+  ],
+  "f": {
+   "dept": "15",
+   "level": "G",
+   "terms": "Fall, Spring",
+   "units": "Arranged",
+   "prereq": "Permission"
+  },
+  "ep": 2263,
+  "pc": 0.4,
+  "bp": 0.6,
+  "rk": 5150,
+  "tr": "trash"
+ },
+ {
+  "id": "6.1210",
+  "al": [],
+  "d": "6",
+  "t": "Introduction to Algorithms",
+  "x": "Introduction to mathematical modeling of computational problems, as well as common algorithms…",
+  "b": [
+   "INTRO",
+   "DEPT_6",
+   "TERMS_BOTH",
+   "LEVEL_U",
+   "UNITS_STANDARD"
+  ],
+  "s": [
+   "INTRO",
+   "DEPT_6",
+   "TERMS_BOTH",
+   "LEVEL_U",
+   "UNITS_STANDARD"
+  ],
+  "f": {
+   "dept": "6",
+   "level": "U",
+   "terms": "Fall, Spring",
+   "units": "5-0-7",
+   "prereq": "6.1200, 6.100A",
+   "title": "Introduction"
+  },
+  "ep": 4231,
+  "pc": 31.2,
+  "bp": 32.0,
+  "rk": 3520,
+  "tr": "common"
+ },
+ {
+  "id": "21M.030",
+  "al": [],
+  "d": "21M",
+  "t": "Introduction to Music",
+  "x": "Introduces Western music: listening, history, and how music works across eras…",
+  "b": [
+   "DEPT_21M",
+   "INTRO",
+   "HASS_A",
+   "TERMS_BOTH",
+   "OPEN_DOOR",
+   "LEVEL_U",
+   "UNITS_STANDARD"
+  ],
+  "s": [
+   "DEPT_21M",
+   "INTRO",
+   "HASS_A",
+   "TERMS_BOTH",
+   "OPEN_DOOR",
+   "LEVEL_U",
+   "UNITS_STANDARD"
+  ],
+  "f": {
+   "dept": "21M",
+   "level": "U",
+   "terms": "Fall, Spring",
+   "units": "3-0-9",
+   "hass": "HASS-A",
+   "prereq": "None",
+   "title": "Introduction"
+  },
+  "ep": 7531,
+  "pc": 86.4,
+  "bp": 86.9,
+  "rk": 690,
+  "tr": "rare"
+ },
+ {
+  "id": "18.701",
+  "al": [
+   "18.7010"
+  ],
+  "d": "18",
+  "t": "Algebra I",
+  "x": "Groups, vector spaces, linear transformations, symmetry groups, bilinear forms, linear groups.",
+  "b": [
+   "PREREQ_CHAIN",
+   "CI_H",
+   "DEPT_18",
+   "TERMS_FALL",
+   "LEVEL_U",
+   "UNITS_STANDARD"
+  ],
+  "s": [
+   "PREREQ_CHAIN",
+   "CI_H",
+   "DEPT_18",
+   "TERMS_FALL",
+   "LEVEL_U",
+   "UNITS_STANDARD"
+  ],
+  "f": {
+   "dept": "18",
+   "level": "U",
+   "terms": "Fall",
+   "units": "3-0-9",
+   "ci": "CI-H",
+   "prereq": "18.100A, 18.06, 18.700, 18.03"
+  },
+  "ep": 12515,
+  "pc": 96.1,
+  "bp": 96.2,
+  "rk": 198,
+  "tr": "epic"
+ },
+ {
+  "id": "8.01",
+  "al": [],
+  "d": "8",
+  "t": "Physics I",
+  "x": "Introduces classical mechanics: space and time, straight-line kinematics, motion in a plane, forces…",
+  "b": [
+   "NUMBER_ONE",
+   "GIR",
+   "DEPT_8",
+   "CLASSIC",
+   "TERMS_BOTH",
+   "OPEN_DOOR",
+   "LEVEL_U",
+   "UNITS_STANDARD"
+  ],
+  "s": [
+   "NUMBER_ONE",
+   "GIR",
+   "DEPT_8",
+   "CLASSIC",
+   "TERMS_BOTH",
+   "OPEN_DOOR",
+   "LEVEL_U",
+   "UNITS_STANDARD"
+  ],
+  "f": {
+   "dept": "8",
+   "level": "U",
+   "terms": "Fall, Spring",
+   "units": "3-2-7",
+   "gir": "PHYS I",
+   "prereq": "None"
+  },
+  "ep": 76087,
+  "pc": 99.96,
+  "bp": 99.98,
+  "rk": 2,
+  "tr": "mythic"
+ }
+]

@@ -1,0 +1,35 @@
+:root {
+  --black:#0a0a0a; --white:#fafafa; --concrete:#404040;
+  --site-bg:var(--white); --surface:#fff; --surface-dim:#f9fafb; --surface-raised:#f3f4f6;
+  --outline:#e5e7eb; --outline-subtle:color-mix(in srgb, var(--outline) 50%, transparent);
+  --outline-strong:#9ca3af; --outline-mid:#d1d5db;
+  --prose:#111827; --prose-2:#4b5563; --prose-3:#9ca3af; --prose-body:#374151; --muted:#6b7280;
+  --ep-text:oklch(55.5% .163 48.998); --ep-surface:oklch(98.7% .022 95.277); --ep-outline:oklch(92.4% .12 95.746);
+  --tier-trash:oklch(42.1% .095 57.708); --tier-common:oklch(44.6% .03 256.802);
+  --tier-uncommon:oklch(52.7% .154 150.069); --tier-rare:oklch(48.8% .243 264.376);
+  --tier-epic:oklch(49.6% .265 301.924); --tier-anomaly:oklch(55.3% .195 38.402);
+  --tier-mythic:oklch(50.5% .213 27.518);
+  --btn-primary-from:oklch(27.8% .033 256.848); --btn-primary-to:oklch(21% .034 264.665);
+  --status-success-text:oklch(52.7% .154 150.069); --status-danger-text:oklch(50.5% .213 27.518);
+  --font-ui:"Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono:"Space Mono", ui-monospace, monospace; --font-roll:var(--font-mono);
+  --type-meta-size:.75rem; --type-meta-leading:1rem;
+  --type-ui-size:.875rem; --type-ui-leading:1.25rem;
+  --type-body-size:1rem; --type-body-leading:1.5rem;
+  --type-section-size:1.5rem; --type-section-leading:2rem;
+  --type-page-size:2rem; --type-page-leading:2.5rem;
+  --type-label-tracking:.04em; --type-iconic-tracking:.1em;
+  --space-page-gutter:1rem; --space-heading-content:.5rem; --space-major-section:2.5rem;
+}
+@media (min-width:40rem){ :root{ --space-page-gutter:1.5rem; --space-major-section:3rem; } }
+.dark {
+  --site-bg:oklch(17.8% .014 295); --surface:oklch(25.7% .014 295);
+  --surface-dim:oklch(21.6% .014 295); --surface-raised:oklch(31.1% .014 295);
+  --outline:oklch(39.5% .014 295); --outline-strong:oklch(49.9% .014 295); --outline-mid:oklch(43.8% .014 295);
+  --prose:#f0f0f0; --prose-2:#c4c4c4; --prose-3:#9a9a9a; --prose-body:#c4c4c4; --muted:#9a9a9a;
+  --ep-text:oklch(82.8% .189 84.429); --ep-surface:oklch(27.9% .077 45.635/.3); --ep-outline:oklch(47.3% .137 46.201/.5);
+  --tier-trash:oklch(87.9% .169 91.605); --tier-common:oklch(87.2% .01 258.338);
+  --tier-uncommon:oklch(76.5% .177 163.223); --tier-rare:oklch(70.7% .165 254.624);
+  --tier-epic:oklch(71.4% .203 305.504); --tier-anomaly:oklch(75% .183 55.934);
+  --tier-mythic:oklch(70.4% .191 22.216);
+}

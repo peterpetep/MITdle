@@ -1,0 +1,267 @@
+{
+ "generatedAt": "2026-12-09T00:00:00.000Z-FAKE",
+ "N": 5180,
+ "sources": {
+  "catalog": "2026-12-09",
+  "hydrant": null
+ },
+ "badges": [
+  {
+   "id": "DEPT_18",
+   "label": "Course 18",
+   "description": "Mathematics",
+   "emoji": "🧮",
+   "score": 1992,
+   "p": 0.050193,
+   "tier": "uncommon",
+   "contributor": "chars",
+   "family": "DEPT"
+  },
+  {
+   "id": "DEPT_6",
+   "label": "Course 6",
+   "description": "Electrical Engineering and Computer Science",
+   "emoji": "💻",
+   "score": 1133,
+   "p": 0.088224,
+   "tier": "uncommon",
+   "contributor": "chars",
+   "family": "DEPT"
+  },
+  {
+   "id": "DEPT_15",
+   "label": "Course 15",
+   "description": "Management",
+   "emoji": "💼",
+   "score": 1079,
+   "p": 0.092664,
+   "tier": "uncommon",
+   "contributor": "chars",
+   "family": "DEPT"
+  },
+  {
+   "id": "DEPT_21M",
+   "label": "21M",
+   "description": "Music and Theater Arts",
+   "emoji": "🎵",
+   "score": 2467,
+   "p": 0.040541,
+   "tier": "uncommon",
+   "contributor": "chars",
+   "family": "DEPT"
+  },
+  {
+   "id": "DEPT_8",
+   "label": "Course 8",
+   "description": "Physics",
+   "emoji": "⚛️",
+   "score": 2878,
+   "p": 0.034749,
+   "tier": "uncommon",
+   "contributor": "chars",
+   "family": "DEPT"
+  },
+  {
+   "id": "LEVEL_U",
+   "label": "Undergrad",
+   "description": "Undergraduate subject.",
+   "emoji": "🎒",
+   "score": 238,
+   "p": 0.420849,
+   "tier": "common",
+   "contributor": "fact",
+   "family": "LEVEL",
+   "factKey": "level"
+  },
+  {
+   "id": "LEVEL_G",
+   "label": "Graduate",
+   "description": "Graduate subject.",
+   "emoji": "🎓",
+   "score": 193,
+   "p": 0.519305,
+   "tier": "common",
+   "contributor": "fact",
+   "family": "LEVEL",
+   "factKey": "level"
+  },
+  {
+   "id": "TERMS_FALL",
+   "label": "Fall Only",
+   "description": "Offered in fall only.",
+   "emoji": "🍂",
+   "score": 345,
+   "p": 0.289575,
+   "tier": "common",
+   "contributor": "fact",
+   "family": "TERMS",
+   "factKey": "terms"
+  },
+  {
+   "id": "TERMS_BOTH",
+   "label": "Year-Round",
+   "description": "Offered fall and spring.",
+   "emoji": "🔁",
+   "score": 576,
+   "p": 0.173745,
+   "tier": "common",
+   "contributor": "fact",
+   "family": "TERMS",
+   "factKey": "terms"
+  },
+  {
+   "id": "UNITS_STANDARD",
+   "label": "Standard Issue",
+   "description": "Exactly 12 units.",
+   "emoji": "📦",
+   "score": 170,
+   "p": 0.588803,
+   "tier": "common",
+   "contributor": "fact",
+   "family": "UNITS",
+   "factKey": "units"
+  },
+  {
+   "id": "UNITS_ARRANGED",
+   "label": "Choose Your Own",
+   "description": "Units arranged.",
+   "emoji": "🎛️",
+   "score": 589,
+   "p": 0.169884,
+   "tier": "common",
+   "contributor": "fact",
+   "family": "UNITS",
+   "factKey": "units"
+  },
+  {
+   "id": "GIR",
+   "label": "GIR",
+   "description": "Satisfies a science core GIR.",
+   "emoji": "🏛️",
+   "score": 12950,
+   "p": 0.007722,
+   "tier": "epic",
+   "contributor": "fact",
+   "family": "GIR",
+   "factKey": "gir"
+  },
+  {
+   "id": "HASS_A",
+   "label": "HASS-A",
+   "description": "Satisfies HASS Arts.",
+   "emoji": "🎨",
+   "score": 1727,
+   "p": 0.057915,
+   "tier": "uncommon",
+   "contributor": "fact",
+   "family": "HASS",
+   "factKey": "hass"
+  },
+  {
+   "id": "CI_H",
+   "label": "CI-H",
+   "description": "Communication intensive in the humanities.",
+   "emoji": "✍️",
+   "score": 4317,
+   "p": 0.023166,
+   "tier": "rare",
+   "contributor": "fact",
+   "family": "CI",
+   "factKey": "ci"
+  },
+  {
+   "id": "PREREQ_CHAIN",
+   "label": "Prereq Chain",
+   "description": "Lists 4 or more prerequisite subjects.",
+   "emoji": "⛓️",
+   "score": 5453,
+   "p": 0.01834,
+   "tier": "rare",
+   "contributor": "fact",
+   "family": "PREREQ",
+   "factKey": "prereq"
+  },
+  {
+   "id": "OPEN_DOOR",
+   "label": "Open Door",
+   "description": "No prerequisites.",
+   "emoji": "🚪",
+   "score": 239,
+   "p": 0.418919,
+   "tier": "common",
+   "contributor": "fact",
+   "family": "PREREQ",
+   "factKey": "prereq"
+  },
+  {
+   "id": "NUMBER_ONE",
+   "label": "Number One",
+   "description": "Subject number ends in 1.",
+   "emoji": "🥇",
+   "score": 57556,
+   "p": 0.001737,
+   "tier": "anomaly",
+   "contributor": "chars"
+  },
+  {
+   "id": "CLASSIC",
+   "label": "Classic",
+   "description": "Two characters or fewer after the dot.",
+   "emoji": "✂️",
+   "score": 1480,
+   "p": 0.067568,
+   "tier": "uncommon",
+   "contributor": "chars",
+   "family": "NUMLEN"
+  },
+  {
+   "id": "PALINDROME",
+   "label": "Palindrome",
+   "description": "Digits read the same both ways.",
+   "emoji": "🪞",
+   "score": 3453,
+   "p": 0.028958,
+   "tier": "rare",
+   "contributor": "chars"
+  },
+  {
+   "id": "REPEATABLE",
+   "label": "Groundhog Day",
+   "description": "Can be repeated for credit.",
+   "emoji": "🔂",
+   "score": 402,
+   "p": 0.249035,
+   "tier": "common",
+   "contributor": "whole"
+  },
+  {
+   "id": "SEMINAR",
+   "label": "Seminar",
+   "description": "Title contains \"Seminar\".",
+   "emoji": "🗣️",
+   "score": 1992,
+   "p": 0.050193,
+   "tier": "uncommon",
+   "contributor": "fact",
+   "factKey": "title"
+  },
+  {
+   "id": "INTRO",
+   "label": "Baby Steps",
+   "description": "Title contains \"Introduction\".",
+   "emoji": "🐣",
+   "score": 2114,
+   "p": 0.047297,
+   "tier": "uncommon",
+   "contributor": "fact",
+   "factKey": "title"
+  }
+ ],
+ "deptNames": {
+  "18": "Mathematics",
+  "6": "Electrical Engineering and Computer Science",
+  "15": "Management",
+  "21M": "Music and Theater Arts",
+  "8": "Physics"
+ }
+}

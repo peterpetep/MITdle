@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./animations.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-site-bg: var(--site-bg);
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-raised: var(--surface-raised);
+  --color-outline: var(--outline);
+  --color-outline-subtle: var(--outline-subtle);
+  --color-outline-strong: var(--outline-strong);
+  --color-outline-mid: var(--outline-mid);
+  --color-prose: var(--prose);
+  --color-prose-2: var(--prose-2);
+  --color-prose-3: var(--prose-3);
+  --color-prose-body: var(--prose-body);
+  --color-muted: var(--muted);
+  --color-ep-text: var(--ep-text);
+  --color-ep-surface: var(--ep-surface);
+  --color-ep-outline: var(--ep-outline);
+  --font-ui: var(--font-ui);
+  --font-mono: var(--font-mono);
+  --font-sans: var(--font-ui);
+}
+
+@layer components {
+  .type-game-action { text-transform: uppercase; letter-spacing: var(--type-iconic-tracking); font-weight: 700; }
+  .type-display-name { text-transform: uppercase; letter-spacing: var(--type-label-tracking); font-weight: 700; }
+  .type-data { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .type-meta { font-size: var(--type-meta-size); line-height: var(--type-meta-leading); }
+  .type-section-title { font-weight: 700; font-size: var(--type-section-size); line-height: var(--type-section-leading); }
+  .type-page-title { font-weight: 700; font-size: var(--type-page-size); line-height: var(--type-page-leading); }
+}
+
+html, body, #root { height: 100%; }
+body { font-family: var(--font-ui); background: var(--site-bg); color: var(--prose); margin: 0; }
