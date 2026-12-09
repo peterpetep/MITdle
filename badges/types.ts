@@ -30,6 +30,7 @@ export interface MitClass {
 }
 
 export type Contributors =
+  /** indices count the id's characters excluding '.' (see charIndices). */
   | { type: 'chars'; indices: number[] }
   | { type: 'fact'; key: FactKey }
   | { type: 'whole' };
