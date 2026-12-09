@@ -88,7 +88,7 @@ export const STATIC_BADGES: BadgeDef[] = [
 export const NUMBER_BADGE_DEFS: BadgeDef[] = NUMBER_BADGES.map((n) => ({
   id: n.id, label: n.label, description: n.description, emoji: n.emoji, family: n.family, tests: n.tests,
   check: (c) => n.match(numParts(c.id)) !== null,
-  contributors: (c) => ({ type: 'chars', indices: n.match(numParts(c.id)) ?? [] }),
+  contributors: (c) => ({ type: 'chars', indices: charIndices(n.id, c.id) }),
 }));
 
 /** All badge definitions. Department badges are generated from the class list. */
@@ -96,9 +96,22 @@ export function badgeDefinitions(classes: MitClass[]): BadgeDef[] {
   return [...departmentBadges(classes), ...STATIC_BADGES, ...NUMBER_BADGE_DEFS, ...LORE_BADGES];
 }
 
-/** Highlighted id indices for a 'chars' badge (client-safe: needs only the id). */
+/**
+ * Converts indices into the raw id string (which include the '.') into chip
+ * indices: positions among the id's characters with every '.' removed, which is
+ * how the UI's ChipRow counts. E.g. in "20.005" raw index 3 (the first 0 after
+ * the dot) is chip index 2.
+ */
+export function toChipIndices(id: string, rawIndices: number[]): number[] {
+  return rawIndices.map((i) => i - [...id.slice(0, i)].filter((ch) => ch === '.').length);
+}
+
+/**
+ * Highlighted chip indices for a 'chars' badge (client-safe: needs only the id).
+ * Indices count the id's characters excluding '.', matching ChipRow.
+ */
 export function charIndices(badgeId: string, id: string): number[] {
-  if (badgeId.startsWith('DEPT_')) return deptIndices(id);
+  if (badgeId.startsWith('DEPT_')) return toChipIndices(id, deptIndices(id));
   const n = NUMBER_BADGES.find((b) => b.id === badgeId);
-  return n ? n.match(numParts(id)) ?? [] : [];
+  return n ? toChipIndices(id, n.match(numParts(id)) ?? []) : [];
 }
