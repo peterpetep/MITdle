@@ -1,3 +1,4 @@
+import { useEffect, useState, type ReactNode } from 'react';
 import type { RollView } from '../shared/types';
 import { NumberCard } from './NumberCard';
 import { TierPill } from './TierPill';
@@ -9,74 +10,114 @@ import { HydrantButton } from './HydrantButton';
 import { Countdown } from './Countdown';
 import { BadgeBreakdown } from './BadgeBreakdown';
 import { fmtInt } from './format';
-import { useCountUp } from './useCountUp';
-import { ROLL_REVEAL_TIMING } from '../game/timing';
+
+/**
+ * Reveal state (§6.3). Stages build the screen in place:
+ * 0 number + EP pill · 1 title + badges · 2 tier restyle + tier/percentile/rank · 3 lifetime EP · 4 share + countdown.
+ */
+export interface RevealState {
+  stage: number;
+  badgesShown: number;
+  ep: number;
+  lifetime: number;
+  /** +N float-ups above the EP pill: key → amount. */
+  floats: { key: number; amount: number }[];
+}
 
 export interface ResultScreenProps {
   view: RollView;
   shareText: string;
   onNewDay?: () => void;
-  /** Tick the EP figures up from zero (fresh roll). */
-  animateEp?: boolean;
+  /** When set, the screen is mid-reveal; omit for the static final screen. */
+  reveal?: RevealState;
 }
 
 const META_LABEL = 'type-meta uppercase tracking-[var(--type-label-tracking)] text-prose-3';
 
-/** Static result screen in §6.4 order. */
-export function ResultScreen({ view, shareText, onNewDay, animateEp = false }: ResultScreenProps) {
+/** Collapses to zero height when hidden and expands smoothly, so nothing below jumps. */
+function Section({ show, children, className = '' }: { show: boolean; children: ReactNode; className?: string }) {
+  // Clip only while collapsing/expanding, so glows aren't cut off once it has settled.
+  const [settled, setSettled] = useState(show);
+  useEffect(() => {
+    if (!show) return setSettled(false);
+    const t = setTimeout(() => setSettled(true), 650);
+    return () => clearTimeout(t);
+  }, [show]);
+  return (
+    <div className={`reveal-section w-full ${show ? 'is-shown' : ''}`} aria-hidden={!show}>
+      <div className={`min-h-0 ${settled ? 'overflow-visible' : 'overflow-hidden'}`}>
+        <div className={`flex flex-col items-center ${className}`}>{children}</div>
+      </div>
+    </div>
+  );
+}
+
+/** Result screen in §6.4 order; with `reveal` it builds itself up stage by stage. */
+export function ResultScreen({ view, shareText, onNewDay, reveal }: ResultScreenProps) {
   const { cls, meta, lifetimeEp, msUntilNext } = view;
-  const T = ROLL_REVEAL_TIMING;
-  const epShown = useCountUp(cls.ep, T.epTickUpDuration, { from: cls.ep, enabled: false });
-  const lifetimeShown = useCountUp(lifetimeEp, T.epTickUpDuration, {
-    from: Math.max(0, lifetimeEp - cls.ep),
-    delayMs: 1200,
-    enabled: animateEp,
-  });
+  const stage = reveal?.stage ?? 99;
+  const tierLanded = stage >= 2;
   return (
     <div className="mx-auto flex w-full max-w-md flex-col items-center px-[var(--space-page-gutter)] py-8 text-center">
-      {/* 1. number card */}
-      <NumberCard id={cls.id} tier={cls.tr} />
+      {/* 1. number card: neutral until the tier lands, then restyles with a glow pulse */}
+      <div className={reveal && tierLanded ? `animate-finale-glow finale-${cls.tr} rounded-xl` : 'rounded-xl'}>
+        <NumberCard id={cls.id} tier={tierLanded ? cls.tr : 'neutral'} />
+      </div>
 
       {/* 2. title, aliases, snippet */}
-      <h1 className="mt-5 text-lg font-semibold text-prose">{cls.t}</h1>
-      {cls.al.length > 0 && <div className="type-meta mt-0.5 text-prose-3">also {cls.al.join(', ')}</div>}
-      {cls.x && <p className="mt-2 max-w-sm font-mono text-sm text-prose-2">{cls.x}</p>}
+      <Section show={stage >= 1} className="pt-5">
+        <h1 className="text-lg font-semibold text-prose">{cls.t}</h1>
+        {cls.al.length > 0 && <div className="type-meta mt-0.5 text-prose-3">also {cls.al.join(', ')}</div>}
+        {cls.x && <p className="mt-2 max-w-sm font-mono text-sm text-prose-2">{cls.x}</p>}
+      </Section>
 
-      {/* 3. tier • percentile */}
-      <div className="mt-5 flex items-center gap-2">
-        <TierPill tier={cls.tr} />
-        <span className="text-prose-3" aria-hidden>
-          •
-        </span>
-        <PercentileLabel pc={cls.pc} bp={cls.bp} />
+      {/* 3–4. tier • percentile, rank */}
+      <Section show={tierLanded} className="pt-5">
+        <div className="flex items-center gap-2">
+          <TierPill tier={cls.tr} />
+          <span className="text-prose-3" aria-hidden>
+            •
+          </span>
+          <PercentileLabel pc={cls.pc} bp={cls.bp} />
+        </div>
+        <RankLine rank={cls.rk} N={meta.N} className="mt-2" />
+      </Section>
+
+      {/* 5. EP (counts up during the reveal) */}
+      <div className="relative mt-3">
+        <EpPill ep={reveal ? reveal.ep : cls.ep} variant={reveal && stage < 2 ? 'ep' : 'neutral'} className="transition-colors duration-500" />
+        {reveal?.floats.map((f) => (
+          <span
+            key={f.key}
+            className="animate-float-up-fade pointer-events-none absolute top-1 left-full ml-2 font-mono text-sm font-bold whitespace-nowrap text-ep-text"
+          >
+            +{fmtInt(f.amount)}
+          </span>
+        ))}
       </div>
-
-      {/* 4. rank */}
-      <RankLine rank={cls.rk} N={meta.N} className="mt-2" />
-
-      {/* 5. EP */}
-      <EpPill ep={epShown} className="mt-3" />
 
       {/* 6. lifetime */}
-      <div className="mt-6 flex flex-col items-center">
-        <div className="font-mono text-3xl font-bold tabular-nums text-prose">{fmtInt(lifetimeShown)} EP</div>
+      <Section show={stage >= 3} className="pt-6">
+        <div className="font-mono text-3xl font-bold tabular-nums text-prose">{fmtInt(reveal ? reveal.lifetime : lifetimeEp)} EP</div>
         <div className={`${META_LABEL} mt-1`}>Your Lifetime EP</div>
-      </div>
+      </Section>
 
       {/* 7. share + countdown */}
-      <div className="mt-6 flex items-center gap-3">
-        <ShareButton text={shareText} />
-        <HydrantButton id={cls.id} aliases={cls.al} />
-        <div className="flex items-center gap-2">
-          <span className={META_LABEL}>Next roll in</span>
-          <Countdown msUntilNext={msUntilNext} onZero={onNewDay} className="text-sm" />
+      <Section show={stage >= 4} className="pt-6">
+        <div className="flex items-center gap-3">
+          <ShareButton text={shareText} />
+          <HydrantButton id={cls.id} aliases={cls.al} />
+          <div className="flex items-center gap-2">
+            <span className={META_LABEL}>Next roll in</span>
+            <Countdown msUntilNext={msUntilNext} onZero={onNewDay} className="text-sm" />
+          </div>
         </div>
-      </div>
+      </Section>
 
       {/* 8–9. badges */}
-      <div className="mt-[var(--space-major-section)] w-full">
-        <BadgeBreakdown cls={cls} meta={meta} />
-      </div>
+      <Section show={stage >= 1} className="pt-[var(--space-major-section)]">
+        <BadgeBreakdown cls={cls} meta={meta} shown={reveal ? reveal.badgesShown : undefined} />
+      </Section>
     </div>
   );
 }
