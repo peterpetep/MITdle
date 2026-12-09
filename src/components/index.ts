@@ -7,6 +7,7 @@ export * from './ChipRow';
 export * from './BadgeCard';
 export * from './BadgeBreakdown';
 export * from './ShareButton';
+export * from './HydrantButton';
 export * from './Countdown';
 export * from './ResultScreen';
 export * from './PreviewRoute';
