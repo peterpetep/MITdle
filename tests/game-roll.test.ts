@@ -115,3 +115,21 @@ describe('rollToday', () => {
     expect(v.msUntilNext).toBe(14 * 3_600_000);
   });
 });
+
+describe('placeholder-data rolls', () => {
+  beforeEach(() => {
+    vi.stubGlobal('localStorage', fakeLocalStorage());
+  });
+
+  it('drops a roll saved from the fake dataset so today can be rolled again', async () => {
+    const g = await fresh();
+    const fakeMeta: Meta = { ...meta, generatedAt: '2026-12-09T00:00:00.000Z-FAKE' };
+    g.rollToday(classes, fakeMeta, { now });
+    expect(JSON.parse(localStorage.getItem(g.STORAGE_KEY)!).history).toHaveLength(1);
+    const g2 = await fresh();
+    expect(g2.getToday(g2.dayKey(now))).toBeNull();
+    expect(g2.lifetimeEp()).toBe(0);
+    expect(() => g2.rollToday(classes, meta, { now })).not.toThrow();
+    expect(g2.getToday(g2.dayKey(now))?.dataVersion).toBe('v1');
+  });
+});

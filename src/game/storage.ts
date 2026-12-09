@@ -38,12 +38,27 @@ function valid(s: unknown): s is StoreV1 {
     && typeof (s as StoreV1).lifetimeEp === 'number';
 }
 
+/**
+ * Rolls made while the site shipped the 5-class placeholder dataset (meta.generatedAt
+ * ending in "-FAKE") aren't real rolls: drop them so the player can roll again.
+ */
+function dropPlaceholderRolls(s: StoreV1): StoreV1 {
+  const fake = s.history.filter((h) => typeof h.dataVersion === 'string' && h.dataVersion.endsWith('-FAKE'));
+  if (!fake.length) return s;
+  const cleaned: StoreV1 = {
+    history: s.history.filter((h) => !fake.includes(h)),
+    lifetimeEp: Math.max(0, s.lifetimeEp - fake.reduce((t, h) => t + (h.snapshot?.ep ?? 0), 0)),
+  };
+  writeStore(cleaned);
+  return cleaned;
+}
+
 export function readStore(): StoreV1 {
   try {
     const raw = globalThis.localStorage?.getItem(STORAGE_KEY);
     if (raw != null) {
       const parsed = JSON.parse(raw);
-      if (valid(parsed)) return parsed;
+      if (valid(parsed)) return dropPlaceholderRolls(parsed);
     }
   } catch {
     /* unavailable or corrupt: fall back to memory */
