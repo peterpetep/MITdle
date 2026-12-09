@@ -4,7 +4,7 @@ import { Toaster } from 'sonner';
 import { CircleHelp } from 'lucide-react';
 import Home from './pages/Home';
 import About from './pages/About';
-import { ResultScreen, PreviewRoute, previewId } from './components';
+import { ResultScreen, PreviewRoute, previewId, IntroModal } from './components';
 import {
   AlreadyRolledError,
   buildShareText,
@@ -146,6 +146,7 @@ export default function App() {
           </Routes>
         </main>
       </div>
+      <IntroModal />
       <Toaster position="bottom-center" />
     </HashRouter>
   );
