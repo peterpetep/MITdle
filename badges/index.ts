@@ -1,0 +1,104 @@
+import type { FactKey } from '../src/shared/types';
+import type { BadgeDef, Contributors, MitClass } from './types';
+import { NUMBER_BADGES, numParts, deptIndices } from './number';
+import { departmentBadges } from './department';
+import { LORE_BADGES } from './lore';
+
+export type { BadgeDef, MitClass, Contributors } from './types';
+
+const fact = (key: FactKey) => (): Contributors => ({ type: 'fact', key });
+const whole = (): Contributors => ({ type: 'whole' });
+const totalUnits = (c: MitClass) => (c.units ? c.units.lec + c.units.lab + c.units.prep : null);
+const T = (match: string[] = [], reject: string[] = []) => ({ match, reject });
+
+type Simple = Omit<BadgeDef, 'contributors' | 'tests'> & { contributors?: BadgeDef['contributors']; tests?: BadgeDef['tests'] };
+function defs(key: FactKey | null, list: Simple[]): BadgeDef[] {
+  return list.map((b) => ({ contributors: key ? fact(key) : whole, tests: T(), ...b }));
+}
+
+const title = (re: RegExp) => (c: MitClass) => re.test(c.title);
+
+export const STATIC_BADGES: BadgeDef[] = [
+  ...defs('level', [
+    { id: 'LEVEL_G', label: 'Graduate', emoji: '🎓', family: 'LEVEL', description: 'Graduate subject.', check: (c) => c.level === 'G' },
+    { id: 'LEVEL_U', label: 'Undergrad', emoji: '🎒', family: 'LEVEL', description: 'Undergraduate subject.', check: (c) => c.level === 'U' },
+  ]),
+  ...defs('terms', [
+    { id: 'TERMS_FALL', label: 'Fall Only', emoji: '🍂', family: 'TERMS', description: 'Offered in fall, not spring.', check: (c) => c.terms.fall && !c.terms.spring },
+    { id: 'TERMS_SPRING', label: 'Spring Only', emoji: '🌸', family: 'TERMS', description: 'Offered in spring, not fall.', check: (c) => c.terms.spring && !c.terms.fall },
+    { id: 'TERMS_BOTH', label: 'Year-Round', emoji: '🔁', family: 'TERMS', description: 'Offered fall and spring.', check: (c) => c.terms.fall && c.terms.spring },
+    { id: 'IAP', label: 'IAP', emoji: '❄️', description: 'Offered during IAP.', check: (c) => c.terms.iap },
+    { id: 'SUMMER', label: 'Summer', emoji: '☀️', description: 'Offered in summer.', check: (c) => c.terms.summer },
+    { id: 'HALF_TERM', label: 'Half-Term', emoji: '⏱️', description: 'Runs for half a term.', check: (c) => c.halfTerm },
+    { id: 'DORMANT', label: 'Dormant', emoji: '💤', description: 'Not offered this year or regularly.', check: (c) => c.notOffered },
+  ]),
+  ...defs(null, [
+    { id: 'REPEATABLE', label: 'Groundhog Day', emoji: '🔂', description: 'Can be repeated for credit.', check: (c) => c.repeatable },
+  ]),
+  ...defs('units', [
+    { id: 'UNITS_SNACK', label: 'Snack', emoji: '🍪', family: 'UNITS', description: '3 units or fewer.', check: (c) => (totalUnits(c) ?? 99) <= 3 },
+    { id: 'UNITS_HALF', label: 'Half Load', emoji: '🥪', family: 'UNITS', description: 'Exactly 6 units.', check: (c) => totalUnits(c) === 6 },
+    { id: 'UNITS_STANDARD', label: 'Standard Issue', emoji: '📦', family: 'UNITS', description: 'Exactly 12 units.', check: (c) => totalUnits(c) === 12 },
+    { id: 'UNITS_OVERLOAD', label: 'Overload', emoji: '🏋️', family: 'UNITS', description: '15 units or more.', check: (c) => (totalUnits(c) ?? 0) >= 15 },
+    { id: 'UNITS_MARATHON', label: 'Marathon', emoji: '🏃', family: 'UNITS', description: '18 units or more.', check: (c) => (totalUnits(c) ?? 0) >= 18 },
+    { id: 'UNITS_ARRANGED', label: 'Choose Your Own', emoji: '🎛️', family: 'UNITS', description: 'Units arranged.', check: (c) => c.unitsArranged },
+    { id: 'LAB_HEAVY', label: 'Lab Rat', emoji: '🧪', description: 'At least as much lab as lecture.', check: (c) => !!c.units && c.units.lab > 0 && c.units.lab >= c.units.lec },
+    { id: 'NO_PREP', label: 'No Homework', emoji: '🛋️', description: 'Zero prep hours.', check: (c) => !!c.units && c.units.prep === 0 },
+    { id: 'PREP_HEAVY', label: 'Pset Factory', emoji: '📚', description: 'Prep at least twice class time.', check: (c) => !!c.units && c.units.prep >= 8 && c.units.prep >= 2 * (c.units.lec + c.units.lab) },
+    { id: 'PDF', label: 'Safety Net', emoji: '🪂', description: 'Graded P/D/F.', check: (c) => c.pdf },
+  ]),
+  ...defs('gir', [
+    { id: 'GIR', label: 'GIR', emoji: '🏛️', family: 'GIR', description: 'Satisfies a science core GIR.', check: (c) => !!c.gir && /^(CALC|PHYS|CHEM|BIOL)/.test(c.gir) },
+    { id: 'GIR_REST', label: 'REST', emoji: '🧩', family: 'GIR', description: 'Satisfies the REST requirement.', check: (c) => c.gir === 'REST' },
+    { id: 'GIR_LAB', label: 'Institute Lab', emoji: '🔬', family: 'GIR', description: 'Satisfies the Institute Lab requirement.', check: (c) => c.gir === 'LAB' || c.gir === 'Partial Lab' },
+  ]),
+  ...defs('hass', [
+    { id: 'HASS_H', label: 'HASS-H', emoji: '📜', family: 'HASS', description: 'Humanities.', check: (c) => c.hass === 'H' },
+    { id: 'HASS_A', label: 'HASS-A', emoji: '🎨', family: 'HASS', description: 'Arts.', check: (c) => c.hass === 'A' },
+    { id: 'HASS_S', label: 'HASS-S', emoji: '🌍', family: 'HASS', description: 'Social sciences.', check: (c) => c.hass === 'S' },
+    { id: 'HASS_E', label: 'HASS-E', emoji: '🧭', family: 'HASS', description: 'HASS elective.', check: (c) => c.hass === 'E' },
+  ]),
+  ...defs('ci', [
+    { id: 'CI_H', label: 'CI-H', emoji: '✍️', family: 'CI', description: 'Communication intensive (HASS).', check: (c) => c.ci === 'CI-H' },
+    { id: 'CI_HW', label: 'CI-HW', emoji: '🖋️', family: 'CI', description: 'Communication intensive (writing).', check: (c) => c.ci === 'CI-HW' },
+  ]),
+  ...defs('prereq', [
+    { id: 'OPEN_DOOR', label: 'Open Door', emoji: '🚪', family: 'PREREQ', description: 'No prerequisites.', check: (c) => c.prereqNone },
+    { id: 'PERMISSION_ONLY', label: 'Ask Nicely', emoji: '🔑', family: 'PREREQ', description: 'Only needs permission of instructor.', check: (c) => c.prereqPermissionOnly },
+    { id: 'PREREQ_CHAIN', label: 'Prereq Chain', emoji: '⛓️', family: 'PREREQ', description: 'Four or more prerequisite subjects.', check: (c) => c.prereqCount >= 4 },
+  ]),
+  ...defs(null, [
+    { id: 'CROSS_LISTED', label: 'Cross-Listed', emoji: '🔀', family: 'CROSSLIST', description: 'Listed under two numbers.', check: (c) => c.aliases.length === 1 },
+    { id: 'TRIPLE_LISTED', label: 'Triple Threat', emoji: '🔱', family: 'CROSSLIST', description: 'Listed under three numbers.', check: (c) => c.aliases.length === 2 },
+    { id: 'HYDRA', label: 'Hydra', emoji: '🐉', family: 'CROSSLIST', description: 'Listed under four or more numbers.', check: (c) => c.aliases.length >= 3 },
+    { id: 'MEETS_WITH', label: 'Meets With', emoji: '🤝', description: 'Meets with another subject.', check: (c) => c.meetsWith },
+    { id: 'EXCLUSIVE', label: 'Mutually Exclusive', emoji: '🚫', description: 'Credit cannot also be received for another subject.', check: (c) => c.creditExclusion },
+  ]),
+  ...defs('title', [
+    { id: 'SEMINAR', label: 'Seminar', emoji: '🗣️', description: 'Title says Seminar.', check: title(/\bSeminar/i) },
+    { id: 'INTRO', label: 'Baby Steps', emoji: '🐣', description: 'Title says Introduction.', check: title(/\bIntro(duction|ductory)?\b/i) },
+    { id: 'ADVANCED', label: 'Big Brain', emoji: '🧠', description: 'Title says Advanced.', check: title(/\bAdvanced\b/i) },
+    { id: 'THESIS', label: 'Thesis Grind', emoji: '📝', description: 'Title says Thesis.', check: title(/\bThesis\b/i) },
+    { id: 'LAB_TITLE', label: 'Lab Coat', emoji: '🥼', description: 'Title says Laboratory.', check: title(/\bLab(oratory)?\b/i) },
+    { id: 'WORDY', label: 'Wordy', emoji: '🦜', description: 'Title is eight words or more.', check: (c) => c.title.split(/\s+/).length >= 8 },
+    { id: 'TERSE', label: 'Terse', emoji: '🤐', description: 'Title is one word.', check: (c) => c.title.trim().split(/\s+/).length === 1 },
+  ]),
+];
+
+export const NUMBER_BADGE_DEFS: BadgeDef[] = NUMBER_BADGES.map((n) => ({
+  id: n.id, label: n.label, description: n.description, emoji: n.emoji, family: n.family, tests: n.tests,
+  check: (c) => n.match(numParts(c.id)) !== null,
+  contributors: (c) => ({ type: 'chars', indices: n.match(numParts(c.id)) ?? [] }),
+}));
+
+/** All badge definitions. Department badges are generated from the class list. */
+export function badgeDefinitions(classes: MitClass[]): BadgeDef[] {
+  return [...departmentBadges(classes), ...STATIC_BADGES, ...NUMBER_BADGE_DEFS, ...LORE_BADGES];
+}
+
+/** Highlighted id indices for a 'chars' badge (client-safe: needs only the id). */
+export function charIndices(badgeId: string, id: string): number[] {
+  if (badgeId.startsWith('DEPT_')) return deptIndices(id);
+  const n = NUMBER_BADGES.find((b) => b.id === badgeId);
+  return n ? n.match(numParts(id)) ?? [] : [];
+}
