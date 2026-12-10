@@ -67,7 +67,7 @@ export default function Home({ roll = devRoll, onRevealDone, lastRoll, meta }: H
 
   if ((phase === 'revealing' || phase === 'done') && cls) {
     return (
-      <div key="reveal" className="mx-auto flex max-w-md flex-col items-center gap-4 px-[var(--space-page-gutter)] py-16 text-center">
+      <div key="reveal" className="mx-auto flex max-w-md flex-col items-center gap-4 px-[var(--space-page-gutter)] py-8 text-center">
         <div ref={revealRef}>
           <NumberReveal id={cls.id} onDone={handleDone} />
         </div>

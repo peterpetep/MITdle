@@ -4,10 +4,12 @@ import { BadgeCard } from './BadgeCard';
 export interface BadgeBreakdownProps {
   cls: ClassRecord;
   meta: Meta;
+  /** During the reveal: how many badges (in display order) are visible so far. */
+  shown?: number;
 }
 
 /** Earned badges sorted by score desc; non-scoring (family-dominated) ones dimmed. */
-export function BadgeBreakdown({ cls, meta }: BadgeBreakdownProps) {
+export function BadgeBreakdown({ cls, meta, shown }: BadgeBreakdownProps) {
   const byId = new Map(meta.badges.map((b) => [b.id, b]));
   const badges = cls.b
     .map((id) => byId.get(id))
@@ -23,12 +25,18 @@ export function BadgeBreakdown({ cls, meta }: BadgeBreakdownProps) {
           Badge Breakdown
         </h2>
         <span className="type-meta uppercase tracking-[var(--type-label-tracking)] text-prose-3">
-          {badges.length} {badges.length === 1 ? 'Badge' : 'Badges'} Earned
+          {shown ?? badges.length} {(shown ?? badges.length) === 1 ? 'Badge' : 'Badges'} Earned
         </span>
       </div>
-      <div className="space-y-3">
-        {badges.map((b) => (
-          <BadgeCard key={b.id} badge={b} cls={cls} scoring={scoring.has(b.id)} top={b.id === topId} />
+      <div className="flex flex-col">
+        {(shown === undefined ? badges : badges.slice(0, shown)).map((b) => (
+          <div key={b.id} className={shown === undefined ? 'pb-3' : 'badge-slot'} data-badge-slot>
+            <div className={shown === undefined ? undefined : 'badge-slot-inner'}>
+              <div className={shown === undefined ? undefined : 'badge-pop pb-3'}>
+                <BadgeCard badge={b} cls={cls} scoring={scoring.has(b.id)} top={b.id === topId} />
+              </div>
+            </div>
+          </div>
         ))}
       </div>
     </section>

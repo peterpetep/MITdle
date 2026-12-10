@@ -4,7 +4,7 @@ import { Toaster } from 'sonner';
 import { CircleHelp } from 'lucide-react';
 import Home from './pages/Home';
 import About from './pages/About';
-import { ResultScreen, PreviewRoute, previewId, IntroModal, BadgeReveal } from './components';
+import { ResultScreen, PreviewRoute, previewId, IntroModal, RevealResult } from './components';
 import {
   AlreadyRolledError,
   buildShareText,
@@ -49,7 +49,7 @@ function Header() {
   );
 }
 
-type Mode = { kind: 'loading' } | { kind: 'error' } | { kind: 'home' } | { kind: 'badges'; view: RollView } | { kind: 'result'; view: RollView; animate: boolean };
+type Mode = { kind: 'loading' } | { kind: 'error' } | { kind: 'home' } | { kind: 'result'; view: RollView; animate: boolean };
 
 function Game() {
   const [data, setData] = useState<GameData | null>(null);
@@ -99,7 +99,7 @@ function Game() {
 
   const onRevealDone = useCallback(() => {
     if (!data || !entryRef.current) return;
-    setMode({ kind: 'badges', view: toRollView(entryRef.current, data.classes, data.meta) });
+    setMode({ kind: 'result', view: toRollView(entryRef.current, data.classes, data.meta), animate: true });
   }, [data]);
 
   const lastRoll = useMemo(() => {
@@ -114,24 +114,15 @@ function Game() {
   if (mode.kind === 'home' || !data)
     return <Home key={homeKey} roll={roll} onRevealDone={onRevealDone} lastRoll={lastRoll} meta={data?.meta ?? null} />;
 
-  if (mode.kind === 'badges') {
-    const view = mode.view;
-    return <BadgeReveal cls={view.cls} meta={view.meta} onDone={() => setMode({ kind: 'result', view, animate: true })} />;
-  }
-
   const shareText = buildShareText(mode.view.cls, mode.view.meta, SITE_URL);
-  return (
-    <div className={mode.animate ? 'reveal-stagger' : undefined}>
-      <ResultScreen
-        view={mode.view}
-        shareText={shareText}
-        animateEp={mode.animate}
-        onNewDay={() => {
-          setHomeKey((k) => k + 1);
-          showInitial(data);
-        }}
-      />
-    </div>
+  const onNewDay = () => {
+    setHomeKey((k) => k + 1);
+    showInitial(data);
+  };
+  return mode.animate ? (
+    <RevealResult view={mode.view} shareText={shareText} onNewDay={onNewDay} />
+  ) : (
+    <ResultScreen view={mode.view} shareText={shareText} onNewDay={onNewDay} />
   );
 }
 

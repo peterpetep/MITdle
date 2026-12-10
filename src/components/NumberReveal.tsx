@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { digitLockTimes, prefersReducedMotion } from '../game/timing';
+import { NumberCard } from './NumberCard';
 
 interface NumberRevealProps {
   id: string;
@@ -64,12 +65,9 @@ export default function NumberReveal({ id, onDone, instant }: NumberRevealProps)
   const lockedSet = new Set(slotIdx.slice(0, locked));
 
   return (
-    <div className="flex flex-col items-center gap-3" aria-live="polite">
-      <div
-        className="rounded-xl border-2 border-gray-400 bg-gradient-to-br from-gray-100 via-white to-gray-100 px-6 py-4 shadow-lg shadow-gray-900/20 dark:border-zinc-600 dark:from-zinc-800 dark:via-zinc-900 dark:to-zinc-800"
-        aria-label={locked >= slotIdx.length ? id : 'Rolling'}
-      >
-        <div className="flex items-baseline font-mono text-[40px] leading-none font-bold tabular-nums">
+    <div className="flex flex-col items-center" aria-live="polite">
+      <NumberCard id={id} tier="neutral">
+        <span className="inline-flex items-baseline tabular-nums" aria-label={locked >= slotIdx.length ? id : 'Rolling'}>
           {chars.map((c, i) => {
             if (c === '.') {
               return (
@@ -83,17 +81,17 @@ export default function NumberReveal({ id, onDone, instant }: NumberRevealProps)
               <span
                 key={i}
                 className={
-                  'inline-block w-[1ch] text-center transition-colors duration-150 ' +
-                  (isLocked ? 'text-gray-700 dark:text-gray-100' : 'text-gray-300 dark:text-zinc-600')
+                  'transition-colors duration-150 ' +
+                  (isLocked ? 'text-gray-500 dark:text-gray-200' : 'text-gray-300 dark:text-zinc-600')
                 }
               >
                 {isLocked ? c : spin[i]}
               </span>
             );
           })}
-        </div>
-      </div>
-      <span className="rounded-full border border-outline bg-surface-raised px-3 py-1 font-mono text-sm text-prose-3">
+        </span>
+      </NumberCard>
+      <span className="mt-3 rounded-full border border-outline bg-surface-raised px-3 py-1 font-mono text-sm text-prose-3">
         ??? EP
       </span>
     </div>
