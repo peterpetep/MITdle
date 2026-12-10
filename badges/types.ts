@@ -9,7 +9,10 @@ export interface MitClass {
   dept: string;
   deptName: string;
   title: string;
+  /** First sentence, for display (shipped in classes.json). */
   desc: string;
+  /** Whole catalog description, for badge checks only (not shipped). */
+  descFull: string;
   level: Level | null;
   terms: { fall: boolean; spring: boolean; iap: boolean; summer: boolean };
   halfTerm: boolean;

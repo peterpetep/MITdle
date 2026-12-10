@@ -1,10 +1,10 @@
 # MITdle data report
 
-Catalog snapshot: 2026-12-09 · generated 2026-12-09T23:24:14.783Z
+Catalog snapshot: 2026-12-09 · generated 2026-12-10T00:29:19.751Z
 
 - Courseblocks parsed: **6121**
 - Distinct classes (N): **5180** ✅
-- Badges kept: **109**
+- Badges kept: **124**
 - Dropped (count 0 or N): none
 
 ## Card tier distribution
@@ -16,8 +16,8 @@ Catalog snapshot: 2026-12-09 · generated 2026-12-09T23:24:14.783Z
 | uncommon | 1295 | 25.0% | ~25% |
 | rare | 777 | 15.0% | ~15% |
 | epic | 259 | 5.0% | ~5% |
-| anomaly | 209 | 4.0% | ~4% |
-| mythic | 50 | 1.0% | ~1% |
+| anomaly | 208 | 4.0% | ~4% |
+| mythic | 51 | 1.0% | ~1% |
 
 ## Badges
 
@@ -26,7 +26,6 @@ Catalog snapshot: 2026-12-09 · generated 2026-12-09T23:24:14.783Z
 | 📦 UNITS_STANDARD | Standard Issue | UNITS | 2817 | 54.38% | 184 | common |
 | 🎓 LEVEL_G | Graduate | LEVEL | 2700 | 52.12% | 192 | common |
 | 🎒 LEVEL_U | Undergrad | LEVEL | 2480 | 47.88% | 209 | common |
-| 📚 PREP_HEAVY | Pset Factory |  | 2436 | 47.03% | 213 | common |
 | 🌸 TERMS_SPRING | Spring Only | TERMS | 2148 | 41.47% | 241 | common |
 | 🚪 OPEN_DOOR | Open Door | PREREQ | 2039 | 39.36% | 254 | common |
 | 💤 DORMANT | Dormant |  | 1796 | 34.67% | 288 | common |
@@ -56,6 +55,7 @@ Catalog snapshot: 2026-12-09 · generated 2026-12-09T23:24:14.783Z
 | 🚫 EXCLUSIVE | Mutually Exclusive |  | 338 | 6.53% | 1,533 | uncommon |
 | 🗣️ SEMINAR | Seminar |  | 291 | 5.62% | 1,780 | uncommon |
 | 🏛️ DEPT_4 | Course 4 | DEPT | 289 | 5.58% | 1,792 | uncommon |
+| 🌀 ALL_SEASONS | Never Sleeps | TERMS | 282 | 5.44% | 1,837 | uncommon |
 | 🪜 STRAIGHT_3 | Staircase | STRAIGHT | 281 | 5.42% | 1,843 | uncommon |
 | ⚙️ DEPT_2 | Course 2 | DEPT | 279 | 5.39% | 1,857 | uncommon |
 | 🍪 UNITS_SNACK | Snack | UNITS | 271 | 5.23% | 1,911 | uncommon |
@@ -63,6 +63,7 @@ Catalog snapshot: 2026-12-09 · generated 2026-12-09T23:24:14.783Z
 | 🏙️ DEPT_11 | Course 11 | DEPT | 253 | 4.88% | 2,047 | uncommon |
 | 🐣 INTRO | Baby Steps |  | 253 | 4.88% | 2,047 | uncommon |
 | 🌍 HASS_S | HASS-S | HASS | 242 | 4.67% | 2,140 | uncommon |
+| ⛄ IAP_ONLY | Winter Only | TERMS | 236 | 4.56% | 2,195 | uncommon |
 | 🌉 DEPT_1 | Course 1 | DEPT | 209 | 4.03% | 2,478 | uncommon |
 | 🎨 HASS_A | HASS-A | HASS | 203 | 3.92% | 2,552 | uncommon |
 | 🌋 DEPT_12 | Course 12 | DEPT | 202 | 3.90% | 2,564 | uncommon |
@@ -90,6 +91,8 @@ Catalog snapshot: 2026-12-09 · generated 2026-12-09T23:24:14.783Z
 | 🛋️ NO_PREP | No Homework |  | 113 | 2.18% | 4,584 | rare |
 | 🏺 DEPT_21H | 21H | DEPT | 108 | 2.08% | 4,796 | rare |
 | 📚 DEPT_21L | 21L | DEPT | 106 | 2.05% | 4,887 | rare |
+| 📚 PREP_HEAVY | Pset Factory |  | 103 | 1.99% | 5,029 | rare |
+| 🤷 SIX_SEVEN | 6-7 | MEME | 103 | 1.99% | 5,029 | rare |
 | 📝 THESIS | Thesis Grind |  | 100 | 1.93% | 5,180 | rare |
 | 📺 DEPT_CMS | CMS | DEPT | 95 | 1.83% | 5,453 | rare |
 | ⚗️ DEPT_5 | Course 5 | DEPT | 94 | 1.81% | 5,511 | rare |
@@ -109,56 +112,68 @@ Catalog snapshot: 2026-12-09 · generated 2026-12-09T23:24:14.783Z
 | 🌍 DEPT_EC | EC | DEPT | 54 | 1.04% | 9,593 | rare |
 | 🎨 DEPT_MAS | MAS | DEPT | 49 | 0.95% | 10,571 | epic |
 | 🧑‍🏫 DEPT_ES | ES | DEPT | 48 | 0.93% | 10,792 | epic |
+| 🏖️ SUMMER_ONLY | Summer Only | TERMS | 46 | 0.89% | 11,261 | epic |
+| 💾 BINARY | Binary |  | 40 | 0.77% | 12,950 | epic |
 | 🏛️ GIR | GIR | GIR | 39 | 0.75% | 13,282 | epic |
 | 🐉 HYDRA | Hydra | CROSSLIST | 38 | 0.73% | 13,632 | epic |
 | 🔗 DEPT_IDS | IDS | DEPT | 37 | 0.71% | 14,000 | epic |
 | 🚚 DEPT_SCM | SCM | DEPT | 37 | 0.71% | 14,000 | epic |
+| 🔧 ENGINEER_HASS | Engineer's HASS |  | 33 | 0.64% | 15,697 | epic |
 | 🏃 UNITS_MARATHON | Marathon | UNITS | 31 | 0.60% | 16,710 | epic |
 | ⚧️ DEPT_WGS | WGS | DEPT | 28 | 0.54% | 18,500 | epic |
+| 👻 GHOST_LECTURE | Ghost Lecture |  | 27 | 0.52% | 19,185 | epic |
 | 🌐 DEPT_CC | CC | DEPT | 24 | 0.46% | 21,583 | epic |
+| 🏆 LEGEND | Legend |  | 24 | 0.46% | 21,583 | epic |
 | 🥇 NUMBER_ONE | Number One |  | 22 | 0.42% | 23,545 | epic |
-| 🛩️ DEPT_AS | AS | DEPT | 20 | 0.39% | 25,900 | epic |
-| 🖋️ CI_HW | CI-HW | CI | 19 | 0.37% | 27,263 | epic |
-| 🛠️ DEPT_EM | EM | DEPT | 16 | 0.31% | 32,375 | epic |
-| 🛞 ROUND_000 | Roundest | ROUND | 16 | 0.31% | 32,375 | epic |
-| ⚓ DEPT_NS | NS | DEPT | 14 | 0.27% | 37,000 | anomaly |
-| 🎓 DEPT_SP | SP | DEPT | 13 | 0.25% | 39,846 | anomaly |
-| 🧭 HASS_E | HASS-E | HASS | 10 | 0.19% | 51,800 | anomaly |
-| 💰 QUAD | Quad | REPEAT | 10 | 0.19% | 51,800 | anomaly |
-| 🎖️ DEPT_MS | MS | DEPT | 9 | 0.17% | 57,556 | anomaly |
-| 🚀 STRAIGHT_4 | Liftoff | STRAIGHT | 8 | 0.15% | 64,750 | anomaly |
-| 📖 DEPT_21 | Course 21 | DEPT | 5 | 0.10% | 103,600 | mythic |
-| 🔬 DEPT_CSB | CSB | DEPT | 5 | 0.10% | 103,600 | mythic |
-| 🖥️ DEPT_CSE | CSE | DEPT | 5 | 0.10% | 103,600 | mythic |
-| 🖌️ DEPT_MAD | MAD | DEPT | 5 | 0.10% | 103,600 | mythic |
-| 🥧 PI | Pi | MEME | 2 | 0.04% | 259,000 | mythic |
+| 📖 DEPT_21 | Course 21 | DEPT | 5 | 0.10% | 25,000 | mythic |
+| 🛩️ DEPT_AS | AS | DEPT | 20 | 0.39% | 25,000 | epic |
+| 🔬 DEPT_CSB | CSB | DEPT | 5 | 0.10% | 25,000 | mythic |
+| 🖥️ DEPT_CSE | CSE | DEPT | 5 | 0.10% | 25,000 | mythic |
+| 🛠️ DEPT_EM | EM | DEPT | 16 | 0.31% | 25,000 | epic |
+| 🖌️ DEPT_MAD | MAD | DEPT | 5 | 0.10% | 25,000 | mythic |
+| 🎖️ DEPT_MS | MS | DEPT | 9 | 0.17% | 25,000 | anomaly |
+| ⚓ DEPT_NS | NS | DEPT | 14 | 0.27% | 25,000 | anomaly |
+| 🎓 DEPT_SP | SP | DEPT | 13 | 0.25% | 25,000 | anomaly |
+| 🧭 HASS_E | HASS-E | HASS | 10 | 0.19% | 25,000 | anomaly |
+| 🖋️ CI_HW | CI-HW | CI | 19 | 0.37% | 25,000 | epic |
+| 🤝 SIX_MEETS_EIGHTEEN | 6 meets 18 |  | 20 | 0.39% | 25,000 | epic |
+| ❓ QUESTION | Asking Questions |  | 3 | 0.06% | 25,000 | mythic |
+| 💰 QUAD | Quad | REPEAT | 10 | 0.19% | 25,000 | anomaly |
+| 🚀 STRAIGHT_4 | Liftoff | STRAIGHT | 8 | 0.15% | 25,000 | anomaly |
+| 🛞 ROUND_000 | Roundest | ROUND | 16 | 0.31% | 25,000 | epic |
+| 🔁 ECHO | Echo |  | 12 | 0.23% | 25,000 | anomaly |
+| 🎓 ONE_OH_ONE | 101 |  | 12 | 0.23% | 25,000 | anomaly |
+| 🎲 JACKPOT | Jackpot | REPEAT | 12 | 0.23% | 25,000 | anomaly |
+| 🕶️ DOUBLE_O | Double-O | MEME | 7 | 0.14% | 25,000 | anomaly |
+| 🚫 NOT_FOUND | 404 | MEME | 8 | 0.15% | 25,000 | anomaly |
+| 🥧 PI | Pi | MEME | 2 | 0.04% | 25,000 | mythic |
 
 ## Top 10
 
 | Rank | Id | Title | EP | Tier | Scoring badges |
 |---:|---|---|---:|---|---|
-| 1 | 4.314 | Advanced Workshop in Artistic Practice and Transdisciplinary Research | 269,582 | mythic | PI, ADVANCED, HASS_A, DEPT_4, LAB_HEAVY, WORDY, MEETS_WITH, REPEATABLE, TERMS_FALL, LEVEL_U, UNITS_STANDARD |
-| 2 | 3.14 | Modern Physical Metallurgy | 264,827 | mythic | PI, DEPT_3, CLASSIC, MEETS_WITH, TERMS_FALL, PREP_HEAVY, LEVEL_U, UNITS_STANDARD |
-| 3 | 21.01 | Compass Course: Moral and Social Questions about the Human Condition | 188,105 | mythic | DEPT_21, HASS_E, NUMBER_ONE, CI_H, STRAIGHT_3, CLASSIC, WORDY, TERMS_BOTH, OPEN_DOOR, PREP_HEAVY, LEVEL_U, UNITS_STANDARD |
-| 4 | CSB.THG | Graduate Thesis | 116,161 | mythic | DEPT_CSB, THESIS, CODENAME, SUMMER, IAP, TERMS_BOTH, UNITS_ARRANGED, PERMISSION_ONLY, LETTER_DEPT, REPEATABLE, LEVEL_G |
-| 4 | CSE.THG | Graduate Thesis | 116,161 | mythic | DEPT_CSE, THESIS, CODENAME, SUMMER, IAP, TERMS_BOTH, UNITS_ARRANGED, PERMISSION_ONLY, LETTER_DEPT, REPEATABLE, LEVEL_G |
-| 6 | 21.THU | Undergraduate Thesis in Humanities | 115,372 | mythic | DEPT_21, THESIS, CODENAME, SUMMER, IAP, TERMS_BOTH, UNITS_ARRANGED, REPEATABLE, LEVEL_U |
-| 7 | 21.THT | Humanities Pre-Thesis Tutorial | 114,133 | mythic | DEPT_21, THESIS, CODENAME, IAP, TERMS_BOTH, UNITS_ARRANGED, REPEATABLE, LEVEL_U |
-| 8 | CSE.999 | Experiential Learning in Computational Science and Engineering | 113,333 | mythic | DEPT_CSE, PALINDROME, TRIPLE, SUMMER, UNITS_ARRANGED, LETTER_DEPT, REPEATABLE, OPEN_DOOR, LEVEL_G |
-| 9 | 21.UR | Undergraduate Research in Humanities | 113,015 | mythic | DEPT_21, CODENAME, PDF, SUMMER, CLASSIC, IAP, TERMS_BOTH, UNITS_ARRANGED, REPEATABLE, OPEN_DOOR, LEVEL_U |
-| 10 | MAD.502 | MAD Fellows Seminar II | 112,914 | mythic | DEPT_MAD, NO_PREP, UNITS_SNACK, SEMINAR, LETTER_DEPT, OPEN_DOOR, TERMS_SPRING, LEVEL_G |
+| 1 | 21.01 | Compass Course: Moral and Social Questions about the Human Condition | 82,492 | mythic | DEPT_21, HASS_E, NUMBER_ONE, CI_H, STRAIGHT_3, CLASSIC, WORDY, TERMS_BOTH, OPEN_DOOR, LEVEL_U, UNITS_STANDARD |
+| 2 | 10.000 | Engineering Molecular Marvels: Careers and ChemE at MIT | 74,654 | mythic | QUAD, ROUND_000, BINARY, NO_PREP, DEPT_10, UNITS_SNACK, WORDY, DORMANT, OPEN_DOOR, TERMS_SPRING, LEVEL_U |
+| 3 | 18.01 | Calculus | 72,333 | mythic | NUMBER_ONE, LEGEND, GIR, TERSE, DEPT_18, EXCLUSIVE, CLASSIC, TERMS_BOTH, OPEN_DOOR, LEVEL_U, UNITS_STANDARD |
+| 4 | AS.111 | Leadership Laboratory | 71,896 | mythic | DEPT_AS, JACKPOT, BINARY, PALINDROME, LAB_TITLE, LAB_HEAVY, LETTER_DEPT, TERMS_FALL, LEVEL_U |
+| 5 | MS.101 | Introduction to the Army and Critical Thinking | 71,619 | mythic | DEPT_MS, ONE_OH_ONE, BINARY, PALINDROME, INTRO, LAB_HEAVY, UNITS_HALF, TERMS_BOTH, LETTER_DEPT, LEVEL_U |
+| 6 | AS.101 | Heritage and Values of the United States Air Force | 70,239 | mythic | DEPT_AS, ONE_OH_ONE, BINARY, PALINDROME, UNITS_SNACK, WORDY, LETTER_DEPT, TERMS_FALL, LEVEL_U |
+| 7 | 1.001 | Engineering Computation and Data Science | 68,977 | mythic | ECHO, NUMBER_ONE, BINARY, PALINDROME, DEPT_1, MEETS_WITH, PAIR, TERMS_SPRING, LEVEL_G, UNITS_STANDARD |
+| 8 | WGS.101 | Introduction to Women's and Gender Studies | 68,666 | mythic | ONE_OH_ONE, DEPT_WGS, BINARY, CI_H, PALINDROME, INTRO, HASS_H, TERMS_BOTH, LETTER_DEPT, OPEN_DOOR, LEVEL_U, UNITS_STANDARD |
+| 9 | CSE.999 | Experiential Learning in Computational Science and Engineering | 67,796 | mythic | DEPT_CSE, JACKPOT, SUMMER_ONLY, PALINDROME, SUMMER, UNITS_ARRANGED, LETTER_DEPT, REPEATABLE, OPEN_DOOR, LEVEL_G |
+| 10 | 8.01 | Physics I | 66,392 | mythic | NUMBER_ONE, LEGEND, GIR, DEPT_8, EXCLUSIVE, CLASSIC, TERMS_FALL, OPEN_DOOR, LEVEL_U, UNITS_STANDARD |
 
 ## Bottom 10 (Trash)
 
 | Rank | Id | Title | EP | Tier | Scoring badges |
 |---:|---|---|---:|---|---|
-| 5174 | 15.819 | Marketing and Product Analytics | 1,696 | trash | DEPT_15, TERMS_SPRING, LEVEL_G |
-| 5174 | 15.727 | The Analytics Edge | 1,696 | trash | DEPT_15, TERMS_SPRING, LEVEL_G |
-| 5174 | 15.482 | Healthcare Finance | 1,696 | trash | DEPT_15, TERMS_SPRING, LEVEL_G |
-| 5174 | 15.467 | Asset Management, Lifecycle Investing, and Retirement Finance | 1,696 | trash | DEPT_15, TERMS_SPRING, LEVEL_G |
-| 5174 | 15.465 | Alphanomics: A New Approach to Security Analysis | 1,696 | trash | DEPT_15, TERMS_SPRING, LEVEL_G |
-| 5174 | 15.458 | Financial Data Science and Computing | 1,696 | trash | DEPT_15, TERMS_SPRING, LEVEL_G |
-| 5174 | 15.274 | Storytelling: Leadership through Narrative | 1,696 | trash | DEPT_15, TERMS_SPRING, LEVEL_G |
-| 5172 | 15.497 | FinTech Ventures | 1,749 | trash | DEPT_15, TERMS_FALL, LEVEL_G |
-| 5172 | 15.483 | Consumer Finance and FinTech | 1,749 | trash | DEPT_15, TERMS_FALL, LEVEL_G |
+| 5175 | 15.819 | Marketing and Product Analytics | 1,696 | trash | DEPT_15, TERMS_SPRING, LEVEL_G |
+| 5175 | 15.727 | The Analytics Edge | 1,696 | trash | DEPT_15, TERMS_SPRING, LEVEL_G |
+| 5175 | 15.482 | Healthcare Finance | 1,696 | trash | DEPT_15, TERMS_SPRING, LEVEL_G |
+| 5175 | 15.465 | Alphanomics: A New Approach to Security Analysis | 1,696 | trash | DEPT_15, TERMS_SPRING, LEVEL_G |
+| 5175 | 15.458 | Financial Data Science and Computing | 1,696 | trash | DEPT_15, TERMS_SPRING, LEVEL_G |
+| 5175 | 15.274 | Storytelling: Leadership through Narrative | 1,696 | trash | DEPT_15, TERMS_SPRING, LEVEL_G |
+| 5173 | 15.497 | FinTech Ventures | 1,749 | trash | DEPT_15, TERMS_FALL, LEVEL_G |
+| 5173 | 15.483 | Consumer Finance and FinTech | 1,749 | trash | DEPT_15, TERMS_FALL, LEVEL_G |
 | 5171 | 15.701 | Innovation-Driven Entrepreneurial Advantage | 1,880 | trash | DEPT_15, TERMS_SPRING, LEVEL_G, UNITS_STANDARD |
+| 5171 | 15.083 | Integer Optimization | 1,880 | trash | DEPT_15, TERMS_SPRING, LEVEL_G, UNITS_STANDARD |

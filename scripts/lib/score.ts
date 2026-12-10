@@ -8,6 +8,9 @@ export interface Scored {
   results: { c: MitClass; earned: string[]; scoring: string[]; total: number; pc: number; bp: number; rk: number; tier: Tier }[];
 }
 
+/** No single badge may pay more than this, so one tiny badge can't decide the board. */
+export const BADGE_SCORE_CAP = 25_000;
+
 const round2 = (x: number) => Math.round(x * 100) / 100;
 
 export function score(classes: MitClass[], defs: BadgeDef[]): Scored {
@@ -20,7 +23,7 @@ export function score(classes: MitClass[], defs: BadgeDef[]): Scored {
     classes.forEach((c, i) => { if (def.check(c)) hits.push(i); });
     if (hits.length === 0 || hits.length === N) { dropped.push({ id: def.id, count: hits.length }); continue; }
     const p = hits.length / N;
-    const s = Math.round(100 / p);
+    const s = Math.min(Math.round(100 / p), BADGE_SCORE_CAP);
     const sample = def.contributors(classes[hits[0]]);
     kept.push({
       id: def.id, label: def.label, description: def.description, emoji: def.emoji,

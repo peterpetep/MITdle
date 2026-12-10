@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest';
 import fixture from './fixtures/badge-classes.json';
 import { STATIC_BADGES, NUMBER_BADGE_DEFS, charIndices } from '../badges/index';
 import { departmentBadges } from '../badges/department';
+import { LORE_BADGES } from '../badges/lore';
 import { NUMBER_BADGES, numParts } from '../badges/number';
 import type { MitClass } from '../badges/types';
 
 const fx = fixture as unknown as Record<string, { match: MitClass[]; reject: MitClass[] }>;
 const deptDefs = departmentBadges(Object.values(fx).flatMap((f) => [...f.match, ...f.reject]));
-const ALL = [...STATIC_BADGES, ...NUMBER_BADGE_DEFS];
+const ALL = [...STATIC_BADGES, ...NUMBER_BADGE_DEFS, ...LORE_BADGES];
 
 describe('badge match/reject on real snapshot classes', () => {
   for (const d of [...ALL, ...deptDefs.filter((d) => fx[d.id])]) {
