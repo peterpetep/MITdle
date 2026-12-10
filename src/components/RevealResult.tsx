@@ -15,7 +15,7 @@ export interface RevealResultProps {
 
 /**
  * Plays §6.3 after the number locks, building the result screen in place:
- * title → badges one by one (EP ticks up with +N float-ups) → tier lands on the card
+ * title → badges one by one, least to most rare (EP ticks up with +N float-ups) → tier lands on the card
  * with a glow → tier/percentile/rank → lifetime EP ticks up → share + countdown.
  * Tap anywhere to skip to the end.
  */
@@ -23,7 +23,8 @@ export function RevealResult({ view, shareText, onNewDay }: RevealResultProps) {
   const { cls, meta, lifetimeEp } = view;
   const ordered = useMemo(() => {
     const byId = new Map(meta.badges.map((b) => [b.id, b]));
-    return cls.b.map((id) => byId.get(id)).filter((b): b is BadgeMeta => !!b).sort((a, b) => b.score - a.score);
+    return cls.b.map((id) => byId.get(id)).filter((b): b is BadgeMeta => !!b).sort((a, b) => b.score - a.score)
+      .reverse(); // least rare first, so the rarest lands last (each new one slots in at the top)
   }, [cls, meta]);
   const scoring = useMemo(() => new Set(cls.s), [cls]);
   const prevLifetime = Math.max(0, lifetimeEp - cls.ep);
@@ -74,7 +75,7 @@ export function RevealResult({ view, shareText, onNewDay }: RevealResultProps) {
       // Follow the newest badge once its slot has opened.
       at(when + 450, () => {
         const slots = rootRef.current?.querySelectorAll('[data-badge-slot]');
-        slots?.[slots.length - 1]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        slots?.[0]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     });
     t += (times[times.length - 1] ?? 0) + T.badgeSummaryDelay + T.rarityRevealAfterSummary;

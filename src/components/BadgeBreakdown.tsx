@@ -4,7 +4,7 @@ import { BadgeCard } from './BadgeCard';
 export interface BadgeBreakdownProps {
   cls: ClassRecord;
   meta: Meta;
-  /** During the reveal: how many badges (in display order) are visible so far. */
+  /** During the reveal: how many badges are visible so far, counted from the bottom (least rare). */
   shown?: number;
 }
 
@@ -29,7 +29,7 @@ export function BadgeBreakdown({ cls, meta, shown }: BadgeBreakdownProps) {
         </span>
       </div>
       <div className="flex flex-col">
-        {(shown === undefined ? badges : badges.slice(0, shown)).map((b) => (
+        {(shown === undefined ? badges : badges.slice(badges.length - shown)).map((b) => (
           <div key={b.id} className={shown === undefined ? 'pb-3' : 'badge-slot'} data-badge-slot>
             <div className={shown === undefined ? undefined : 'badge-slot-inner'}>
               <div className={shown === undefined ? undefined : 'badge-pop pb-3'}>
