@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T00:29:17.129Z",
+ "generatedAt": "2026-12-10T00:35:44.128Z",
  "N": 5180,
  "sources": {
   "catalog": "2026-12-09",
@@ -1162,6 +1162,7 @@
    "label": "Palindrome",
    "description": "Digits read the same both ways.",
    "emoji": "🪞",
+   "family": "SYMMETRY",
    "score": 3648,
    "p": 0.027413,
    "tier": "rare",
@@ -1270,6 +1271,7 @@
    "label": "101",
    "description": "The number after the dot is 101.",
    "emoji": "🎓",
+   "family": "SYMMETRY",
    "score": 25000,
    "p": 0.002317,
    "tier": "anomaly",
@@ -1280,6 +1282,7 @@
    "label": "Binary",
    "description": "Every digit is a 0 or a 1.",
    "emoji": "💾",
+   "family": "SYMMETRY",
    "score": 12950,
    "p": 0.007722,
    "tier": "epic",
