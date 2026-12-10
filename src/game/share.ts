@@ -18,7 +18,7 @@ export function sharePercentile(pc: number, bp: number): string | null {
   return null;
 }
 
-export function buildShareText(cls: ClassRecord, meta: Meta, siteUrl: string): string {
+export function buildShareText(cls: ClassRecord, meta: Meta, siteUrl: string, title = 'MITdle'): string {
   const byId = new Map(meta.badges.map((b) => [b.id, b]));
   const badges = cls.b
     .map((id) => byId.get(id))
@@ -27,7 +27,7 @@ export function buildShareText(cls: ClassRecord, meta: Meta, siteUrl: string): s
 
   const pct = sharePercentile(cls.pc, cls.bp);
   const lines: string[] = [
-    `MITdle 🎲 ${cls.id}`,
+    `${title} 🎲 ${cls.id}`,
     cls.t,
     '',
     `${TIER_SQUARE[cls.tr]} ${cls.tr.toUpperCase()}${pct ? ` • ${pct}` : ''}`,

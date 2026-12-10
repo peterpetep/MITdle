@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { BadgeMeta, RollView } from '../shared/types';
 import { ROLL_REVEAL_TIMING as T, badgeRevealTimes, prefersReducedMotion, type RollRevealTiming } from '../game/timing';
 import { ResultScreen, type RevealState } from './ResultScreen';
@@ -11,6 +11,8 @@ export interface RevealResultProps {
   view: RollView;
   shareText: string;
   onNewDay?: () => void;
+  nextAction?: ReactNode;
+  lifetimeLabel?: string;
 }
 
 /**
@@ -19,7 +21,7 @@ export interface RevealResultProps {
  * with a glow → tier/percentile/rank → lifetime EP ticks up → share + countdown.
  * Tap anywhere to skip to the end.
  */
-export function RevealResult({ view, shareText, onNewDay }: RevealResultProps) {
+export function RevealResult({ view, shareText, onNewDay, nextAction, lifetimeLabel }: RevealResultProps) {
   const { cls, meta, lifetimeEp } = view;
   const ordered = useMemo(() => {
     const byId = new Map(meta.badges.map((b) => [b.id, b]));
@@ -103,6 +105,8 @@ export function RevealResult({ view, shareText, onNewDay }: RevealResultProps) {
         view={view}
         shareText={shareText}
         onNewDay={onNewDay}
+        nextAction={nextAction}
+        lifetimeLabel={lifetimeLabel}
         reveal={{ stage, badgesShown: shown, ep, lifetime, floats }}
       />
     </div>

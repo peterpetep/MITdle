@@ -30,6 +30,10 @@ export interface ResultScreenProps {
   onNewDay?: () => void;
   /** When set, the screen is mid-reveal; omit for the static final screen. */
   reveal?: RevealState;
+  /** Replaces the "Next roll in" countdown (used by Unlimited mode). */
+  nextAction?: ReactNode;
+  /** Label under the lifetime EP total. */
+  lifetimeLabel?: string;
 }
 
 const META_LABEL = 'type-meta uppercase tracking-[var(--type-label-tracking)] text-prose-3';
@@ -53,7 +57,7 @@ function Section({ show, children, className = '' }: { show: boolean; children: 
 }
 
 /** Result screen in §6.4 order; with `reveal` it builds itself up stage by stage. */
-export function ResultScreen({ view, shareText, onNewDay, reveal }: ResultScreenProps) {
+export function ResultScreen({ view, shareText, onNewDay, reveal, nextAction, lifetimeLabel = 'Your Lifetime EP' }: ResultScreenProps) {
   const { cls, meta, lifetimeEp, msUntilNext } = view;
   const stage = reveal?.stage ?? 99;
   const tierLanded = stage >= 2;
@@ -99,7 +103,7 @@ export function ResultScreen({ view, shareText, onNewDay, reveal }: ResultScreen
       {/* 6. lifetime */}
       <Section show={stage >= 3} className="pt-6">
         <div className="font-mono text-3xl font-bold tabular-nums text-prose">{fmtInt(reveal ? reveal.lifetime : lifetimeEp)} EP</div>
-        <div className={`${META_LABEL} mt-1`}>Your Lifetime EP</div>
+        <div className={`${META_LABEL} mt-1`}>{lifetimeLabel}</div>
       </Section>
 
       {/* 7. share + countdown */}
@@ -107,10 +111,12 @@ export function ResultScreen({ view, shareText, onNewDay, reveal }: ResultScreen
         <div className="flex items-center gap-3">
           <ShareButton text={shareText} />
           <HydrantButton id={cls.id} aliases={cls.al} />
-          <div className="flex items-center gap-2">
-            <span className={META_LABEL}>Next roll in</span>
-            <Countdown msUntilNext={msUntilNext} onZero={onNewDay} className="text-sm" />
-          </div>
+          {nextAction ?? (
+            <div className="flex items-center gap-2">
+              <span className={META_LABEL}>Next roll in</span>
+              <Countdown msUntilNext={msUntilNext} onZero={onNewDay} className="text-sm" />
+            </div>
+          )}
         </div>
       </Section>
 

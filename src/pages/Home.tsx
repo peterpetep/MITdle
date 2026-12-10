@@ -14,6 +14,8 @@ export interface HomeProps {
   /** A previous day's roll, if any (§2.2 "Your last roll"). */
   lastRoll?: ClassRecord | null;
   meta?: Meta | null;
+  /** Line under the placeholder. */
+  tagline?: string;
 }
 
 type Phase = 'idle' | 'loading' | 'revealing' | 'done';
@@ -26,7 +28,7 @@ async function devRoll(): Promise<ClassRecord> {
   return classes.find((c) => c.id === forced) ?? classes[Math.floor(Math.random() * classes.length)];
 }
 
-export default function Home({ roll = devRoll, onRevealDone, lastRoll, meta }: HomeProps) {
+export default function Home({ roll = devRoll, onRevealDone, lastRoll, meta, tagline = 'One roll per day. One class. What will yours be?' }: HomeProps) {
   const [phase, setPhase] = useState<Phase>('idle');
   const [cls, setCls] = useState<ClassRecord | null>(null);
   const [error, setError] = useState(false);
@@ -87,7 +89,7 @@ export default function Home({ roll = devRoll, onRevealDone, lastRoll, meta }: H
       <div className="font-mono text-[64px] leading-none font-bold text-gray-300 dark:text-prose-3" aria-hidden>
         ??.???
       </div>
-      <p className="text-base text-prose-2">One roll per day. One class. What will yours be?</p>
+      <p className="text-base text-prose-2">{tagline}</p>
       <div className={'w-full ' + (error ? 'animate-shake' : '')}>
         <RollButton onClick={handleRoll} loading={phase === 'loading'} />
       </div>
