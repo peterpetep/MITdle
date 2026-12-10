@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { digitLockTimes, prefersReducedMotion } from '../game/timing';
 import { NumberCard } from './NumberCard';
+import { revealTimeout } from '../game/revealClock';
 
 interface NumberRevealProps {
   id: string;
@@ -43,12 +44,10 @@ export default function NumberReveal({ id, onDone, instant }: NumberRevealProps)
     }
     setLocked(0);
     const times = digitLockTimes(slotIdx.length);
-    const timers = times.map((t, k) => window.setTimeout(() => setLocked(k + 1), t));
-    const end = window.setTimeout(() => doneRef.current?.(), times[times.length - 1] ?? 0);
-    return () => {
-      timers.forEach(clearTimeout);
-      clearTimeout(end);
-    };
+    // Reveal clock: holding the page fast-forwards these.
+    const cancels = times.map((t, k) => revealTimeout(() => setLocked(k + 1), t));
+    cancels.push(revealTimeout(() => doneRef.current?.(), times[times.length - 1] ?? 0));
+    return () => cancels.forEach((c) => c());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, skip]);
 

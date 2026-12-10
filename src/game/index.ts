@@ -5,3 +5,4 @@ export * from './game';
 export * from './share';
 export * from './rollover';
 export * from './hydrant';
+export * from './revealClock';

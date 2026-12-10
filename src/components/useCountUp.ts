@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '../game/timing';
+import { onRevealFrame, revealNow, revealTimeout } from '../game/revealClock';
 
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
@@ -20,16 +21,17 @@ export function useCountUp(target: number, durationMs = 700, opts: { from?: numb
     }
     const start = valueRef.current;
     if (start === target) return;
-    let raf = 0;
-    let t0 = 0;
-    const tick = (now: number) => {
-      if (!t0) t0 = now;
-      const p = Math.min(1, (now - t0) / durationMs);
-      setValue(Math.round(start + (target - start) * easeOut(p)));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    const timer = setTimeout(() => { raf = requestAnimationFrame(tick); }, delayMs);
-    return () => { clearTimeout(timer); cancelAnimationFrame(raf); };
+    // Runs on the reveal clock, so holding the page speeds the count-up too.
+    let stopFrames = () => {};
+    const cancelDelay = revealTimeout(() => {
+      const t0 = revealNow();
+      stopFrames = onRevealFrame(() => {
+        const p = Math.min(1, (revealNow() - t0) / durationMs);
+        setValue(Math.round(start + (target - start) * easeOut(p)));
+        if (p >= 1) stopFrames();
+      });
+    }, delayMs);
+    return () => { cancelDelay(); stopFrames(); };
   }, [target, durationMs, delayMs, enabled]);
 
   return value;

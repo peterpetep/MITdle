@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Toaster } from 'sonner';
 import { CircleHelp, RotateCcw } from 'lucide-react';
 import Home from '../pages/Home';
-import { RevealResult } from '../components';
+import { HoldToSpeed, RevealResult } from '../components';
 import { buildShareText, findClass, loadData, pickIndex, type GameData } from '../game';
 import type { ClassRecord, RollView } from '../shared/types';
 import { readUnlimited, recordUnlimitedRoll } from './storage';
@@ -127,12 +127,13 @@ function UnlimitedGame() {
 export default function UnlimitedApp() {
   return (
     <>
-      <div className="flex h-[100dvh] flex-col overflow-hidden bg-site-bg text-prose">
+      <div className="flex h-[100dvh] flex-col overflow-hidden bg-site-bg text-prose select-none [-webkit-touch-callout:none]">
         <Header />
         <main className="flex-1 overflow-y-auto">
           <UnlimitedGame />
         </main>
       </div>
+      <HoldToSpeed />
       <Toaster position="bottom-center" />
     </>
   );

@@ -3,6 +3,7 @@ import type { BadgeMeta, RollView } from '../shared/types';
 import { ROLL_REVEAL_TIMING as T, badgeRevealTimes, prefersReducedMotion, type RollRevealTiming } from '../game/timing';
 import { ResultScreen, type RevealState } from './ResultScreen';
 import { useCountUp } from './useCountUp';
+import { revealTimeout } from '../game/revealClock';
 
 /** RNGdle's §6.3 badge curve, stretched so each badge gets its own beat. */
 const SLOW = { ...T, badgeRevealBase: 1100, badgeRevealMax: 2400 } as unknown as RollRevealTiming;
@@ -37,7 +38,7 @@ export function RevealResult({ view, shareText, onNewDay, nextAction, lifetimeLa
   const [epTarget, setEpTarget] = useState(reduce ? cls.ep : 0);
   const [lifeTarget, setLifeTarget] = useState(reduce ? lifetimeEp : prevLifetime);
   const [floats, setFloats] = useState<RevealState['floats']>([]);
-  const timers = useRef<number[]>([]);
+  const timers = useRef<Array<() => void>>([]);
   const rootRef = useRef<HTMLDivElement>(null);
 
   const ep = useCountUp(epTarget, T.epAnimateDuration + 200, { from: epTarget });
@@ -46,7 +47,7 @@ export function RevealResult({ view, shareText, onNewDay, nextAction, lifetimeLa
   const scroller = () => rootRef.current?.closest('main') ?? null;
 
   const skip = () => {
-    timers.current.forEach(clearTimeout);
+    timers.current.forEach((cancel) => cancel());
     timers.current = [];
     setStage(4);
     setShown(ordered.length);
@@ -57,7 +58,8 @@ export function RevealResult({ view, shareText, onNewDay, nextAction, lifetimeLa
 
   useEffect(() => {
     if (reduce) return;
-    const at = (ms: number, fn: () => void) => timers.current.push(window.setTimeout(fn, ms));
+    // Reveal clock: holding the page fast-forwards the whole sequence.
+    const at = (ms: number, fn: () => void) => timers.current.push(revealTimeout(fn, ms));
     let t = T.badgeStartAfterNumber;
     at(t, () => setStage(1));
     const times = badgeRevealTimes(ordered.length, SLOW);
@@ -93,7 +95,7 @@ export function RevealResult({ view, shareText, onNewDay, nextAction, lifetimeLa
     t += T.epTickUpDuration + T.revealEndBuffer;
     at(t, () => setStage(4));
     return () => {
-      timers.current.forEach(clearTimeout);
+      timers.current.forEach((cancel) => cancel());
       timers.current = [];
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
