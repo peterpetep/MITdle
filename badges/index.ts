@@ -16,6 +16,8 @@ function defs(key: FactKey | null, list: Simple[]): BadgeDef[] {
   return list.map((b) => ({ contributors: key ? fact(key) : whole, tests: T(), ...b }));
 }
 
+const STEM_DEPT = /^(1|2|3|5|6|7|8|10|12|16|18|20|22)$/;
+const allDepts = (c: MitClass) => new Set([c.dept, ...c.aliases.map((a) => a.split('.')[0])]);
 const title = (re: RegExp) => (c: MitClass) => re.test(c.title);
 
 export const STATIC_BADGES: BadgeDef[] = [
@@ -27,6 +29,9 @@ export const STATIC_BADGES: BadgeDef[] = [
     { id: 'TERMS_FALL', label: 'Fall Only', emoji: '🍂', family: 'TERMS', description: 'Offered in fall, not spring.', check: (c) => c.terms.fall && !c.terms.spring },
     { id: 'TERMS_SPRING', label: 'Spring Only', emoji: '🌸', family: 'TERMS', description: 'Offered in spring, not fall.', check: (c) => c.terms.spring && !c.terms.fall },
     { id: 'TERMS_BOTH', label: 'Year-Round', emoji: '🔁', family: 'TERMS', description: 'Offered fall and spring.', check: (c) => c.terms.fall && c.terms.spring },
+    { id: 'ALL_SEASONS', label: 'Never Sleeps', emoji: '🌀', family: 'TERMS', description: 'Offered fall, IAP, spring and summer.', check: (c) => c.terms.fall && c.terms.spring && c.terms.iap && c.terms.summer },
+    { id: 'IAP_ONLY', label: 'Winter Only', emoji: '⛄', family: 'TERMS', description: 'Offered in IAP, not fall or spring.', check: (c) => c.terms.iap && !c.terms.fall && !c.terms.spring },
+    { id: 'SUMMER_ONLY', label: 'Summer Only', emoji: '🏖️', family: 'TERMS', description: 'Offered only in summer.', check: (c) => c.terms.summer && !c.terms.fall && !c.terms.spring && !c.terms.iap },
     { id: 'IAP', label: 'IAP', emoji: '❄️', description: 'Offered during IAP.', check: (c) => c.terms.iap },
     { id: 'SUMMER', label: 'Summer', emoji: '☀️', description: 'Offered in summer.', check: (c) => c.terms.summer },
     { id: 'HALF_TERM', label: 'Half-Term', emoji: '⏱️', description: 'Runs for half a term.', check: (c) => c.halfTerm },
@@ -44,7 +49,8 @@ export const STATIC_BADGES: BadgeDef[] = [
     { id: 'UNITS_ARRANGED', label: 'Choose Your Own', emoji: '🎛️', family: 'UNITS', description: 'Units arranged.', check: (c) => c.unitsArranged },
     { id: 'LAB_HEAVY', label: 'Lab Rat', emoji: '🧪', description: 'At least as much lab as lecture.', check: (c) => !!c.units && c.units.lab > 0 && c.units.lab >= c.units.lec },
     { id: 'NO_PREP', label: 'No Homework', emoji: '🛋️', description: 'Zero prep hours.', check: (c) => !!c.units && c.units.prep === 0 },
-    { id: 'PREP_HEAVY', label: 'Pset Factory', emoji: '📚', description: 'Prep at least twice class time.', check: (c) => !!c.units && c.units.prep >= 8 && c.units.prep >= 2 * (c.units.lec + c.units.lab) },
+    { id: 'PREP_HEAVY', label: 'Pset Factory', emoji: '📚', description: '10 or more prep hours a week.', check: (c) => !!c.units && c.units.prep >= 10 },
+    { id: 'GHOST_LECTURE', label: 'Ghost Lecture', emoji: '👻', description: 'No lecture or lab hours, only prep.', check: (c) => !!c.units && c.units.lec === 0 && c.units.lab === 0 && c.units.prep > 0 },
     { id: 'PDF', label: 'Safety Net', emoji: '🪂', description: 'Graded P/D/F.', check: (c) => c.pdf },
   ]),
   ...defs('gir', [
@@ -57,6 +63,7 @@ export const STATIC_BADGES: BadgeDef[] = [
     { id: 'HASS_A', label: 'HASS-A', emoji: '🎨', family: 'HASS', description: 'Arts.', check: (c) => c.hass === 'A' },
     { id: 'HASS_S', label: 'HASS-S', emoji: '🌍', family: 'HASS', description: 'Social sciences.', check: (c) => c.hass === 'S' },
     { id: 'HASS_E', label: 'HASS-E', emoji: '🧭', family: 'HASS', description: 'HASS elective.', check: (c) => c.hass === 'E' },
+    { id: 'ENGINEER_HASS', label: "Engineer's HASS", emoji: '🔧', description: 'A HASS subject from a science or engineering course.', check: (c) => !!c.hass && STEM_DEPT.test(c.dept) },
   ]),
   ...defs('ci', [
     { id: 'CI_H', label: 'CI-H', emoji: '✍️', family: 'CI', description: 'Communication intensive (HASS).', check: (c) => c.ci === 'CI-H' },
@@ -72,6 +79,7 @@ export const STATIC_BADGES: BadgeDef[] = [
     { id: 'TRIPLE_LISTED', label: 'Triple Threat', emoji: '🔱', family: 'CROSSLIST', description: 'Listed under three numbers.', check: (c) => c.aliases.length === 2 },
     { id: 'HYDRA', label: 'Hydra', emoji: '🐉', family: 'CROSSLIST', description: 'Listed under four or more numbers.', check: (c) => c.aliases.length >= 3 },
     { id: 'MEETS_WITH', label: 'Meets With', emoji: '🤝', description: 'Meets with another subject.', check: (c) => c.meetsWith },
+    { id: 'SIX_MEETS_EIGHTEEN', label: '6 meets 18', emoji: '🤝', description: 'Cross-listed between Course 6 and Course 18.', check: (c) => { const d = allDepts(c); return d.has('6') && d.has('18'); } },
     { id: 'EXCLUSIVE', label: 'Mutually Exclusive', emoji: '🚫', description: 'Credit cannot also be received for another subject.', check: (c) => c.creditExclusion },
   ]),
   ...defs('title', [
@@ -81,6 +89,7 @@ export const STATIC_BADGES: BadgeDef[] = [
     { id: 'THESIS', label: 'Thesis Grind', emoji: '📝', description: 'Title says Thesis.', check: title(/\bThesis\b/i) },
     { id: 'LAB_TITLE', label: 'Lab Coat', emoji: '🥼', description: 'Title says Laboratory.', check: title(/\bLab(oratory)?\b/i) },
     { id: 'WORDY', label: 'Wordy', emoji: '🦜', description: 'Title is eight words or more.', check: (c) => c.title.split(/\s+/).length >= 8 },
+    { id: 'QUESTION', label: 'Asking Questions', emoji: '❓', description: 'Title asks a question.', check: (c) => c.title.includes('?') },
     { id: 'TERSE', label: 'Terse', emoji: '🤐', description: 'Title is one word.', check: (c) => c.title.trim().split(/\s+/).length === 1 },
   ]),
 ];

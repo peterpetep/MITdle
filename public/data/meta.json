@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T23:23:56.720Z",
+ "generatedAt": "2026-12-10T00:25:40.821Z",
  "N": 5180,
  "sources": {
   "catalog": "2026-12-09",
@@ -210,7 +210,7 @@
    "description": "Humanities",
    "emoji": "📖",
    "family": "DEPT",
-   "score": 103600,
+   "score": 25000,
    "p": 0.000965,
    "tier": "mythic",
    "contributor": "chars"
@@ -320,7 +320,7 @@
    "description": "Aerospace Studies (AS)",
    "emoji": "🛩️",
    "family": "DEPT",
-   "score": 25900,
+   "score": 25000,
    "p": 0.003861,
    "tier": "epic",
    "contributor": "chars"
@@ -353,7 +353,7 @@
    "description": "Computational and Systems Biology (CSB)",
    "emoji": "🔬",
    "family": "DEPT",
-   "score": 103600,
+   "score": 25000,
    "p": 0.000965,
    "tier": "mythic",
    "contributor": "chars"
@@ -364,7 +364,7 @@
    "description": "Computational Science and Engineering (CSE)",
    "emoji": "🖥️",
    "family": "DEPT",
-   "score": 103600,
+   "score": 25000,
    "p": 0.000965,
    "tier": "mythic",
    "contributor": "chars"
@@ -386,7 +386,7 @@
    "description": "Engineering and Management (EM)",
    "emoji": "🛠️",
    "family": "DEPT",
-   "score": 32375,
+   "score": 25000,
    "p": 0.003089,
    "tier": "epic",
    "contributor": "chars"
@@ -430,7 +430,7 @@
    "description": "Making and Design (MAD)",
    "emoji": "🖌️",
    "family": "DEPT",
-   "score": 103600,
+   "score": 25000,
    "p": 0.000965,
    "tier": "mythic",
    "contributor": "chars"
@@ -452,7 +452,7 @@
    "description": "Military Science (MS)",
    "emoji": "🎖️",
    "family": "DEPT",
-   "score": 57556,
+   "score": 25000,
    "p": 0.001737,
    "tier": "anomaly",
    "contributor": "chars"
@@ -463,7 +463,7 @@
    "description": "Naval Science (NS)",
    "emoji": "⚓",
    "family": "DEPT",
-   "score": 37000,
+   "score": 25000,
    "p": 0.002703,
    "tier": "anomaly",
    "contributor": "chars"
@@ -485,7 +485,7 @@
    "description": "Special Programs",
    "emoji": "🎓",
    "family": "DEPT",
-   "score": 39846,
+   "score": 25000,
    "p": 0.00251,
    "tier": "anomaly",
    "contributor": "chars"
@@ -569,6 +569,42 @@
    "score": 525,
    "p": 0.190541,
    "tier": "common",
+   "contributor": "fact",
+   "factKey": "terms"
+  },
+  {
+   "id": "ALL_SEASONS",
+   "label": "Never Sleeps",
+   "description": "Offered fall, IAP, spring and summer.",
+   "emoji": "🌀",
+   "family": "TERMS",
+   "score": 1837,
+   "p": 0.05444,
+   "tier": "uncommon",
+   "contributor": "fact",
+   "factKey": "terms"
+  },
+  {
+   "id": "IAP_ONLY",
+   "label": "Winter Only",
+   "description": "Offered in IAP, not fall or spring.",
+   "emoji": "⛄",
+   "family": "TERMS",
+   "score": 2195,
+   "p": 0.04556,
+   "tier": "uncommon",
+   "contributor": "fact",
+   "factKey": "terms"
+  },
+  {
+   "id": "SUMMER_ONLY",
+   "label": "Summer Only",
+   "description": "Offered only in summer.",
+   "emoji": "🏖️",
+   "family": "TERMS",
+   "score": 11261,
+   "p": 0.00888,
+   "tier": "epic",
    "contributor": "fact",
    "factKey": "terms"
   },
@@ -723,11 +759,22 @@
   {
    "id": "PREP_HEAVY",
    "label": "Pset Factory",
-   "description": "Prep at least twice class time.",
+   "description": "10 or more prep hours a week.",
    "emoji": "📚",
-   "score": 213,
-   "p": 0.47027,
-   "tier": "common",
+   "score": 5029,
+   "p": 0.019884,
+   "tier": "rare",
+   "contributor": "fact",
+   "factKey": "units"
+  },
+  {
+   "id": "GHOST_LECTURE",
+   "label": "Ghost Lecture",
+   "description": "No lecture or lab hours, only prep.",
+   "emoji": "👻",
+   "score": 19185,
+   "p": 0.005212,
+   "tier": "epic",
    "contributor": "fact",
    "factKey": "units"
   },
@@ -820,9 +867,20 @@
    "description": "HASS elective.",
    "emoji": "🧭",
    "family": "HASS",
-   "score": 51800,
+   "score": 25000,
    "p": 0.001931,
    "tier": "anomaly",
+   "contributor": "fact",
+   "factKey": "hass"
+  },
+  {
+   "id": "ENGINEER_HASS",
+   "label": "Engineer's HASS",
+   "description": "A HASS subject from a science or engineering course.",
+   "emoji": "🔧",
+   "score": 15697,
+   "p": 0.006371,
+   "tier": "epic",
    "contributor": "fact",
    "factKey": "hass"
   },
@@ -844,7 +902,7 @@
    "description": "Communication intensive (writing).",
    "emoji": "🖋️",
    "family": "CI",
-   "score": 27263,
+   "score": 25000,
    "p": 0.003668,
    "tier": "epic",
    "contributor": "fact",
@@ -930,6 +988,16 @@
    "contributor": "whole"
   },
   {
+   "id": "SIX_MEETS_EIGHTEEN",
+   "label": "6 meets 18",
+   "description": "Cross-listed between Course 6 and Course 18.",
+   "emoji": "🤝",
+   "score": 25000,
+   "p": 0.003861,
+   "tier": "epic",
+   "contributor": "whole"
+  },
+  {
    "id": "EXCLUSIVE",
    "label": "Mutually Exclusive",
    "description": "Credit cannot also be received for another subject.",
@@ -1002,6 +1070,17 @@
    "score": 875,
    "p": 0.114286,
    "tier": "common",
+   "contributor": "fact",
+   "factKey": "title"
+  },
+  {
+   "id": "QUESTION",
+   "label": "Asking Questions",
+   "description": "Title asks a question.",
+   "emoji": "❓",
+   "score": 25000,
+   "p": 0.000579,
+   "tier": "mythic",
    "contributor": "fact",
    "factKey": "title"
   },
@@ -1116,7 +1195,7 @@
    "description": "Four of the same digit in a row.",
    "emoji": "💰",
    "family": "REPEAT",
-   "score": 51800,
+   "score": 25000,
    "p": 0.001931,
    "tier": "anomaly",
    "contributor": "chars"
@@ -1138,7 +1217,7 @@
    "description": "Four digits counting up or down.",
    "emoji": "🚀",
    "family": "STRAIGHT",
-   "score": 64750,
+   "score": 25000,
    "p": 0.001544,
    "tier": "anomaly",
    "contributor": "chars"
@@ -1171,9 +1250,50 @@
    "description": "Ends in 000.",
    "emoji": "🛞",
    "family": "ROUND",
-   "score": 32375,
+   "score": 25000,
    "p": 0.003089,
    "tier": "epic",
+   "contributor": "chars"
+  },
+  {
+   "id": "ECHO",
+   "label": "Echo",
+   "description": "The number after the dot repeats the course.",
+   "emoji": "🔁",
+   "score": 25000,
+   "p": 0.002317,
+   "tier": "anomaly",
+   "contributor": "chars"
+  },
+  {
+   "id": "ONE_OH_ONE",
+   "label": "101",
+   "description": "The number after the dot is 101.",
+   "emoji": "🎓",
+   "score": 25000,
+   "p": 0.002317,
+   "tier": "anomaly",
+   "contributor": "chars"
+  },
+  {
+   "id": "BINARY",
+   "label": "Binary",
+   "description": "Every digit is a 0 or a 1.",
+   "emoji": "💾",
+   "score": 12950,
+   "p": 0.007722,
+   "tier": "epic",
+   "contributor": "chars"
+  },
+  {
+   "id": "JACKPOT",
+   "label": "Jackpot",
+   "description": "Every digit is the same.",
+   "emoji": "🎲",
+   "family": "REPEAT",
+   "score": 25000,
+   "p": 0.002317,
+   "tier": "anomaly",
    "contributor": "chars"
   },
   {
@@ -1209,15 +1329,58 @@
    "contributor": "chars"
   },
   {
+   "id": "DOUBLE_O",
+   "label": "Double-O",
+   "description": "Contains 007.",
+   "emoji": "🕶️",
+   "family": "MEME",
+   "score": 25000,
+   "p": 0.001351,
+   "tier": "anomaly",
+   "contributor": "chars"
+  },
+  {
+   "id": "SIX_SEVEN",
+   "label": "6-7",
+   "description": "Contains 67.",
+   "emoji": "🤷",
+   "family": "MEME",
+   "score": 5029,
+   "p": 0.019884,
+   "tier": "rare",
+   "contributor": "chars"
+  },
+  {
+   "id": "NOT_FOUND",
+   "label": "404",
+   "description": "Contains 404.",
+   "emoji": "🚫",
+   "family": "MEME",
+   "score": 25000,
+   "p": 0.001544,
+   "tier": "anomaly",
+   "contributor": "chars"
+  },
+  {
    "id": "PI",
    "label": "Pi",
    "description": "Contains 314.",
    "emoji": "🥧",
    "family": "MEME",
-   "score": 259000,
+   "score": 25000,
    "p": 0.000386,
    "tier": "mythic",
    "contributor": "chars"
+  },
+  {
+   "id": "LEGEND",
+   "label": "Legend",
+   "description": "A famous MIT class.",
+   "emoji": "🏆",
+   "score": 21583,
+   "p": 0.004633,
+   "tier": "epic",
+   "contributor": "whole"
   }
  ],
  "deptNames": {
