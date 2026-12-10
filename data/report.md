@@ -1,6 +1,6 @@
 # MITdle data report
 
-Catalog snapshot: 2026-12-09 · generated 2026-12-10T00:25:44.531Z
+Catalog snapshot: 2026-12-09 · generated 2026-12-10T00:29:19.751Z
 
 - Courseblocks parsed: **6121**
 - Distinct classes (N): **5180** ✅

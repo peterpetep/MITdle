@@ -113,11 +113,13 @@ export function parseBlock($: cheerio.CheerioAPI, el: any, deptName: string): Ra
   const prereq = prereqEl.length
     ? parsePrereq(prereqEl.text(), linkTitles)
     : { prereqNone: true, prereqPermissionOnly: false, prereqCount: 0 };
-  const desc = firstSentence(b.find('p.courseblockdesc').text());
+  const descText = b.find('p.courseblockdesc').text();
+  const desc = firstSentence(descText);
+  const descFull = descText.replace(/\s+/g, ' ').trim();
   return {
     id, title, deptName, sameAs,
     cls: {
-      id, dept: deptOf(id), deptName, title, desc,
+      id, dept: deptOf(id), deptName, title, desc, descFull,
       ...terms, ...hours, ...prereq,
       meetsWith: meetsWith || /Subject meets with/i.test(extra.text()),
       creditExclusion: /Credit cannot also be received/i.test(allText),

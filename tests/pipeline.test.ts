@@ -24,6 +24,7 @@ describe('parser fixtures', () => {
     expect(r.cls.units).toEqual({ lec: 4, lab: 0, prep: 8 });
     expect(r.cls.level).toBe('U');
     expect(r.cls.desc).toBe('Does things.');
+    expect(r.cls.descFull).toBe('Does things. More.');
   });
   it('units arranged + P/D/F', () => {
     expect(parseHours('Units arranged [P/D/F]')).toMatchObject({ units: null, unitsArranged: true, pdf: true, gir: null });
