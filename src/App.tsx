@@ -1,11 +1,17 @@
-import { lazy, Suspense, type ReactNode } from 'react';
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, HashRouter, Link, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { CircleHelp, Trophy } from 'lucide-react';
 import About from './pages/About';
 import LocalGame from './pages/LocalGame';
+import Privacy from './pages/Privacy';
+import SignIn, { SignInDialogHost, rememberInvite } from './pages/SignIn';
+import AuthCallback from './pages/AuthCallback';
+import Welcome from './pages/Welcome';
+import Settings from './pages/Settings';
+import { HeaderAccount } from './components/HeaderAccount';
 import { PreviewRoute, previewId, IntroModal } from './components';
-import { apiEnabled, ApiProvider } from './api';
+import { ApiProvider, apiEnabled } from './api';
 
 // Server-mode pages load on demand, so the static (Pages) bundle stays as it was.
 const ServerGame = lazy(() => import('./pages/ServerGame'));
@@ -39,6 +45,7 @@ function Header() {
         <a href={REPO_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-prose">
           <GithubMark className="size-5" />
         </a>
+        {apiEnabled && <HeaderAccount />}
       </nav>
     </header>
   );
@@ -50,12 +57,10 @@ function GameRoute() {
   return apiEnabled ? <ServerGame /> : <LocalGame />;
 }
 
-/** Static mode: HashRouter (GitHub Pages). Server mode: real paths, so links like /u/:name work. */
-function Router({ children }: { children: ReactNode }) {
-  if (!apiEnabled) return <HashRouter>{children}</HashRouter>;
-  const basename = import.meta.env.BASE_URL.replace(/\/+$/, '') || undefined;
-  return <BrowserRouter basename={basename}>{children}</BrowserRouter>;
-}
+// Server mode gets real paths (/u/:name, /auth/callback…); the static Pages build keeps hashes.
+const Router = apiEnabled ? BrowserRouter : HashRouter;
+
+if (apiEnabled) rememberInvite();
 
 export default function App() {
   return (
@@ -68,12 +73,22 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<GameRoute />} />
                 <Route path="/about" element={<About />} />
-                {apiEnabled && <Route path="/leaderboard" element={<Leaderboard />} />}
+                <Route path="/privacy" element={<Privacy />} />
+                {apiEnabled && (
+                  <>
+                    <Route path="/signin" element={<SignIn />} />
+                    <Route path="/auth/callback" element={<AuthCallback />} />
+                    <Route path="/welcome" element={<Welcome />} />
+                    <Route path="/settings" element={<Settings />} />
+                    <Route path="/leaderboard" element={<Leaderboard />} />
+                  </>
+                )}
               </Routes>
             </Suspense>
           </main>
         </div>
         <IntroModal />
+        {apiEnabled && <SignInDialogHost />}
         <Toaster position="bottom-center" />
       </Router>
     </ApiProvider>
