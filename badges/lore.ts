@@ -16,7 +16,7 @@ export const LEGENDS: Record<string, string> = {
 /** MIT lore badges (famous classes). */
 export const LORE_BADGES: BadgeDef[] = [
   {
-    id: 'LEGEND', label: 'Legend', emoji: '🏆', description: 'A famous MIT class.',
+    id: 'LEGEND', label: 'Legend', emoji: '🏆', fixedScore: 40_000, description: 'A famous MIT class.',
     check: (c) => c.id in LEGENDS || c.aliases.some((a) => a in LEGENDS),
     contributors: () => ({ type: 'whole' }),
     tests: { match: ['8.01', '6.1210'], reject: ['18.701', '6.1211'] },

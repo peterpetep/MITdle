@@ -1,6 +1,6 @@
 # MITdle data report
 
-Catalog snapshot: 2026-12-09 · generated 2026-12-10T00:35:47.038Z
+Catalog snapshot: 2026-12-10 · generated 2026-12-11T00:13:09.498Z
 
 - Courseblocks parsed: **6121**
 - Distinct classes (N): **5180** ✅
@@ -105,8 +105,6 @@ Catalog snapshot: 2026-12-09 · generated 2026-12-10T00:35:47.038Z
 | 🤐 TERSE | Terse |  | 75 | 1.45% | 6,907 | rare |
 | 🗿 DEPT_21A | 21A | DEPT | 72 | 1.39% | 7,194 | rare |
 | 🔭 DEPT_STS | STS | DEPT | 72 | 1.39% | 7,194 | rare |
-| 🔬 GIR_LAB | Institute Lab | GIR | 67 | 1.29% | 7,731 | rare |
-| 🧩 GIR_REST | REST | GIR | 65 | 1.25% | 7,969 | rare |
 | 🦠 DEPT_20 | Course 20 | DEPT | 61 | 1.18% | 8,492 | rare |
 | 🅰️ VARIANT | Variant |  | 57 | 1.10% | 9,088 | rare |
 | 🌍 DEPT_EC | EC | DEPT | 54 | 1.04% | 9,593 | rare |
@@ -114,7 +112,6 @@ Catalog snapshot: 2026-12-09 · generated 2026-12-10T00:35:47.038Z
 | 🧑‍🏫 DEPT_ES | ES | DEPT | 48 | 0.93% | 10,792 | epic |
 | 🏖️ SUMMER_ONLY | Summer Only | TERMS | 46 | 0.89% | 11,261 | epic |
 | 💾 BINARY | Binary | SYMMETRY | 40 | 0.77% | 12,950 | epic |
-| 🏛️ GIR | GIR | GIR | 39 | 0.75% | 13,282 | epic |
 | 🐉 HYDRA | Hydra | CROSSLIST | 38 | 0.73% | 13,632 | epic |
 | 🔗 DEPT_IDS | IDS | DEPT | 37 | 0.71% | 14,000 | epic |
 | 🚚 DEPT_SCM | SCM | DEPT | 37 | 0.71% | 14,000 | epic |
@@ -122,8 +119,9 @@ Catalog snapshot: 2026-12-09 · generated 2026-12-10T00:35:47.038Z
 | 🏃 UNITS_MARATHON | Marathon | UNITS | 31 | 0.60% | 16,710 | epic |
 | ⚧️ DEPT_WGS | WGS | DEPT | 28 | 0.54% | 18,500 | epic |
 | 👻 GHOST_LECTURE | Ghost Lecture |  | 27 | 0.52% | 19,185 | epic |
+| 🧩 GIR_REST | REST | GIR | 65 | 1.25% | 20,000 | rare |
+| 🔬 GIR_LAB | Institute Lab | GIR | 67 | 1.29% | 20,000 | rare |
 | 🌐 DEPT_CC | CC | DEPT | 24 | 0.46% | 21,583 | epic |
-| 🏆 LEGEND | Legend |  | 24 | 0.46% | 21,583 | epic |
 | 🥇 NUMBER_ONE | Number One |  | 22 | 0.42% | 23,545 | epic |
 | 📖 DEPT_21 | Course 21 | DEPT | 5 | 0.10% | 25,000 | mythic |
 | 🛩️ DEPT_AS | AS | DEPT | 20 | 0.39% | 25,000 | epic |
@@ -147,21 +145,23 @@ Catalog snapshot: 2026-12-09 · generated 2026-12-10T00:35:47.038Z
 | 🕶️ DOUBLE_O | Double-O | MEME | 7 | 0.14% | 25,000 | anomaly |
 | 🚫 NOT_FOUND | 404 | MEME | 8 | 0.15% | 25,000 | anomaly |
 | 🥧 PI | Pi | MEME | 2 | 0.04% | 25,000 | mythic |
+| 🏛️ GIR | GIR | GIR | 39 | 0.75% | 30,000 | epic |
+| 🏆 LEGEND | Legend |  | 24 | 0.46% | 40,000 | epic |
 
 ## Top 10
 
 | Rank | Id | Title | EP | Tier | Scoring badges |
 |---:|---|---|---:|---|---|
-| 1 | 21.01 | Compass Course: Moral and Social Questions about the Human Condition | 82,492 | mythic | DEPT_21, HASS_E, NUMBER_ONE, CI_H, STRAIGHT_3, CLASSIC, WORDY, TERMS_BOTH, OPEN_DOOR, LEVEL_U, UNITS_STANDARD |
-| 2 | 10.000 | Engineering Molecular Marvels: Careers and ChemE at MIT | 74,654 | mythic | QUAD, ROUND_000, BINARY, NO_PREP, DEPT_10, UNITS_SNACK, WORDY, DORMANT, OPEN_DOOR, TERMS_SPRING, LEVEL_U |
-| 3 | 18.01 | Calculus | 72,333 | mythic | NUMBER_ONE, LEGEND, GIR, TERSE, DEPT_18, EXCLUSIVE, CLASSIC, TERMS_BOTH, OPEN_DOOR, LEVEL_U, UNITS_STANDARD |
-| 4 | AS.111 | Leadership Laboratory | 68,248 | mythic | DEPT_AS, JACKPOT, BINARY, LAB_TITLE, LAB_HEAVY, LETTER_DEPT, TERMS_FALL, LEVEL_U |
-| 5 | CSE.999 | Experiential Learning in Computational Science and Engineering | 67,796 | mythic | DEPT_CSE, JACKPOT, SUMMER_ONLY, PALINDROME, SUMMER, UNITS_ARRANGED, LETTER_DEPT, REPEATABLE, OPEN_DOOR, LEVEL_G |
-| 6 | 8.01 | Physics I | 66,392 | mythic | NUMBER_ONE, LEGEND, GIR, DEPT_8, EXCLUSIVE, CLASSIC, TERMS_FALL, OPEN_DOOR, LEVEL_U, UNITS_STANDARD |
-| 7 | 1.001 | Engineering Computation and Data Science | 65,329 | mythic | ECHO, NUMBER_ONE, BINARY, DEPT_1, MEETS_WITH, PAIR, TERMS_SPRING, LEVEL_G, UNITS_STANDARD |
-| 8 | SP.100 | Interphase | 63,845 | mythic | DEPT_SP, BINARY, SUMMER_ONLY, TERSE, ROUND_00, PDF, SUMMER, UNITS_ARRANGED, LETTER_DEPT, PAIR, LEVEL_U |
-| 9 | 21L.000 | Writing About Literature | 63,335 | mythic | CI_HW, ROUND_000, DEPT_21L, TRIPLE, STRAIGHT_3, HASS_H, CROSS_LISTED, LETTER_DEPT, OPEN_DOOR, TERMS_SPRING, LEVEL_U, UNITS_STANDARD |
-| 10 | 6.1200 | Mathematics for Computer Science | 63,216 | mythic | SIX_MEETS_EIGHTEEN, LEGEND, GIR_REST, ROUND_00, LONG_NUMBER, DEPT_6, CROSS_LISTED, TERMS_BOTH, PAIR, LEVEL_U, UNITS_STANDARD |
+| 1 | 18.01 | Calculus | 107,468 | mythic | LEGEND, GIR, NUMBER_ONE, TERSE, DEPT_18, EXCLUSIVE, CLASSIC, TERMS_BOTH, OPEN_DOOR, LEVEL_U, UNITS_STANDARD |
+| 2 | 8.01 | Physics I | 101,527 | mythic | LEGEND, GIR, NUMBER_ONE, DEPT_8, EXCLUSIVE, CLASSIC, TERMS_FALL, OPEN_DOOR, LEVEL_U, UNITS_STANDARD |
+| 3 | 6.1200 | Mathematics for Computer Science | 93,664 | mythic | LEGEND, SIX_MEETS_EIGHTEEN, GIR_REST, ROUND_00, LONG_NUMBER, DEPT_6, CROSS_LISTED, TERMS_BOTH, PAIR, LEVEL_U, UNITS_STANDARD |
+| 4 | 18.02 | Calculus | 83,669 | mythic | LEGEND, GIR, TERSE, DEPT_18, EXCLUSIVE, CLASSIC, TERMS_BOTH, LEVEL_U, UNITS_STANDARD |
+| 5 | 21.01 | Compass Course: Moral and Social Questions about the Human Condition | 82,492 | mythic | DEPT_21, HASS_E, NUMBER_ONE, CI_H, STRAIGHT_3, CLASSIC, WORDY, TERMS_BOTH, OPEN_DOOR, LEVEL_U, UNITS_STANDARD |
+| 6 | 5.111 | Principles of Chemical Science | 81,414 | mythic | LEGEND, GIR, DEPT_5, TRIPLE, EXCLUSIVE, TERMS_BOTH, OPEN_DOOR, LEVEL_U, UNITS_STANDARD |
+| 7 | 7.012 | Introductory Biology | 80,380 | mythic | LEGEND, GIR, DEPT_7, INTRO, STRAIGHT_3, EXCLUSIVE, TERMS_FALL, OPEN_DOOR, LEVEL_U, UNITS_STANDARD |
+| 8 | 7.014 | Introductory Biology | 78,484 | mythic | LEGEND, GIR, DEPT_7, INTRO, EXCLUSIVE, OPEN_DOOR, TERMS_SPRING, LEVEL_U, UNITS_STANDARD |
+| 9 | 5.112 | Principles of Chemical Science | 78,309 | mythic | LEGEND, GIR, DEPT_5, EXCLUSIVE, PAIR, TERMS_FALL, OPEN_DOOR, LEVEL_U, UNITS_STANDARD |
+| 10 | 3.091 | Introduction to Solid-State Chemistry | 78,073 | mythic | LEGEND, GIR, DEPT_3, INTRO, EXCLUSIVE, TERMS_BOTH, OPEN_DOOR, LEVEL_U, UNITS_STANDARD |
 
 ## Bottom 10 (Trash)
 

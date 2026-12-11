@@ -105,6 +105,13 @@ describe('scoring', () => {
     expect(r.badges[0].score).toBe(BADGE_SCORE_CAP);
     expect(r.badges[0].tier).toBe('mythic');
   });
+  it('fixedScore overrides the formula and the cap, but tier still follows rarity', () => {
+    const many = Array.from({ length: 100 }, (_, i) => cls(`c${i}`));
+    const common = { ...def('FAMOUS', many.slice(0, 50).map((c) => c.id)), fixedScore: 40_000 };
+    const r = score(many, [common]);
+    expect(r.badges[0].score).toBe(40_000);
+    expect(r.badges[0].tier).toBe('common');
+  });
   it('family max; non-scoring excluded', () => {
     const a = s.results.find((r) => r.c.id === 'a')!;
     expect(a.earned).toEqual(['F1', 'F2', 'HALF']);

@@ -23,7 +23,7 @@ export function score(classes: MitClass[], defs: BadgeDef[]): Scored {
     classes.forEach((c, i) => { if (def.check(c)) hits.push(i); });
     if (hits.length === 0 || hits.length === N) { dropped.push({ id: def.id, count: hits.length }); continue; }
     const p = hits.length / N;
-    const s = Math.min(Math.round(100 / p), BADGE_SCORE_CAP);
+    const s = def.fixedScore ?? Math.min(Math.round(100 / p), BADGE_SCORE_CAP);
     const sample = def.contributors(classes[hits[0]]);
     kept.push({
       id: def.id, label: def.label, description: def.description, emoji: def.emoji,

@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-10T00:35:44.128Z",
+ "generatedAt": "2026-12-11T00:13:06.540Z",
  "N": 5180,
  "sources": {
-  "catalog": "2026-12-09",
+  "catalog": "2026-12-10",
   "hydrant": null
  },
  "badges": [
@@ -795,7 +795,7 @@
    "description": "Satisfies a science core GIR.",
    "emoji": "🏛️",
    "family": "GIR",
-   "score": 13282,
+   "score": 30000,
    "p": 0.007529,
    "tier": "epic",
    "contributor": "fact",
@@ -807,7 +807,7 @@
    "description": "Satisfies the REST requirement.",
    "emoji": "🧩",
    "family": "GIR",
-   "score": 7969,
+   "score": 20000,
    "p": 0.012548,
    "tier": "rare",
    "contributor": "fact",
@@ -819,7 +819,7 @@
    "description": "Satisfies the Institute Lab requirement.",
    "emoji": "🔬",
    "family": "GIR",
-   "score": 7731,
+   "score": 20000,
    "p": 0.012934,
    "tier": "rare",
    "contributor": "fact",
@@ -1380,7 +1380,7 @@
    "label": "Legend",
    "description": "A famous MIT class.",
    "emoji": "🏆",
-   "score": 21583,
+   "score": 40000,
    "p": 0.004633,
    "tier": "epic",
    "contributor": "whole"

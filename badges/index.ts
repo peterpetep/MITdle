@@ -54,9 +54,9 @@ export const STATIC_BADGES: BadgeDef[] = [
     { id: 'PDF', label: 'Safety Net', emoji: '🪂', description: 'Graded P/D/F.', check: (c) => c.pdf },
   ]),
   ...defs('gir', [
-    { id: 'GIR', label: 'GIR', emoji: '🏛️', family: 'GIR', description: 'Satisfies a science core GIR.', check: (c) => !!c.gir && /^(CALC|PHYS|CHEM|BIOL)/.test(c.gir) },
-    { id: 'GIR_REST', label: 'REST', emoji: '🧩', family: 'GIR', description: 'Satisfies the REST requirement.', check: (c) => c.gir === 'REST' },
-    { id: 'GIR_LAB', label: 'Institute Lab', emoji: '🔬', family: 'GIR', description: 'Satisfies the Institute Lab requirement.', check: (c) => c.gir === 'LAB' || c.gir === 'Partial Lab' },
+    { id: 'GIR', label: 'GIR', emoji: '🏛️', family: 'GIR', fixedScore: 30_000, description: 'Satisfies a science core GIR.', check: (c) => !!c.gir && /^(CALC|PHYS|CHEM|BIOL)/.test(c.gir) },
+    { id: 'GIR_REST', label: 'REST', emoji: '🧩', family: 'GIR', fixedScore: 20_000, description: 'Satisfies the REST requirement.', check: (c) => c.gir === 'REST' },
+    { id: 'GIR_LAB', label: 'Institute Lab', emoji: '🔬', family: 'GIR', fixedScore: 20_000, description: 'Satisfies the Institute Lab requirement.', check: (c) => c.gir === 'LAB' || c.gir === 'Partial Lab' },
   ]),
   ...defs('hass', [
     { id: 'HASS_H', label: 'HASS-H', emoji: '📜', family: 'HASS', description: 'Humanities.', check: (c) => c.hass === 'H' },

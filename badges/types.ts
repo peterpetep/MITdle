@@ -44,6 +44,12 @@ export interface BadgeDef {
   description: string;
   emoji: string;
   family?: string;
+  /**
+   * Hand-set EP that replaces round(100 / p) and ignores the cap. Used for badges that
+   * should matter more than their rarity says (famous classes, GIRs). The badge's
+   * rarity tier still comes from how many classes actually earn it.
+   */
+  fixedScore?: number;
   check(c: MitClass): boolean;
   contributors(c: MitClass): Contributors;
   /** Real subject ids from the snapshot. */

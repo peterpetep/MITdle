@@ -33,7 +33,7 @@ export interface BadgeMeta {
   description: string;
   emoji: string;
   family?: string;
-  score: number;        // EP = min(round(100 / p), 25,000)
+  score: number;        // EP = min(round(100 / p), 25,000), or the badge's hand-set fixedScore
   p: number;            // fraction 0–1
   tier: Tier;           // badge tier (rescaled thresholds, shared/tiers.ts)
   contributor: ContributorType;
