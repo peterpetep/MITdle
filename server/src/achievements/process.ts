@@ -101,7 +101,7 @@ export async function processUser(db: DB, userId: string, opts: ProcessOptions =
     const now = new Date();
     for (const r of newRolls) {
       state = foldRoll(state, r, foldCtx);
-      note(evaluate(state, ctx), r.id, rebuilt ? r.createdAt : now);
+      note(evaluate(state, ctx), r.id, r.createdAt);
     }
     // Rules that don't depend on rolls (Plus One), and a no-roll run after a signup.
     const final = evaluate(state, ctx);

@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { HashRouter, Link, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Link, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { CircleHelp } from 'lucide-react';
 import Home from './pages/Home';
 import About from './pages/About';
+import { profileRoutes } from './pages/profile/routes';
+import { apiEnabled } from './api/config';
 import { ResultScreen, PreviewRoute, previewId, IntroModal, RevealResult } from './components';
 import {
   AlreadyRolledError,
@@ -131,20 +133,24 @@ function GameRoute() {
   return pid ? <PreviewRoute id={pid} /> : <Game />;
 }
 
+// Server mode uses real paths (/u/:name …); static mode (Pages) keeps the hash router.
+const Router = apiEnabled ? BrowserRouter : HashRouter;
+
 export default function App() {
   return (
-    <HashRouter>
+    <Router>
       <div className="flex h-[100dvh] flex-col overflow-hidden bg-site-bg text-prose">
         <Header />
         <main className="flex-1 overflow-y-auto">
           <Routes>
             <Route path="/" element={<GameRoute />} />
             <Route path="/about" element={<About />} />
+            {apiEnabled && profileRoutes}
           </Routes>
         </main>
       </div>
       <IntroModal />
       <Toaster position="bottom-center" />
-    </HashRouter>
+    </Router>
   );
 }

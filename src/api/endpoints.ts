@@ -82,8 +82,9 @@ export const api = {
       apiFetch<T.Page<T.RollView>>(`/api/users/${enc(name)}/rolls`, { query: { cursor } }),
     roll: (name: string, n: number) => apiFetch<T.RollActivity>(`/api/users/${enc(name)}/roll/${n}`),
     badges: (name: string) => apiFetch<T.BadgeCollectionResponse>(`/api/users/${enc(name)}/badges`),
-    badge: (name: string, badgeId: string) =>
-      apiFetch<T.BadgeDetailResponse>(`/api/users/${enc(name)}/badges/${enc(badgeId)}`),
+    /** `cursor` pages the rolls that earned the badge. */
+    badge: (name: string, badgeId: string, cursor?: string) =>
+      apiFetch<T.BadgeDetailResponse>(`/api/users/${enc(name)}/badges/${enc(badgeId)}`, { query: { cursor } }),
     achievements: (name: string) => apiFetch<T.AchievementsResponse>(`/api/users/${enc(name)}/achievements`),
   },
 };
