@@ -4,7 +4,10 @@ import { Toaster } from 'sonner';
 import { CircleHelp } from 'lucide-react';
 import Home from './pages/Home';
 import About from './pages/About';
-import { ResultScreen, PreviewRoute, previewId, IntroModal, RevealResult } from './components';
+import Feed from './pages/Feed';
+import Friends from './pages/Friends';
+import { apiEnabled } from './api';
+import { ResultScreen, PreviewRoute, previewId, IntroModal, RevealResult, SocialNav } from './components';
 import {
   AlreadyRolledError,
   buildShareText,
@@ -41,6 +44,7 @@ function Header() {
         <Link to="/about" aria-label="About" className="hover:text-prose">
           <CircleHelp className="size-5" />
         </Link>
+        <SocialNav />
         <a href={REPO_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-prose">
           <GithubMark className="size-5" />
         </a>
@@ -140,6 +144,8 @@ export default function App() {
           <Routes>
             <Route path="/" element={<GameRoute />} />
             <Route path="/about" element={<About />} />
+            {apiEnabled && <Route path="/feed" element={<Feed />} />}
+            {apiEnabled && <Route path="/friends" element={<Friends />} />}
           </Routes>
         </main>
       </div>

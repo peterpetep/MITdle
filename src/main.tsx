@@ -5,9 +5,12 @@ import '@fontsource/space-mono/400.css';
 import '@fontsource/space-mono/700.css';
 import './styles/index.css';
 import App from './App';
+import { ApiProvider } from './api';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ApiProvider>
+      <App />
+    </ApiProvider>
   </StrictMode>,
 );
