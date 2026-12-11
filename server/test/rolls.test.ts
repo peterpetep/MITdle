@@ -17,6 +17,7 @@ import stats from '../src/routes/stats';
 import leaderboard, { clearLeaderboardCache } from '../src/routes/leaderboard';
 import type {
   GlobalStatsResponse,
+  GuestRollResponse,
   HomeResponse,
   HomeShowcaseResponse,
   LeaderboardResponse,
@@ -107,7 +108,7 @@ describe.skipIf(!hasDb)('rolls, home, stats, leaderboards', () => {
 
     const r2 = await post(app, '/api/rolls');
     expect(r2.status).toBe(409);
-    const b2 = await r2.json();
+    const b2 = (await r2.json()) as { error: { code: string }; roll: { id: string }; lifetimeEp: number };
     expect(b2.error.code).toBe('already_rolled');
     expect(b2.roll.id).toBe(b1.roll.id);
     expect(b2.lifetimeEp).toBe(cls.ep);
@@ -155,7 +156,7 @@ describe.skipIf(!hasDb)('rolls, home, stats, leaderboards', () => {
       const cls = forceClass(gameData().classes[7].id);
       const g = await post(appAs(null), '/api/rolls/guest');
       expect(g.status).toBe(200);
-      const body = await g.json();
+      const body = (await g.json()) as GuestRollResponse;
       expect(body).toMatchObject({ classId: cls.id, day: today(), ep: cls.ep });
       const u = await makeUser(t.db);
       const roll = await t.db.transaction((tx) => claimGuestRoll(tx, u.id, body.claim));
