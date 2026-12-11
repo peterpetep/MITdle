@@ -58,9 +58,9 @@ function Row({ e, period, isMe, meta }: { e: LeaderboardEntry; period: Leaderboa
       }
     >
       <span className="w-8 shrink-0 text-center font-mono text-sm font-bold text-prose-2 tabular-nums">
-        {e.rank <= 3 ? <span aria-label={`#${e.rank}`}>{MEDAL[e.rank - 1]}</span> : `#${e.rank}`}
+        {e.rank <= 3 ? <span aria-label={`#${e.rank}`} className="text-xl">{MEDAL[e.rank - 1]}</span> : `#${e.rank}`}
       </span>
-      {period === 'today' && e.roll && <MiniNumberCard id={e.roll.classId} tier={e.roll.tier} size="sm" />}
+      {period === 'today' && e.roll && <MiniNumberCard id={e.roll.classId} tier={e.roll.tier} size="sm" className="w-20 text-center" />}
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-1.5">
           <Link to={`/u/${encodeURIComponent(name)}`} className="truncate text-sm font-semibold text-prose hover:underline">
@@ -76,7 +76,7 @@ function Row({ e, period, isMe, meta }: { e: LeaderboardEntry; period: Leaderboa
         {period === 'today' && e.roll && (
           <>
             <div className="truncate text-xs text-prose-2">{e.roll.title}</div>
-            {e.roll.badges.length > 0 && <BadgeChips ids={e.roll.badges} meta={meta} max={2} className="mt-1" />}
+            {e.roll.badges.length > 0 && <BadgeChips ids={e.roll.badges} meta={meta} max={1} compact className="mt-1" />}
           </>
         )}
       </div>

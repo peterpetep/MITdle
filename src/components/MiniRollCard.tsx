@@ -35,21 +35,37 @@ export function MiniNumberCard({ id, tier, size = 'md', className = '' }: MiniNu
 }
 
 /** Badge chips, first `max` shown then "+N more". */
-export function BadgeChips({ ids, meta, max = 7, className = '' }: { ids: string[]; meta: Meta | null; max?: number; className?: string }) {
+export function BadgeChips({
+  ids,
+  meta,
+  max = 7,
+  compact = false,
+  className = '',
+}: {
+  ids: string[];
+  meta: Meta | null;
+  max?: number;
+  /** One line, smaller chips (leaderboard rows). */
+  compact?: boolean;
+  className?: string;
+}) {
   const byId = new Map(meta?.badges.map((b) => [b.id, b]) ?? []);
   const shown = ids.slice(0, max);
   const more = ids.length - shown.length;
   return (
-    <div className={`flex flex-wrap items-center gap-1.5 ${className}`}>
+    <div className={`flex items-center ${compact ? 'gap-1 overflow-hidden whitespace-nowrap' : 'flex-wrap gap-1.5'} ${className}`}>
       {shown.map((id) => {
         const b = byId.get(id);
         return (
-          <span key={id} className="type-meta rounded-full border border-outline bg-surface-raised px-2 py-0.5 text-prose-2 uppercase">
+          <span
+            key={id}
+            className={`rounded-full border border-outline bg-surface-raised text-prose-2 uppercase ${compact ? 'shrink-0 px-1.5 text-[0.625rem] leading-4' : 'type-meta px-2 py-0.5'}`}
+          >
             {b ? `${b.emoji} ${b.label}` : id}
           </span>
         );
       })}
-      {more > 0 && <span className="type-meta text-prose-3">+{more} more</span>}
+      {more > 0 && <span className={`shrink-0 text-prose-3 ${compact ? 'text-[0.625rem]' : 'type-meta'}`}>+{more}{compact ? '' : ' more'}</span>}
     </div>
   );
 }
