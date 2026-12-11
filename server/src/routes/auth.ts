@@ -11,7 +11,6 @@ import { and, eq } from 'drizzle-orm';
 import { z } from 'zod';
 import type { AppEnv } from '../context';
 import { pushSubscriptions } from '../db/schema';
-import { env } from '../env';
 import { HttpError, readJson } from '../lib/errors';
 import { hit, RATE_LIMITS } from '../lib/rateLimit';
 import { clientIp } from '../lib/clientInfo';
@@ -28,7 +27,6 @@ export const emailSchema = z.string().trim().max(254).pipe(z.email({ message: 'E
 const AuthStart = z.object({
   email: emailSchema,
   inviteCode: z.string().max(32).optional(),
-  guestClaim: z.string().max(1024).optional(),
 });
 
 /** Per-IP and per-email limits for anything that sends a magic link (§5). */
@@ -46,7 +44,6 @@ routes.post('/auth', async (c) => {
     purpose: 'sign_in',
     // A malformed invite code is dropped rather than refused, so it can't block sign-in.
     inviteCode: normalizeFriendCode(body.inviteCode),
-    guestClaim: env.GUEST_ROLL_CLAIMING_ENABLED ? (body.guestClaim ?? null) : null,
   });
   try {
     await sendMagicLink(body.email, 'sign_in', token);

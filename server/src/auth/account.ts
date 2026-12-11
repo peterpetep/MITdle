@@ -138,7 +138,7 @@ export async function completeMagicLink(c: Context<AppEnv>, link: MagicLink): Pr
   const { token, session } = await createSession(db, c, {
     pendingEmailHash: link.emailHash,
     pendingInviteCode: link.inviteCode,
-    pendingGuestClaim: link.guestClaim,
+    pendingGuestClaim: null, // guest rolls never carry over to an account
   });
   setSessionCookie(c, token);
   c.set('session', session);
