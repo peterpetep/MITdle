@@ -1,9 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { HashRouter, Link, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Link, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { CircleHelp } from 'lucide-react';
 import Home from './pages/Home';
 import About from './pages/About';
+import Privacy from './pages/Privacy';
+import SignIn, { SignInDialogHost, rememberInvite } from './pages/SignIn';
+import AuthCallback from './pages/AuthCallback';
+import Welcome from './pages/Welcome';
+import Settings from './pages/Settings';
+import { HeaderAccount } from './components/HeaderAccount';
+import { ApiProvider, apiEnabled } from './api';
 import { ResultScreen, PreviewRoute, previewId, IntroModal, RevealResult } from './components';
 import {
   AlreadyRolledError,
@@ -44,6 +51,7 @@ function Header() {
         <a href={REPO_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-prose">
           <GithubMark className="size-5" />
         </a>
+        {apiEnabled && <HeaderAccount />}
       </nav>
     </header>
   );
@@ -131,20 +139,37 @@ function GameRoute() {
   return pid ? <PreviewRoute id={pid} /> : <Game />;
 }
 
+// Server mode gets real paths (/u/:name, /auth/callback…); the static Pages build keeps hashes.
+const Router = apiEnabled ? BrowserRouter : HashRouter;
+
+if (apiEnabled) rememberInvite();
+
 export default function App() {
   return (
-    <HashRouter>
-      <div className="flex h-[100dvh] flex-col overflow-hidden bg-site-bg text-prose">
-        <Header />
-        <main className="flex-1 overflow-y-auto">
-          <Routes>
-            <Route path="/" element={<GameRoute />} />
-            <Route path="/about" element={<About />} />
-          </Routes>
-        </main>
-      </div>
-      <IntroModal />
-      <Toaster position="bottom-center" />
-    </HashRouter>
+    <ApiProvider>
+      <Router>
+        <div className="flex h-[100dvh] flex-col overflow-hidden bg-site-bg text-prose">
+          <Header />
+          <main className="flex-1 overflow-y-auto">
+            <Routes>
+              <Route path="/" element={<GameRoute />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/privacy" element={<Privacy />} />
+              {apiEnabled && (
+                <>
+                  <Route path="/signin" element={<SignIn />} />
+                  <Route path="/auth/callback" element={<AuthCallback />} />
+                  <Route path="/welcome" element={<Welcome />} />
+                  <Route path="/settings" element={<Settings />} />
+                </>
+              )}
+            </Routes>
+          </main>
+        </div>
+        <IntroModal />
+        {apiEnabled && <SignInDialogHost />}
+        <Toaster position="bottom-center" />
+      </Router>
+    </ApiProvider>
   );
 }
