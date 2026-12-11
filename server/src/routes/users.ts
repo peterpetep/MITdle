@@ -10,7 +10,11 @@
 //   GET /users/:name/achievements         → AchievementsResponse    (D)
 import { Hono } from 'hono';
 import type { AppEnv } from '../context';
+import profiles from './profiles';
 
 const routes = new Hono<AppEnv>();
+
+// Agent D's profile routes (GET /users/:name/...).
+routes.route('/', profiles);
 
 export default routes;

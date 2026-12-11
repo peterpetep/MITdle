@@ -13,7 +13,11 @@
 //   GET    /user/rolls?cursor=    → Page<RollView>                         (B)
 import { Hono } from 'hono';
 import type { AppEnv } from '../context';
+import showcase from './userShowcase';
 
 const routes = new Hono<AppEnv>();
+
+// Agent D's badge/achievement/favorites routes.
+routes.route('/', showcase);
 
 export default routes;
