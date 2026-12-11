@@ -6,3 +6,4 @@ artifacts
 *.tsbuildinfo
 server/dist
 .env
+.env.hyades

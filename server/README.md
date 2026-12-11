@@ -15,6 +15,8 @@ npm run dev:server                          # API + built client on :8080
 VITE_API_URL=/ VITE_BASE=/ npm run dev      # Vite on :5173, proxies /api and /og to :8080
 ```
 
+Production runs on Hyades: see [`DEPLOY.md`](../DEPLOY.md).
+
 No `.env` is needed for local dev: with `APP_URL=http://localhost…`, missing secrets fall back to fixed dev values. Any other `APP_URL` requires real secrets (`npm run secrets`).
 
 ## Static mode still works
