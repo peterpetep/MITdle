@@ -1,6 +1,7 @@
-// Server-authoritative daily rolls (§6.1) and guest claims (§6.3).
+// Server-authoritative daily rolls (§6.1). Guest rolls stay client-only and are never
+// saved to an account, even after signing in (owner's decision, overrides §6.3).
 // OWNER: agent B.
-import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
+import { randomInt } from 'node:crypto';
 import { and, asc, count, desc, eq, isNull, sql } from 'drizzle-orm';
 import type { DB, Tx } from '../db/client';
 import { notifications, rolls, userBadges, userTotals, type Roll } from '../db/schema';
@@ -8,7 +9,7 @@ import { env } from '../env';
 import { HttpError } from '../lib/errors';
 import { enqueue, JOBS } from '../lib/jobs';
 import type { ClassRecord } from '../../../src/shared/types';
-import type { AlreadyRolledExtra, GuestRollResponse } from '../types';
+import type { AlreadyRolledExtra } from '../types';
 import { gameData } from './classes';
 import { dayKey } from './day';
 import { toRollView } from '../lib/views';
@@ -169,78 +170,5 @@ export async function createDailyRoll(db: DB, user: { id: string; displayName: s
     throw new HttpError(500, 'internal', 'Roll failed');
   }
   afterRoll(user.id, roll.id);
-  return roll;
-}
-
-// ── Guest claims (§6.3) ─────────────────────────────────────────────────────
-
-interface ClaimPayload {
-  c: string; // class id
-  d: string; // day
-  n: string; // nonce
-}
-
-function sign(p: ClaimPayload): string {
-  return createHmac('sha256', env.ROLL_CLAIM_SECRET).update(`${p.c}|${p.d}|${p.n}`).digest('base64url');
-}
-
-/** `base64url(JSON{c,d,n}).HMAC(ROLL_CLAIM_SECRET, classId|day|nonce)`. */
-export function makeGuestClaim(classId: string, day: string): string {
-  const p: ClaimPayload = { c: classId, d: day, n: randomBytes(12).toString('base64url') };
-  return `${Buffer.from(JSON.stringify(p)).toString('base64url')}.${sign(p)}`;
-}
-
-/** The claimed class and day if `claim` is authentic and from today, else null. */
-export function verifyGuestClaim(claim: string, now = new Date()): { classId: string; day: string } | null {
-  const [body, mac] = claim.split('.');
-  if (!body || !mac) return null;
-  let p: ClaimPayload;
-  try {
-    p = JSON.parse(Buffer.from(body, 'base64url').toString());
-  } catch {
-    return null;
-  }
-  if (typeof p?.c !== 'string' || typeof p.d !== 'string' || typeof p.n !== 'string') return null;
-  const want = Buffer.from(sign(p));
-  const got = Buffer.from(mac);
-  if (want.length !== got.length || !timingSafeEqual(want, got)) return null;
-  if (p.d !== dayKey(now)) return null;
-  if (!gameData().byId.has(p.c)) return null;
-  return { classId: p.c, day: p.d };
-}
-
-export function guestRoll(now = new Date()): GuestRollResponse {
-  const cls = pickClass();
-  const day = dayKey(now);
-  return {
-    day,
-    classId: cls.id,
-    title: cls.t,
-    ep: cls.ep,
-    tier: cls.tr,
-    pc: cls.pc,
-    bp: cls.bp,
-    rk: cls.rk,
-    badges: [...cls.b],
-    scoring: [...cls.s],
-    dataVersion: gameData().dataVersion,
-    claim: makeGuestClaim(cls.id, day),
-  };
-}
-
-/**
- * For agent A at signup (POST /api/user/profile) when the session carries a guest claim:
- * turns a valid claim from today into the new user's roll for today. No-op (null) when
- * claiming is disabled, the claim is invalid or stale, or the user already rolled today.
- * Call it inside the account-creation transaction, or with `db` right after it.
- */
-export async function claimGuestRoll(db: DB | Tx, userId: string, claim: string | null | undefined, now = new Date()) {
-  if (!env.GUEST_ROLL_CLAIMING_ENABLED || !claim) return null;
-  const v = verifyGuestClaim(claim, now);
-  if (!v) return null;
-  const cls = gameData().byId.get(v.classId)!;
-  const run = (tx: Tx) => insertRoll(tx, userId, cls, v.day);
-  const roll = 'rollback' in db ? await run(db as Tx) : await (db as DB).transaction(run);
-  if (roll) afterRoll(userId, roll.id);
   return roll;
 }

@@ -1,6 +1,6 @@
 // Server-mode daily game (§10 "Home"). Signed in: the server rolls (POST /api/rolls) and the
 // existing reveal plays from the returned record. Signed out: the localStorage guest game,
-// plus today's best roll and the sign-up note (§6.3).
+// plus today's best roll and the sign-up note. Guest rolls never carry over to an account.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
@@ -10,16 +10,14 @@ import { HeartCount, ResultScreen, RevealResult, RollSummaryCard } from '../comp
 import {
   buildShareText,
   loadData,
-  makeEntry,
   msUntilNextDay,
-  saveRoll,
   toRollView,
   useDayRollover,
   type GameData,
   type HistoryEntry,
 } from '../game';
 import type { ClassRecord, RollView as GameRollView } from '../shared/types';
-import { api, ApiError, qk, saveGuestClaim, useConfig, useHome, useSession } from '../api';
+import { api, ApiError, qk, useHome, useSession } from '../api';
 import type { HomeResponse, HomeShowcaseResponse, RollActivity, RollView as ApiRollView } from '../api';
 
 /** Server roll record → the client's RollView (snapshot fields win; text and aliases from current data). */
@@ -154,45 +152,28 @@ function SignedInGame() {
   );
 }
 
-function GuestNote({ claimable }: { claimable: boolean }) {
+function GuestNote() {
   return (
     <p className="mx-auto max-w-md px-[var(--space-page-gutter)] pb-8 text-center text-sm text-prose-2">
       <Link to="/signin" className="font-semibold text-prose underline underline-offset-2">
         Sign up
       </Link>{' '}
-      {claimable ? 'to save your roll.' : "to save future rolls — this one can't be saved."}
+      to save future rolls — this one can't be saved.
     </p>
   );
 }
 
 function GuestGame() {
-  const config = useConfig();
   const showcase = useHome(false);
   const s = showcase.data as HomeShowcaseResponse | undefined;
   const [data, setData] = useState<GameData | null>(null);
   useEffect(() => {
     loadData().then(setData, () => {});
   }, []);
-  const claimable = !!config.data?.guestRollClaimingEnabled;
-
-  const remoteRoll = useCallback(async (d: GameData): Promise<HistoryEntry> => {
-    const g = await api.rolls.guest();
-    const cls: ClassRecord = {
-      id: g.classId, al: [], d: g.classId.split('.')[0], t: g.title, x: '', b: g.badges, s: g.scoring, f: {},
-      ep: g.ep, pc: g.pc, bp: g.bp, rk: g.rk, tr: g.tier,
-    };
-    const entry = makeEntry(cls, { ...d.meta, generatedAt: g.dataVersion }, g.day);
-    saveRoll(entry);
-    saveGuestClaim(g.day, g.claim);
-    return entry;
-  }, []);
-
-  if (config.isPending) return null;
   return (
     <LocalGame
       aside={s ? <TodayBestCard best={s.todayBestRoll} rollsToday={s.rollsToday} data={data} /> : undefined}
-      note={<GuestNote claimable={claimable} />}
-      remoteRoll={claimable ? remoteRoll : undefined}
+      note={<GuestNote />}
     />
   );
 }

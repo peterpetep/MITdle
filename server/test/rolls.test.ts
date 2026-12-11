@@ -10,14 +10,14 @@ import { env } from '../src/env';
 import { resetRateLimits } from '../src/lib/rateLimit';
 import { gameData } from '../src/game/classes';
 import { dayKey, weekStartKey } from '../src/game/day';
-import { claimGuestRoll, makeGuestClaim, setClassPicker, verifyGuestClaim } from '../src/game/roll';
+import { setClassPicker } from '../src/game/roll';
+import { claimGuestRoll } from '../src/auth/guestClaim';
 import home from '../src/routes/home';
 import rolls from '../src/routes/rolls';
 import stats from '../src/routes/stats';
 import leaderboard, { clearLeaderboardCache } from '../src/routes/leaderboard';
 import type {
   GlobalStatsResponse,
-  GuestRollResponse,
   HomeResponse,
   HomeShowcaseResponse,
   LeaderboardResponse,
@@ -32,20 +32,6 @@ describe('weekStartKey', () => {
     expect(weekStartKey('2026-12-07')).toBe('2026-12-07'); // Monday
     expect(weekStartKey('2026-12-13')).toBe('2026-12-07'); // Sunday
     expect(weekStartKey('2027-01-01')).toBe('2026-12-28'); // across a year
-  });
-});
-
-describe('guest claims', () => {
-  it('verifies its own claims and rejects tampering or stale days', () => {
-    const id = gameData().classes[0].id;
-    const today = dayKey();
-    const claim = makeGuestClaim(id, today);
-    expect(verifyGuestClaim(claim)).toEqual({ classId: id, day: today });
-    const [body, mac] = claim.split('.');
-    const forged = Buffer.from(JSON.stringify({ ...JSON.parse(Buffer.from(body, 'base64url').toString()), c: gameData().classes[1].id })).toString('base64url');
-    expect(verifyGuestClaim(`${forged}.${mac}`)).toBeNull();
-    expect(verifyGuestClaim(makeGuestClaim(id, '2001-01-01'))).toBeNull();
-    expect(verifyGuestClaim('garbage')).toBeNull();
   });
 });
 
@@ -139,30 +125,14 @@ describe.skipIf(!hasDb)('rolls, home, stats, leaderboards', () => {
     expect(r.status).toBe(401);
   });
 
-  it('POST /rolls/guest is 404 while guest claiming is disabled', async () => {
-    const r = await post(appAs(null), '/api/rolls/guest');
-    expect(r.status).toBe(404);
-  });
-
-  it('claimGuestRoll is a no-op while the flag is off', async () => {
-    const u = await makeUser(t.db);
-    const claim = makeGuestClaim(gameData().classes[0].id, today());
-    expect(await claimGuestRoll(t.db, u.id, claim)).toBeNull();
-  });
-
-  it('with guest claiming on, a guest roll can be claimed once at signup', async () => {
+  it('guest rolls never carry over, even with GUEST_ROLL_CLAIMING_ENABLED', async () => {
     env.GUEST_ROLL_CLAIMING_ENABLED = true;
     try {
-      const cls = forceClass(gameData().classes[7].id);
-      const g = await post(appAs(null), '/api/rolls/guest');
-      expect(g.status).toBe(200);
-      const body = (await g.json()) as GuestRollResponse;
-      expect(body).toMatchObject({ classId: cls.id, day: today(), ep: cls.ep });
+      expect((await post(appAs(null), '/api/rolls/guest')).status).toBe(404);
       const u = await makeUser(t.db);
-      const roll = await t.db.transaction((tx) => claimGuestRoll(tx, u.id, body.claim));
-      expect(roll).toMatchObject({ classId: cls.id, rollNumber: 1, day: today() });
-      expect(await claimGuestRoll(t.db, u.id, body.claim)).toBeNull(); // already rolled today
-      expect((await post(appAs(u), '/api/rolls')).status).toBe(409);
+      expect(await t.db.transaction((tx) => claimGuestRoll(tx, u.id, 'anything'))).toBeNull();
+      expect(await t.db.select().from(s.rolls).where(eq(s.rolls.userId, u.id))).toHaveLength(0);
+      expect((await post(appAs(u), '/api/rolls')).status).toBe(201); // can still roll on the account
     } finally {
       env.GUEST_ROLL_CLAIMING_ENABLED = false;
     }

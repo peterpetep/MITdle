@@ -26,14 +26,9 @@ export interface LocalGameProps {
   aside?: ReactNode;
   /** Shown under the result screen (server mode: the guest sign-up note). */
   note?: ReactNode;
-  /**
-   * Server mode with guest claiming: fetch today's roll from the server instead of picking
-   * locally. Must persist the entry (saveRoll) before resolving.
-   */
-  remoteRoll?: (data: GameData) => Promise<HistoryEntry>;
 }
 
-export default function LocalGame({ aside, note, remoteRoll }: LocalGameProps = {}) {
+export default function LocalGame({ aside, note }: LocalGameProps = {}) {
   const [data, setData] = useState<GameData | null>(null);
   const [mode, setMode] = useState<Mode>({ kind: 'loading' });
   const [homeKey, setHomeKey] = useState(0);
@@ -69,20 +64,15 @@ export default function LocalGame({ aside, note, remoteRoll }: LocalGameProps = 
   const roll = useCallback(async (): Promise<ClassRecord> => {
     if (!data) throw new Error('data not loaded');
     let entry: HistoryEntry;
-    const existing = remoteRoll ? getToday() : null;
-    if (existing) entry = existing;
-    else if (remoteRoll) entry = await remoteRoll(data);
-    else {
-      try {
-        entry = rollToday(data.classes, data.meta);
-      } catch (e) {
-        if (e instanceof AlreadyRolledError) entry = e.entry;
-        else throw e;
-      }
+    try {
+      entry = rollToday(data.classes, data.meta);
+    } catch (e) {
+      if (e instanceof AlreadyRolledError) entry = e.entry;
+      else throw e;
     }
     entryRef.current = entry;
     return toRollView(entry, data.classes, data.meta).cls;
-  }, [data, remoteRoll]);
+  }, [data]);
 
   const onRevealDone = useCallback(() => {
     if (!data || !entryRef.current) return;

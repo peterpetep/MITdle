@@ -2,17 +2,16 @@
 // Contract: request/response types live in server/src/types.ts.
 //
 //   POST /rolls        {} → 201 RollCreateResponse | 409 already_rolled + AlreadyRolledExtra
-//   POST /rolls/guest  {} → GuestRollResponse (404 unless GUEST_ROLL_CLAIMING_ENABLED)
+//   POST /rolls/guest  {} → always 404: guest rolls are never saved or claimed (owner's decision)
 import { Hono } from 'hono';
 import type { AppEnv } from '../context';
 import { currentUser, requireUser } from '../auth/middleware';
-import { env } from '../env';
 import { notFound } from '../lib/errors';
 import { RATE_LIMITS, rateLimit } from '../lib/rateLimit';
 import { toRollView } from '../lib/views';
 import { clearLeaderboardCache } from './leaderboard';
-import { createDailyRoll, guestRoll, userRollTotals } from '../game/roll';
-import type { GuestRollResponse, RollCreateResponse } from '../types';
+import { createDailyRoll, userRollTotals } from '../game/roll';
+import type { RollCreateResponse } from '../types';
 
 const routes = new Hono<AppEnv>();
 
@@ -26,13 +25,8 @@ routes.post('/rolls', requireUser, rateLimit('rolls', RATE_LIMITS.rolls, (c) => 
   return c.json(body, 201);
 });
 
-const clientKey = (c: { req: { header(n: string): string | undefined } }) =>
-  c.req.header('x-forwarded-for')?.split(',')[0]?.trim() || c.req.header('x-real-ip') || 'local';
-
-routes.post('/rolls/guest', rateLimit('rolls:guest', RATE_LIMITS.rolls, clientKey), (c) => {
-  if (!env.GUEST_ROLL_CLAIMING_ENABLED) throw notFound('Guest roll claiming is disabled');
-  const body: GuestRollResponse = guestRoll();
-  return c.json(body);
+routes.post('/rolls/guest', () => {
+  throw notFound('Guest rolls are not saved');
 });
 
 export default routes;

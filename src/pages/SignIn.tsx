@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, X } from 'lucide-react';
-import { ApiError, getGuestClaim, useStartSignIn } from '../api';
+import { ApiError, useStartSignIn } from '../api';
 import { LIMITS } from '../../server/src/types';
 
 const OPEN_EVENT = 'mitdle:signin';
@@ -38,7 +38,7 @@ function storedInvite(): string | undefined {
  * lands (`guestClaim` when config.guestRollClaimingEnabled).
  */
 function extraFields(): { inviteCode?: string; guestClaim?: string } {
-  return { inviteCode: storedInvite(), guestClaim: getGuestClaim() ?? undefined };
+  return { inviteCode: storedInvite() };
 }
 
 export function SignInForm({ autoFocus = true }: { autoFocus?: boolean }) {
