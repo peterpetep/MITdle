@@ -12,7 +12,6 @@ export interface NewMagicLink {
   purpose: 'sign_in' | 'email_change';
   userId?: string | null;
   inviteCode?: string | null;
-  guestClaim?: string | null;
 }
 
 export async function createMagicLink(db: DB, link: NewMagicLink): Promise<string> {
@@ -23,7 +22,6 @@ export async function createMagicLink(db: DB, link: NewMagicLink): Promise<strin
     purpose: link.purpose,
     userId: link.userId ?? null,
     inviteCode: link.inviteCode ?? null,
-    guestClaim: link.guestClaim ?? null,
     expiresAt: new Date(Date.now() + LIMITS.MAGIC_LINK_TTL_MS),
   });
   return token;

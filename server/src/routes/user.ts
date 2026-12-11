@@ -16,14 +16,12 @@ import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 import type { AppEnv } from '../context';
 import { sessions, users, type User } from '../db/schema';
-import { env } from '../env';
 import { HttpError, readJson, readQuery, unauthorized } from '../lib/errors';
 import { enqueue, JOBS } from '../lib/jobs';
 import { currentUser, requireUser } from '../auth/middleware';
 import { clearSessionCookie } from '../auth/session';
 import { emailHash } from '../auth/hash';
 import { createMagicLink, sendMagicLink } from '../auth/magicLink';
-import { claimGuestRoll } from '../auth/guestClaim';
 import {
   checkDisplayName,
   displayNameProblem,
@@ -79,9 +77,6 @@ routes.post('/user/profile', async (c) => {
           .update(sessions)
           .set({ userId: u.id, pendingEmailHash: null, pendingInviteCode: null, pendingGuestClaim: null })
           .where(eq(sessions.id, session.id));
-        if (env.GUEST_ROLL_CLAIMING_ENABLED && session.pendingGuestClaim) {
-          await claimGuestRoll(tx, u.id, session.pendingGuestClaim);
-        }
         inviterId = invitedBy;
         return u;
       });
