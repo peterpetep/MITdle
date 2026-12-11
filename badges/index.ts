@@ -38,6 +38,10 @@ export const STATIC_BADGES: BadgeDef[] = [
     { id: 'DORMANT', label: 'Dormant', emoji: '💤', description: 'Not offered this year or regularly.', check: (c) => c.notOffered },
   ]),
   ...defs(null, [
+    { id: 'RANGE', label: 'Range', emoji: '↔️', description: 'Number covers a range of subjects.', check: (c) => c.id.includes('-'),
+      tests: { match: ['7.340-7.344', '11.S950-11.S957'], reject: ['18.701', '6.100A'] } },
+  ]),
+  ...defs(null, [
     { id: 'REPEATABLE', label: 'Groundhog Day', emoji: '🔂', description: 'Can be repeated for credit.', check: (c) => c.repeatable },
   ]),
   ...defs('units', [

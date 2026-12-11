@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T00:13:06.540Z",
+ "generatedAt": "2026-12-11T00:28:58.357Z",
  "N": 5180,
  "sources": {
   "catalog": "2026-12-10",
@@ -653,6 +653,16 @@
    "factKey": "terms"
   },
   {
+   "id": "RANGE",
+   "label": "Range",
+   "description": "Number covers a range of subjects.",
+   "emoji": "↔️",
+   "score": 15235,
+   "p": 0.006564,
+   "tier": "epic",
+   "contributor": "whole"
+  },
+  {
    "id": "REPEATABLE",
    "label": "Groundhog Day",
    "description": "Can be repeated for credit.",
@@ -1067,8 +1077,8 @@
    "label": "Wordy",
    "description": "Title is eight words or more.",
    "emoji": "🦜",
-   "score": 875,
-   "p": 0.114286,
+   "score": 879,
+   "p": 0.113707,
    "tier": "common",
    "contributor": "fact",
    "factKey": "title"
@@ -1152,8 +1162,8 @@
    "description": "Four or more digits after the dot.",
    "emoji": "📏",
    "family": "NUMLEN",
-   "score": 1443,
-   "p": 0.069305,
+   "score": 1360,
+   "p": 0.073552,
    "tier": "uncommon",
    "contributor": "chars"
   },
@@ -1175,7 +1185,7 @@
    "emoji": "👯",
    "family": "REPEAT",
    "score": 324,
-   "p": 0.308494,
+   "p": 0.30888,
    "tier": "common",
    "contributor": "chars"
   },
@@ -1207,8 +1217,8 @@
    "description": "Three digits counting up or down.",
    "emoji": "🪜",
    "family": "STRAIGHT",
-   "score": 1843,
-   "p": 0.054247,
+   "score": 1805,
+   "p": 0.055405,
    "tier": "uncommon",
    "contributor": "chars"
   },

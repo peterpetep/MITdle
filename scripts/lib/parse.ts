@@ -88,9 +88,11 @@ export function parsePrereq(text: string, linkTitles: string[]) {
 export function parseBlock($: cheerio.CheerioAPI, el: any, deptName: string): RawBlock | null {
   const b = $(el);
   const head = b.find('h4.courseblocktitle strong').first().text().replace(/\s+/g, ' ').trim();
-  const hm = /^(\S+)\s+(.*)$/.exec(head);
+  // Number may be a range or list: "11.S950-11.S957", "17.954-17.958, 17.960".
+  const NUM = '[A-Z0-9]+\\.[A-Z0-9]+(?:\\[J\\])?';
+  const hm = new RegExp(`^(${NUM}(?:\\s*[-,]\\s*${NUM})*)\\s+(.*)$`).exec(head) ?? /^(\S+)\s+(.*)$/.exec(head);
   if (!hm) return null;
-  const id = hm[1].replace(/\[J\]$/, '');
+  const id = hm[1].replace(/\[J\]/g, '').replace(/\s*,\s*/g, ', ').replace(/\s*-\s*/g, '-');
   const title = hm[2].trim();
   const extra = b.find('p.courseblockextra');
   const clusterEl = extra.find('.courseblockcluster');
