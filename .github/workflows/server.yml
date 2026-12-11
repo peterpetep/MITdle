@@ -1,0 +1,59 @@
+name: Server CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: server-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: mitdle
+          POSTGRES_PASSWORD: mitdle
+          POSTGRES_DB: mitdle_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U mitdle" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://mitdle:mitdle@localhost:5432/mitdle_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck:server
+      - run: npm test
+      - name: Static (Pages) build
+        run: npm run build
+        env:
+          VITE_BASE: /MITdle/
+      - name: Server build
+        run: npm run build:server
+      - name: Migrations match the schema
+        run: |
+          npx drizzle-kit generate --name ci-check
+          git status --porcelain server/drizzle | grep . && { echo "::error::schema.ts changed without a migration (npm run db:generate)"; exit 1; } || true
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build
+      - name: Boot the stack and check /api/health
+        run: |
+          docker compose up -d
+          for i in $(seq 1 30); do
+            curl -fsS http://localhost:8080/api/health && exit 0
+            sleep 2
+          done
+          docker compose logs
+          exit 1
