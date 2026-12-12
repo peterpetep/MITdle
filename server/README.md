@@ -49,6 +49,8 @@ Every route module is a `Hono<AppEnv>` mounted at `/api` (except `og.ts` at `/og
 - **Jobs:** `enqueue(JOBS.x, payload)` from `lib/jobs.ts`; handlers live in `worker.ts`'s `handlers` map.
 - **Rate limits:** `hit(key, limit, windowMs)` or the `rateLimit()` middleware with `RATE_LIMITS`.
 - **CSRF:** writes must send `Content-Type: application/json` and a same-origin `Origin`. `apiFetch` does this.
+- **Notifications:** insert them with `notify()` / `createNotification()` from `lib/notify.ts` so a `notify.push` job is queued (inside a transaction, call the returned `flush()` after commit). Hearts use `notifyHeart()`, which collapses per roll per hour. Tests swap the queue with `setPushEnqueuer()`.
+- **Push:** `lib/push.ts` `sendNotificationPush()` runs in the worker; no VAPID keys means no-op. Generate keys with `npx web-push generate-vapid-keys` and set `VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY`. The client side is `src/api/push.ts` and `<PushToggle pushEnabled={me.pushEnabled} />` for Settings; call `unsubscribePush()` before signing out.
 - **Schema changes:** edit `db/schema.ts`, run `npm run db:generate`, commit the new migration. Never edit an applied migration. CI fails if they drift.
 
 ## Tests

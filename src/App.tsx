@@ -10,12 +10,14 @@ import AuthCallback from './pages/AuthCallback';
 import Welcome from './pages/Welcome';
 import Settings from './pages/Settings';
 import { HeaderAccount } from './components/HeaderAccount';
-import { PreviewRoute, previewId, IntroModal } from './components';
+import { PreviewRoute, previewId, IntroModal, SocialNav } from './components';
 import { ApiProvider, apiEnabled } from './api';
 
 // Server-mode pages load on demand, so the static (Pages) bundle stays as it was.
 const ServerGame = lazy(() => import('./pages/ServerGame'));
 const Leaderboard = lazy(() => import('./pages/Leaderboard'));
+const Feed = lazy(() => import('./pages/Feed'));
+const Friends = lazy(() => import('./pages/Friends'));
 
 const REPO_URL = 'https://github.com/peterpetep/MITdle';
 
@@ -42,6 +44,7 @@ function Header() {
         <Link to="/about" aria-label="About" className="hover:text-prose">
           <CircleHelp className="size-5" />
         </Link>
+        <SocialNav />
         <a href={REPO_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-prose">
           <GithubMark className="size-5" />
         </a>
@@ -81,6 +84,8 @@ export default function App() {
                     <Route path="/welcome" element={<Welcome />} />
                     <Route path="/settings" element={<Settings />} />
                     <Route path="/leaderboard" element={<Leaderboard />} />
+                    <Route path="/feed" element={<Feed />} />
+                    <Route path="/friends" element={<Friends />} />
                   </>
                 )}
               </Routes>
