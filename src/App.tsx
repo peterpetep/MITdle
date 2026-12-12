@@ -20,7 +20,6 @@ const Leaderboard = lazy(() => import('./pages/Leaderboard'));
 const Feed = lazy(() => import('./pages/Feed'));
 const Friends = lazy(() => import('./pages/Friends'));
 
-
 function Header() {
   return (
     <header className="flex shrink-0 items-center justify-between border-b border-outline-subtle px-[var(--space-page-gutter)] py-3">
