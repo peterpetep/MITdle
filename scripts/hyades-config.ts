@@ -68,6 +68,8 @@ const config = {
       PGDATA: '/var/lib/postgresql/data/pgdata',
     },
     network: '',
+    // Hyades requires this key on every entry (its `edit` crashes without it).
+    exposeports: [],
   },
   [name]: {
     image,
@@ -77,6 +79,7 @@ const config = {
     network: db,
     // The game is public: without this, visitors off MITnet hit a Touchstone login.
     expose: [name],
+    exposeports: [],
   },
 };
 
