@@ -21,7 +21,18 @@ export function injectMeta(html: string, meta: PageMeta, url: string): string {
     `<meta property="og:description" content="${desc}">`,
     `<meta property="og:type" content="website">`,
     `<meta property="og:url" content="${escapeHtml(url)}">`,
-    meta.image ? `<meta property="og:image" content="${escapeHtml(new URL(meta.image, url).href)}">` : '',
+    `<meta property="og:site_name" content="MITdle">`,
+    ...(meta.image
+      ? [
+          `<meta property="og:image" content="${escapeHtml(new URL(meta.image, url).href)}">`,
+          `<meta property="og:image:type" content="image/png">`,
+          `<meta property="og:image:width" content="1200">`,
+          `<meta property="og:image:height" content="630">`,
+          meta.imageAlt ? `<meta property="og:image:alt" content="${escapeHtml(meta.imageAlt)}">` : '',
+          `<meta name="twitter:image" content="${escapeHtml(new URL(meta.image, url).href)}">`,
+          meta.imageAlt ? `<meta name="twitter:image:alt" content="${escapeHtml(meta.imageAlt)}">` : '',
+        ]
+      : []),
     `<meta name="twitter:card" content="${meta.image ? 'summary_large_image' : 'summary'}">`,
     `<meta name="twitter:title" content="${title}">`,
     `<meta name="twitter:description" content="${desc}">`,
