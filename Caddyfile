@@ -1,0 +1,6 @@
+# Prod HTTPS in front of the app (docker compose --profile prod). Set DOMAIN and
+# APP_URL=https://$DOMAIN in .env.
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:8080
+}

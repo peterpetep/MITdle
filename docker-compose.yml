@@ -1,0 +1,72 @@
+# MITdle stack (§11.2).
+#   Dev:  docker compose --profile dev up --build   → app http://localhost:8080, mail http://localhost:8025
+#   Prod: docker compose --profile prod up -d        → Caddy serves ${DOMAIN} with HTTPS
+# A .env file is optional for local dev; prod needs one (npm run secrets).
+
+x-app-env: &app-env
+  DATABASE_URL: postgres://mitdle:${POSTGRES_PASSWORD:-mitdle}@db:5432/mitdle
+  APP_URL: ${APP_URL:-http://localhost:8080}
+  SMTP_URL: ${SMTP_URL:-smtp://mailpit:1025}
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mitdle
+      POSTGRES_USER: mitdle
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mitdle}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mitdle -d mitdle"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    image: mitdle:latest
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment: *app-env
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["8080:8080"]
+
+  worker:
+    image: mitdle:latest
+    pull_policy: never
+    restart: unless-stopped
+    command: ["node", "server/dist/worker.js"]
+    env_file:
+      - path: .env
+        required: false
+    environment: *app-env
+    depends_on:
+      db: { condition: service_healthy }
+      app: { condition: service_started }
+    healthcheck:
+      disable: true
+
+  mailpit:
+    image: axllent/mailpit
+    profiles: [dev]
+    restart: unless-stopped
+    ports: ["8025:8025"] # web UI + API; SMTP on mailpit:1025 inside the network
+
+  caddy:
+    image: caddy:2
+    profiles: [prod]
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on: [app]
+
+volumes:
+  pgdata: {}
+  caddy: {}
