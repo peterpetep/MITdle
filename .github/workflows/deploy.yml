@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: GitHub Pages redirect to mitdle.com
 on:
   push:
     branches: [main]
@@ -14,20 +14,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # The game lives at https://mitdle.com now; Pages only redirects there
+      # (index.html for the root, 404.html for every deep link).
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm test -- --passWithNoTests
-      - run: npm run build
-        env:
-          VITE_BASE: /${{ github.event.repository.name }}/
-          VITE_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: deploy/pages-redirect
   deploy:
     needs: build
     runs-on: ubuntu-latest
