@@ -14,6 +14,7 @@ import {
   type DexCourse,
   type DexEntry,
   type DexSlot,
+  maskNumber,
 } from '../../shared/dex';
 
 const fmt = (n: number) => n.toLocaleString('en-US');
@@ -148,14 +149,15 @@ export function DexOverview({
 function Slot({ slot, entry, rollPath }: { slot: DexSlot; entry: DexEntry | undefined; rollPath?: (n: number) => string }) {
   const { cls } = slot;
   if (!entry) {
+    const hidden = maskNumber(slot.number);
     return (
       <div
         className="rounded-lg border-2 border-dashed bg-surface p-2.5 opacity-50"
         style={tierColor(cls.tr)}
-        data-slot={slot.number}
-        aria-label={`${slot.number}, not collected`}
+        data-slot="hidden"
+        aria-label={`${hidden}, not collected`}
       >
-        <div className="font-mono text-sm font-bold text-prose-3">{slot.number}</div>
+        <div className="font-mono text-sm font-bold text-prose-3">{hidden}</div>
         <div className="mt-0.5 text-xs text-prose-3">???</div>
         <TierPill tier={cls.tr} size="sm" className="mt-2" />
       </div>

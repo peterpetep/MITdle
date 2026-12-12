@@ -9,6 +9,7 @@ import {
   tierProgress,
   timesCollected,
   timesInHistory,
+  maskNumber,
 } from '../src/shared/dex';
 import type { ClassRecord, Meta, Tier } from '../src/shared/types';
 
@@ -32,6 +33,14 @@ const meta: Meta = {
 };
 
 describe('class dex helpers', () => {
+  it('masks uncollected numbers to the course and first character', () => {
+    expect(maskNumber('18.062')).toBe('18.0??');
+    expect(maskNumber('6.100A')).toBe('6.1???');
+    expect(maskNumber('21.UR')).toBe('21.U?');
+    expect(maskNumber('21M.3')).toBe('21M.3?');
+    expect(maskNumber('3.693-3.699')).toBe('3.6??');
+  });
+
   it('orders numbered courses first, then letter codes', () => {
     expect(['CMS', '21M', '6', '18', '21', '2', 'WGS', '21A'].sort(compareCourses)).toEqual(['2', '6', '18', '21', '21A', '21M', 'CMS', 'WGS']);
   });
