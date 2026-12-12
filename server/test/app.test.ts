@@ -69,7 +69,7 @@ describe('API envelope', () => {
       body: '{}',
       headers: { 'content-type': 'application/json', origin: 'http://localhost:8080' },
     });
-    expect(ok.status).toBe(404); // passes CSRF; route not implemented yet
+    expect(ok.status).toBe(401); // passes CSRF, then needs a signed-in user
   });
 
   it('round-trips keyset cursors', () => {

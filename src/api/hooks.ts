@@ -105,5 +105,13 @@ export function useHeartMutation(rollId: string) {
 
 export function useSignOut() {
   const qc = useQueryClient();
-  return useMutation({ mutationFn: api.auth.signOut, onSuccess: () => qc.clear() });
+  return useMutation({
+    mutationFn: api.auth.signOut,
+    // Not qc.clear(): mounted observers (the header) would keep showing the old session.
+    onSuccess: async () => {
+      await qc.cancelQueries({ queryKey: qk.session });
+      qc.setQueryData<T.SessionResponse>(qk.session, { status: 'signed_out' });
+      qc.removeQueries({ predicate: (q) => q.queryKey[0] !== 'session' });
+    },
+  });
 }
