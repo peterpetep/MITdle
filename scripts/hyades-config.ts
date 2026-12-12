@@ -26,7 +26,7 @@ for (const line of readFileSync(file, 'utf8').split('\n')) {
 
 const required = [
   'POSTGRES_PASSWORD', 'SESSION_SECRET', 'EMAIL_HASH_SECRET', 'IP_HASH_SECRET', 'ROLL_CLAIM_SECRET',
-  'VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY', 'SMTP_URL', 'MAIL_FROM',
+  'VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY', 'PROXY_SECRET', 'SMTP_URL', 'MAIL_FROM',
 ];
 const missing = required.filter((k) => !vars[k]);
 if (missing.length) {
@@ -44,7 +44,7 @@ const pass = encodeURIComponent(vars.POSTGRES_PASSWORD);
 // Everything the app reads (server/src/env.ts) that isn't derived above.
 const passthrough = [
   'SESSION_SECRET', 'EMAIL_HASH_SECRET', 'IP_HASH_SECRET', 'ROLL_CLAIM_SECRET',
-  'SMTP_URL', 'MAIL_FROM', 'VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY', 'VAPID_SUBJECT',
+  'PROXY_SECRET', 'SMTP_URL', 'MAIL_FROM', 'VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY', 'VAPID_SUBJECT',
   'DAILY_RESET_TZ', 'GUEST_ROLL_CLAIMING_ENABLED',
 ];
 const appEnvs: Record<string, string> = {
@@ -82,6 +82,9 @@ const config = {
 
 const json = JSON.stringify(config, null, 2);
 console.log(json.slice(1, -1).replace(/^\n/, '').replace(/\n$/, ''));
-if (!host.endsWith('.sipb.cloud')) {
-  console.error(`\nNote: APP_URL is ${appUrl}. A custom domain needs an email to sipb-hyades-root@mit.edu.`);
+if (!host.endsWith('.sipb.cloud') && !vars.PROXY_SECRET) {
+  console.error(
+    `\nNote: APP_URL is ${appUrl} but PROXY_SECRET is empty. Set it to the Cloudflare Worker's secret ` +
+      '(DEPLOY.md, "Custom domain"), or the site will only work at its sipb.cloud address.',
+  );
 }

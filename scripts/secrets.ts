@@ -11,5 +11,6 @@ SESSION_SECRET=${secret()}
 EMAIL_HASH_SECRET=${secret()}
 IP_HASH_SECRET=${secret()}
 ROLL_CLAIM_SECRET=${secret()}
+PROXY_SECRET=${secret()}
 VAPID_PUBLIC_KEY=${vapid.publicKey}
 VAPID_PRIVATE_KEY=${vapid.privateKey}`);

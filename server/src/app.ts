@@ -4,6 +4,7 @@ import type { AppEnv } from './context';
 import type { DB } from './db/client';
 import { getDb } from './db/client';
 import { csrf } from './lib/csrf';
+import { canonicalHost } from './lib/proxy';
 import { errorBody, handleError } from './lib/errors';
 import { loadSession } from './auth/middleware';
 import { spa } from './spa';
@@ -33,6 +34,7 @@ export function createApp(opts: AppOptions = {}) {
   const db = opts.db ?? getDb();
 
   app.onError(handleError);
+  app.use('*', canonicalHost());
   app.use('*', async (c, next) => {
     c.set('db', db);
     await next();
