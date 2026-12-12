@@ -163,3 +163,12 @@ export function timesInHistory(
   const rollNumber = at < 0 ? sorted.length + 1 : at + 1;
   return timesCollected(resolveCollection(entriesFromHistory(sorted), index), index, entry.classId, rollNumber);
 }
+
+/** An uncollected slot's number: the course and first character after the dot, e.g. 18.062 → "18.0??". */
+export function maskNumber(number: string): string {
+  const first = number.split('-')[0]!;
+  const dot = first.indexOf('.');
+  if (dot < 0) return first.replace(/./g, '?');
+  const tail = first.slice(dot + 1);
+  return `${first.slice(0, dot + 1)}${tail.slice(0, 1)}${'?'.repeat(Math.max(tail.length - 1, 1))}`;
+}
