@@ -44,6 +44,8 @@ export const DISPLAY_NAME_PATTERN = /^[A-Za-z0-9_]{3,20}$/;
 export const RESERVED_DISPLAY_NAMES: readonly string[] = [
   'admin', 'mitdle', 'mit', 'root', 'support', 'api', 'u', 'og', 'auth', 'about', 'privacy', 'settings',
   'friends', 'feed', 'leaderboard', 'unlimited', 'null', 'undefined', 'me', 'system', 'moderator',
+  'welcome', 'signin', 'sign_in', 'signup', 'login', 'logout', 'new', 'edit', 'badges', 'achievements',
+  'notifications', 'help', 'staff', 'official', 'guest', 'anonymous', 'deleted', 'everyone',
 ];
 
 /** Unambiguous friend-code alphabet: A–Z and 2–9 without 0 O 1 I L. */

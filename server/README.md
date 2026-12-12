@@ -60,4 +60,4 @@ npm test                                                    # DB suites skip wit
 TEST_DATABASE_URL=postgres://mitdle:mitdle@localhost:5432/mitdle_test npm test
 ```
 
-`server/test/db.ts` gives each test file its own migrated database (`testDb()`); `server/test/fixtures.ts` has `makeUser` / `makeRoll`. Use `createApp({ db: t.db, distDir })` and `app.request()` for route tests. CI (`.github/workflows/server.yml`) runs typecheck, all tests against Postgres 17, both builds, a migration-drift check, and `docker compose build` + a health check.
+`server/test/db.ts` gives each test file its own migrated database (`testDb()`); `server/test/fixtures.ts` has `makeUser` / `makeRoll`. Use `createApp({ db: t.db, distDir })` and `app.request()` for route tests. `server/test/auth.test.ts` has a cookie-jar client (sign up a user end to end with `signUp()`); `captureMail()` from `lib/mailer.ts` swaps SMTP for an in-memory outbox. CI (`.github/workflows/server.yml`) runs typecheck, all tests against Postgres 17, both builds, a migration-drift check, and `docker compose build` + a health check.

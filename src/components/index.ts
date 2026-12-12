@@ -16,6 +16,8 @@ export * from './IntroModal';
 export * from './RevealResult';
 export * from './useCountUp';
 export * from './HoldToSpeed';
+export * from './MiniRollCard';
+export * from './HeartCount';
 export * from './timeAgo';
 export * from './HeartPill';
 export * from './Bell';
