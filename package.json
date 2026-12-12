@@ -21,7 +21,9 @@
     "db:migrate": "tsx server/src/migrate.ts",
     "db:studio": "drizzle-kit studio",
     "reconcile": "tsx server/src/reconcile.ts",
-    "secrets": "tsx scripts/secrets.ts"
+    "secrets": "tsx scripts/secrets.ts",
+    "deploy": "scripts/deploy.sh",
+    "hyades:config": "tsx scripts/hyades-config.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
