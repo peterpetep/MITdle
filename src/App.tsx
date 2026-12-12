@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, HashRouter, Link, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'sonner';
-import { CircleHelp, Trophy } from 'lucide-react';
+import { BookOpen, CircleHelp, Trophy } from 'lucide-react';
 import About from './pages/About';
 import LocalGame from './pages/LocalGame';
 import Privacy from './pages/Privacy';
@@ -19,6 +19,7 @@ const ServerGame = lazy(() => import('./pages/ServerGame'));
 const Leaderboard = lazy(() => import('./pages/Leaderboard'));
 const Feed = lazy(() => import('./pages/Feed'));
 const Friends = lazy(() => import('./pages/Friends'));
+const DexRoute = lazy(() => import('./pages/dex/DexPages').then((m) => ({ default: m.DexRoute })));
 
 function Header() {
   return (
@@ -32,6 +33,9 @@ function Header() {
             <Trophy className="size-5" />
           </Link>
         )}
+        <Link to="/dex" aria-label="Class dex" title="Class dex" className="hover:text-prose">
+          <BookOpen className="size-5" />
+        </Link>
         <Link to="/about" aria-label="About" className="hover:text-prose">
           <CircleHelp className="size-5" />
         </Link>
@@ -66,6 +70,8 @@ export default function App() {
                 <Route path="/" element={<GameRoute />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/privacy" element={<Privacy />} />
+                <Route path="/dex" element={<DexRoute />} />
+                <Route path="/dex/:course" element={<DexRoute />} />
                 {apiEnabled && (
                   <>
                     <Route path="/signin" element={<SignIn />} />

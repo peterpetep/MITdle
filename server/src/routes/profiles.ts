@@ -6,12 +6,14 @@
 //   GET /users/:name/badges               → BadgeCollectionResponse
 //   GET /users/:name/badges/:badgeId?cursor= → BadgeDetailResponse
 //   GET /users/:name/achievements         → AchievementsResponse
+//   GET /users/:name/dex                  → DexResponse
 import { Hono } from 'hono';
 import { z } from 'zod';
 import type { AppEnv } from '../context';
 import { loadCollection, toUserBadgeView, userBadgeRow } from '../badges/collection';
 import { nextLevelAt } from '../badges/levels';
 import { featuredAwards, loadAchievements, loadAwards } from '../achievements/collection';
+import { loadDex } from '../dex/collection';
 import { gameData } from '../game/classes';
 import { dayKey } from '../game/day';
 import { notFound, readQuery } from '../lib/errors';
@@ -31,6 +33,7 @@ import type {
   AchievementsResponse,
   BadgeCollectionResponse,
   BadgeDetailResponse,
+  DexResponse,
   Page,
   PublicProfileResponse,
   RollActivity,
@@ -106,6 +109,11 @@ routes.get('/users/:name/badges/:badgeId', async (c) => {
 routes.get('/users/:name/achievements', async (c) => {
   const user = await userByName(c.var.db, c.req.param('name'));
   return c.json<AchievementsResponse>(await loadAchievements(c.var.db, user));
+});
+
+routes.get('/users/:name/dex', async (c) => {
+  const user = await userByName(c.var.db, c.req.param('name'));
+  return c.json<DexResponse>(await loadDex(c.var.db, user));
 });
 
 export default routes;

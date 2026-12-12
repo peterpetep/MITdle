@@ -511,6 +511,21 @@ export interface BadgeCollectionResponse {
   sets: BadgeSetView[];
 }
 
+/** One collected class in the dex: every roll of it, oldest first. */
+export interface DexEntryView {
+  /** The class id as rolled (may be an alias or retired number in a later dataset). */
+  classId: string;
+  /** Roll numbers (`/u/:name/roll/:n`) of every roll of this class, ascending. */
+  rollNumbers: number[];
+  firstCollectedAt: IsoDateTime;
+}
+
+/** GET /api/users/:name/dex and GET /api/user/dex. Uncollected slots come from classes.json. */
+export interface DexResponse {
+  user: UserRef;
+  entries: DexEntryView[];
+}
+
 /** GET /api/users/:name/badges/:badgeId */
 export interface BadgeDetailResponse {
   user: UserRef;

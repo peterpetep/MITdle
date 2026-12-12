@@ -27,6 +27,7 @@ export const qk = {
   badges: (name: string) => ['users', name.toLowerCase(), 'badges'] as const,
   badge: (name: string, id: string) => ['users', name.toLowerCase(), 'badges', id] as const,
   achievements: (name: string) => ['users', name.toLowerCase(), 'achievements'] as const,
+  dex: (name: string) => ['users', name.toLowerCase(), 'dex'] as const,
 };
 
 const enabled = apiEnabled;
@@ -89,6 +90,9 @@ export const useBadge = (name: string, badgeId: string) =>
   useQuery({ queryKey: qk.badge(name, badgeId), queryFn: () => api.users.badge(name, badgeId), enabled });
 export const useAchievements = (name: string) =>
   useQuery({ queryKey: qk.achievements(name), queryFn: () => api.users.achievements(name), enabled });
+/** Pass `null` to skip (e.g. before the signed-in user's name is known). */
+export const useDex = (name: string | null) =>
+  useQuery({ queryKey: qk.dex(name ?? ''), queryFn: () => api.users.dex(name!), enabled: enabled && !!name });
 
 // ── Writes ──
 export function useRollMutation() {

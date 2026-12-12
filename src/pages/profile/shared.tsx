@@ -74,6 +74,9 @@ export function ProfileHeader({ name, title, right }: { name: string; title?: Ti
         <NavLink to={userPath(name, '/badges')} className={tab}>
           Badges
         </NavLink>
+        <NavLink to={userPath(name, '/dex')} className={tab}>
+          Dex
+        </NavLink>
         <NavLink to={userPath(name, '/achievements')} className={tab}>
           Achievements
         </NavLink>

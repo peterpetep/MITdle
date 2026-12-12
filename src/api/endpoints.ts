@@ -29,6 +29,7 @@ export const api = {
       apiFetch<T.FavoriteBadgesBody>('/api/user/favorite-badges', { method: 'PUT', body }),
     badges: () => apiFetch<T.BadgeCollectionResponse>('/api/user/badges'),
     achievements: () => apiFetch<T.AchievementsResponse>('/api/user/achievements'),
+    dex: () => apiFetch<T.DexResponse>('/api/user/dex'),
     rolls: (cursor?: string) => apiFetch<T.Page<T.RollView>>('/api/user/rolls', { query: { cursor } }),
   },
 
@@ -87,5 +88,6 @@ export const api = {
     badge: (name: string, badgeId: string, cursor?: string) =>
       apiFetch<T.BadgeDetailResponse>(`/api/users/${enc(name)}/badges/${enc(badgeId)}`, { query: { cursor } }),
     achievements: (name: string) => apiFetch<T.AchievementsResponse>(`/api/users/${enc(name)}/achievements`),
+    dex: (name: string) => apiFetch<T.DexResponse>(`/api/users/${enc(name)}/dex`),
   },
 };

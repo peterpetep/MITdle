@@ -34,6 +34,8 @@ export interface ResultScreenProps {
   nextAction?: ReactNode;
   /** Label under the lifetime EP total. */
   lifetimeLabel?: string;
+  /** "New in your dex" tag under the rank line (see DexTag). */
+  dexNote?: ReactNode;
 }
 
 const META_LABEL = 'type-meta uppercase tracking-[var(--type-label-tracking)] text-prose-3';
@@ -57,7 +59,7 @@ function Section({ show, children, className = '' }: { show: boolean; children: 
 }
 
 /** Result screen in §6.4 order; with `reveal` it builds itself up stage by stage. */
-export function ResultScreen({ view, shareText, onNewDay, reveal, nextAction, lifetimeLabel = 'Your Lifetime EP' }: ResultScreenProps) {
+export function ResultScreen({ view, shareText, onNewDay, reveal, nextAction, lifetimeLabel = 'Your Lifetime EP', dexNote }: ResultScreenProps) {
   const { cls, meta, lifetimeEp, msUntilNext } = view;
   const stage = reveal?.stage ?? 99;
   const tierLanded = stage >= 2;
@@ -85,6 +87,7 @@ export function ResultScreen({ view, shareText, onNewDay, reveal, nextAction, li
           <PercentileLabel pc={cls.pc} bp={cls.bp} />
         </div>
         <RankLine rank={cls.rk} N={meta.N} className="mt-2" />
+        {dexNote && <div className="mt-2">{dexNote}</div>}
       </Section>
 
       {/* 5. EP (counts up during the reveal) */}

@@ -1,7 +1,9 @@
 // The localStorage daily game (static mode, and guests in server mode).
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Home from './Home';
-import { ResultScreen, RevealResult } from '../components';
+import { DexTag, ResultScreen, RevealResult } from '../components';
+import { numberIndex, timesInHistory } from '../shared/dex';
+import { readStore } from '../game/storage';
 import {
   AlreadyRolledError,
   buildShareText,
@@ -19,7 +21,11 @@ import type { ClassRecord, RollView } from '../shared/types';
 export const SITE_URL: string =
   import.meta.env.VITE_SITE_URL ?? (typeof location !== 'undefined' ? location.origin + import.meta.env.BASE_URL : '');
 
-type Mode = { kind: 'loading' } | { kind: 'error' } | { kind: 'home' } | { kind: 'result'; view: RollView; animate: boolean };
+type Mode =
+  | { kind: 'loading' }
+  | { kind: 'error' }
+  | { kind: 'home' }
+  | { kind: 'result'; view: RollView; entry: HistoryEntry; animate: boolean };
 
 export interface LocalGameProps {
   /** Replaces Home's "Your last roll" card (server mode shows today's best roll). */
@@ -36,7 +42,7 @@ export default function LocalGame({ aside, note }: LocalGameProps = {}) {
 
   const showInitial = useCallback((d: GameData) => {
     const today = getToday();
-    setMode(today ? { kind: 'result', view: toRollView(today, d.classes, d.meta), animate: false } : { kind: 'home' });
+    setMode(today ? { kind: 'result', view: toRollView(today, d.classes, d.meta), entry: today, animate: false } : { kind: 'home' });
   }, []);
 
   useEffect(() => {
@@ -76,7 +82,7 @@ export default function LocalGame({ aside, note }: LocalGameProps = {}) {
 
   const onRevealDone = useCallback(() => {
     if (!data || !entryRef.current) return;
-    setMode({ kind: 'result', view: toRollView(entryRef.current, data.classes, data.meta), animate: true });
+    setMode({ kind: 'result', view: toRollView(entryRef.current, data.classes, data.meta), entry: entryRef.current, animate: true });
   }, [data]);
 
   const lastRoll = useMemo(() => {
@@ -85,6 +91,8 @@ export default function LocalGame({ aside, note }: LocalGameProps = {}) {
     return e ? toRollView(e, data.classes, data.meta).cls : null;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, homeKey]);
+
+  const index = useMemo(() => (data ? numberIndex(data.classes) : null), [data]);
 
   if (mode.kind === 'loading') return null;
   if (mode.kind === 'error')
@@ -97,12 +105,15 @@ export default function LocalGame({ aside, note }: LocalGameProps = {}) {
     setHomeKey((k) => k + 1);
     showInitial(data);
   };
+  const dexNote = index && (
+    <DexTag times={timesInHistory(readStore().history, mode.entry, index)} classId={mode.view.cls.id} dexBase="/dex" />
+  );
   return (
     <>
       {mode.animate ? (
-        <RevealResult view={mode.view} shareText={shareText} onNewDay={onNewDay} />
+        <RevealResult view={mode.view} shareText={shareText} onNewDay={onNewDay} dexNote={dexNote} />
       ) : (
-        <ResultScreen view={mode.view} shareText={shareText} onNewDay={onNewDay} />
+        <ResultScreen view={mode.view} shareText={shareText} onNewDay={onNewDay} dexNote={dexNote} />
       )}
       {note}
     </>

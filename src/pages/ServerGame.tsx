@@ -1,12 +1,12 @@
 // Server-mode daily game (§10 "Home"). Signed in: the server rolls (POST /api/rolls) and the
 // existing reveal plays from the returned record. Signed out: the localStorage guest game,
 // plus today's best roll and the sign-up note. Guest rolls never carry over to an account.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import Home from './Home';
 import LocalGame from './LocalGame';
-import { HeartPill, ResultScreen, RevealResult, RollSummaryCard } from '../components';
+import { DexTag, HeartPill, ResultScreen, RevealResult, RollSummaryCard } from '../components';
 import {
   buildShareText,
   loadData,
@@ -17,7 +17,8 @@ import {
   type HistoryEntry,
 } from '../game';
 import type { ClassRecord, RollView as GameRollView } from '../shared/types';
-import { api, ApiError, qk, useHome, useSession } from '../api';
+import { api, ApiError, qk, useDex, useHome, useMe, useSession } from '../api';
+import { numberIndex, resolveCollection, timesCollected } from '../shared/dex';
 import type { HomeResponse, HomeShowcaseResponse, RollActivity, RollView as ApiRollView } from '../api';
 
 /** Server roll record → the client's RollView (snapshot fields win; text and aliases from current data). */
@@ -87,6 +88,10 @@ function SignedInGame() {
   const data = useGameData();
   const home = useHome(true);
   const h = home.data as HomeResponse | undefined;
+  const me = useMe();
+  const dex = useDex(me?.displayName ?? null);
+  const index = useMemo(() => (data && data !== 'error' ? numberIndex(data.classes) : null), [data]);
+  const collection = useMemo(() => (index && dex.data ? resolveCollection(dex.data.entries, index) : null), [index, dex.data]);
   const [homeKey, setHomeKey] = useState(0);
   const [rolling, setRolling] = useState(false);
   const [played, setPlayed] = useState<{ roll: ApiRollView; lifetimeEp: number } | null>(null);
@@ -125,8 +130,9 @@ function SignedInGame() {
     if (!rolled.current) return;
     setPlayed(rolled.current);
     void qc.invalidateQueries({ queryKey: ['leaderboard'] });
+    if (me) void qc.invalidateQueries({ queryKey: qk.dex(me.displayName) });
     void qc.invalidateQueries({ queryKey: qk.home });
-  }, [qc]);
+  }, [qc, me]);
 
   if (data === 'error' || home.isError) return <LoadError />;
   if (!data || !h) return null;
@@ -135,10 +141,17 @@ function SignedInGame() {
   if (shown) {
     const view = viewFromServer(shown.roll, shown.lifetimeEp, data);
     const shareText = buildShareText(view.cls, view.meta, location.origin + shown.roll.permalink);
+    const dexNote = me && index && collection && (
+      <DexTag
+        times={timesCollected(collection, index, shown.roll.classId, shown.roll.rollNumber)}
+        classId={view.cls.id}
+        dexBase={`/u/${encodeURIComponent(me.displayName)}/dex`}
+      />
+    );
     return played ? (
-      <RevealResult view={view} shareText={shareText} onNewDay={reset} />
+      <RevealResult view={view} shareText={shareText} onNewDay={reset} dexNote={dexNote} />
     ) : (
-      <ResultScreen view={view} shareText={shareText} onNewDay={reset} />
+      <ResultScreen view={view} shareText={shareText} onNewDay={reset} dexNote={dexNote} />
     );
   }
   return (

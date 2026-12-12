@@ -174,6 +174,25 @@ describe.skipIf(!hasDb)('profiles & achievements', () => {
     expect(ach.body.progress.find((x) => x.definitionId === 'roller')).toMatchObject({ best: 23 });
   });
 
+  it('serves the dex: one entry per class with every roll number', async () => {
+    const u = await makeUser(t.db, { displayName: 'Beaver' });
+    await rollClass(u.id, '8.01', 1, '2026-12-01');
+    await rollClass(u.id, '18.01', 2, '2026-12-02');
+    await rollClass(u.id, '8.01', 3, '2026-12-03');
+
+    const dex = await get<T.DexResponse>('/api/users/beaver/dex');
+    expect(dex.status).toBe(200);
+    expect(dex.body.user.displayName).toBe('Beaver');
+    expect(dex.body.entries).toEqual([
+      { classId: '8.01', rollNumbers: [1, 3], firstCollectedAt: '2026-12-01T15:00:00.000Z' },
+      { classId: '18.01', rollNumbers: [2], firstCollectedAt: '2026-12-02T15:00:00.000Z' },
+    ]);
+    expect((await get('/api/users/nobody/dex')).status).toBe(404);
+
+    const other = await makeUser(t.db, { displayName: 'Empty' });
+    expect((await get<T.DexResponse>(`/api/users/${other.displayName}/dex`)).body.entries).toEqual([]);
+  });
+
   it('favorite badges must be earned; self routes need a user', async () => {
     const u = await makeUser(t.db);
     await rollClass(u.id, '18.01', 1, '2026-12-01');
@@ -193,7 +212,10 @@ describe.skipIf(!hasDb)('profiles & achievements', () => {
       a.request('/user/favorite-badges', { method: 'PUT', body: JSON.stringify({ badgeIds }), headers: { 'content-type': 'application/json' } });
 
     expect((await signedIn(null).request('/user/badges')).status).toBe(401);
+    expect((await signedIn(null).request('/user/dex')).status).toBe(401);
     const a = signedIn(u);
+    const mine = (await (await a.request('/user/dex')).json()) as T.DexResponse;
+    expect(mine.entries.map((e) => e.classId)).toEqual(['18.01']);
     expect((await put(a, ['LEGEND', 'DEPT_18'])).status).toBe(200);
     const [row] = await t.db.select().from(s.users).where(eq(s.users.id, u.id));
     expect(row!.favoriteBadges).toEqual(['LEGEND', 'DEPT_18']);
