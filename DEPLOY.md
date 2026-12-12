@@ -21,7 +21,7 @@ The `mitdle` entry lists itself under `expose`, which makes the site public. Wit
 2. **Forgejo.** Log in with `podman login forgejo.mit.edu` (a Forgejo access token with package write access). Push once (step 4) so the `mitdle` package exists. If the package is private, create a read-only token and run `login` in the Hyades console so Hyades can pull it.
 3. **Secrets.** `cp deploy/env.hyades.example .env.hyades` (gitignored), then fill it in. `npm run secrets` prints every random value. Set `SMTP_URL` and `MAIL_FROM` to a real mail provider, since sign-in is by magic link (Resend setup is under Custom domain below). Keep `EMAIL_HASH_SECRET` forever; rotating it orphans every account.
 4. **First push.** `npm run deploy` (no update token yet, so it only builds and pushes).
-5. **Define the microVMs.** `npm run hyades:config` prints both entries, secrets filled in. In the Hyades console, run `edit` and paste them into the top-level object, next to any microVMs you already have (castlefall). Compare the shape with castlefall's entry and adjust if your config file looks different.
+5. **Define the microVMs.** `npm run hyades:config` prints both entries, secrets filled in. In the Hyades console, run `edit` and paste them into the top-level object, next to any microVMs you already have (castlefall). Every entry needs both `expose` (list for a public site) and `exposeports` (usually empty), like castlefall's; Hyades' `edit` crashes with `KeyError: 'exposeports'` if one is missing.
 6. **Start.** `start mitdle-db`, then `start mitdle`. Watch `logs mitdle` for `migrations: up to date` and `MITdle listening on :8080`.
 7. **Update token.** Run `updtoken` and put the value in `.env.hyades` as `HYADES_UPDATE_TOKEN=...`.
 

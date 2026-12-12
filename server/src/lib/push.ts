@@ -1,7 +1,8 @@
 // Web Push delivery for the worker's notify.push job (§7.5). VAPID keys come from env;
 // without them push is a no-op. Subscriptions that answer 404/410 are deleted.
 import { eq, inArray } from 'drizzle-orm';
-import webpush, { WebPushError } from 'web-push';
+// web-push 4 is ESM with named exports only: a default import crashes the bundled worker.
+import { sendNotification, WebPushError } from 'web-push';
 import type { DB } from '../db/client';
 import { env } from '../env';
 import { notifications, pushSubscriptions, users } from '../db/schema';
@@ -19,7 +20,7 @@ export type PushSender = (target: PushTarget, payload: PushPayload) => Promise<n
 export const vapidConfigured = () => !!(env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY);
 
 export const webPushSender: PushSender = async (target, payload) => {
-  const res = await webpush.sendNotification(target, JSON.stringify(payload), {
+  const res = await sendNotification(target, JSON.stringify(payload), {
     vapidDetails: { subject: env.VAPID_SUBJECT, publicKey: env.VAPID_PUBLIC_KEY, privateKey: env.VAPID_PRIVATE_KEY },
     TTL: 24 * 3600,
     urgency: 'normal',
