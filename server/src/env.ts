@@ -21,6 +21,12 @@ const schema = z.object({
   IP_HASH_SECRET: z.string().optional(),
   ROLL_CLAIM_SECRET: z.string().optional(),
 
+  /**
+   * Shared secret between the Cloudflare Worker on the custom domain and the app
+   * (server/src/lib/proxy.ts). Unset: no Worker in front, nothing changes.
+   */
+  PROXY_SECRET: z.string().min(16).optional().or(z.literal('').transform(() => undefined)),
+
   SMTP_URL: z.string().default('smtp://localhost:1025'),
   MAIL_FROM: z.string().default('MITdle <noreply@localhost>'),
 

@@ -27,6 +27,12 @@ describe('env', () => {
     expect(e.GUEST_ROLL_CLAIMING_ENABLED).toBe(true);
   });
 
+  it('treats an empty PROXY_SECRET as unset and rejects a short one', () => {
+    expect(parseEnv({ PROXY_SECRET: '' }).PROXY_SECRET).toBeUndefined();
+    expect(parseEnv({ PROXY_SECRET: 'p'.repeat(32) }).PROXY_SECRET).toBe('p'.repeat(32));
+    expect(() => parseEnv({ PROXY_SECRET: 'short' })).toThrow(/PROXY_SECRET/);
+  });
+
   it('rejects an unknown time zone', () => {
     expect(() => parseEnv({ DAILY_RESET_TZ: 'Mars/Olympus' })).toThrow(/time zone/);
   });

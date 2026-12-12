@@ -1,0 +1,21 @@
+# Cloudflare Worker that serves mitdle.com from Hyades. Deploy from this folder:
+#   npx wrangler login
+#   npx wrangler secret put PROXY_SECRET   # same value as PROXY_SECRET in .env.hyades
+#   npx wrangler deploy
+# `custom_domain = true` makes Cloudflare create the DNS records and the certificate.
+name = "mitdle-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "mitdle.com", custom_domain = true },
+  { pattern = "www.mitdle.com", custom_domain = true },
+]
+
+[vars]
+ORIGIN = "https://mitdle.sipb.cloud"
+CANONICAL_HOST = "mitdle.com"
+
+[observability]
+enabled = true
