@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Trophy } from 'lucide-react';
-import { BadgeChips, HeartCount, MiniNumberCard, fmtInt } from '../components';
+import { BadgeChips, HeartPill, MiniNumberCard, fmtInt } from '../components';
 import { loadData, type GameData } from '../game';
 import { useLeaderboard, useSession } from '../api';
 import type { LeaderboardEntry, LeaderboardPeriod, LeaderboardScope } from '../api';
@@ -85,9 +85,7 @@ function Row({ e, period, isMe, meta }: { e: LeaderboardEntry; period: Leaderboa
           {period === 'badges' ? `${fmtInt(e.value)} ${e.value === 1 ? 'badge' : 'badges'}` : `${fmtInt(e.value)} EP`}
         </span>
         {period === 'today' && e.roll && (
-          <Link to={e.roll.permalink} aria-label="Open roll">
-            <HeartCount count={e.roll.heartCount} hearted={e.roll.hasHearted} />
-          </Link>
+          <HeartPill rollId={e.roll.id} count={e.roll.heartCount} hearted={e.roll.hasHearted} />
         )}
       </div>
     </li>

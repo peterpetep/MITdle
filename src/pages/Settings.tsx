@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Copy } from 'lucide-react';
 import { ApiError, useChangeEmail, useDeleteAccount, useMe, useSession, useSignOut, useUpdateProfile } from '../api';
+import { PushToggle } from '../components/PushToggle';
 import { DisplayNameField } from '../components/DisplayNameField';
 import { openSignIn } from './SignIn';
 
@@ -220,7 +221,9 @@ export default function Settings() {
           </Section>
           <NameSection current={me.displayName} />
           <EmailSection />
-          {/* Push notifications: agent C adds its toggle here (§7.5). */}
+          <Section title="Notifications">
+            <PushToggle pushEnabled={me.pushEnabled} />
+          </Section>
           <ThemeSection />
           <Section title="Sign out">
             <button

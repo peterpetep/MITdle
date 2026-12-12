@@ -14,7 +14,8 @@ export const api = {
     session: () => apiFetch<T.SessionResponse>('/api/auth/session'),
     start: (body: T.AuthStartRequest) => apiFetch<T.OkResponse>('/api/auth', { body }),
     hashSignIn: (body: T.HashSignInRequest) => apiFetch<T.AuthCompleteResponse>('/api/auth/hash-sign-in', { body }),
-    signOut: () => apiFetch<T.OkResponse>('/api/auth', { method: 'DELETE' }),
+    /** Pass this device's push endpoint so the server drops it with the session. */
+    signOut: (body: { endpoint?: string } = {}) => apiFetch<T.OkResponse>('/api/auth', { method: 'DELETE', body }),
   },
   user: {
     me: () => apiFetch<T.MeResponse>('/api/user/me'),

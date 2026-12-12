@@ -11,7 +11,7 @@ import Welcome from './pages/Welcome';
 import Settings from './pages/Settings';
 import { profileRoutes } from './pages/profile/routes';
 import { HeaderAccount } from './components/HeaderAccount';
-import { PreviewRoute, previewId, IntroModal, SocialNav } from './components';
+import { PreviewRoute, previewId, IntroModal, SocialBell, SocialNav } from './components';
 import { ApiProvider, apiEnabled } from './api';
 
 // Server-mode pages load on demand, so the static (Pages) bundle stays as it was.
@@ -49,6 +49,7 @@ function Header() {
         <a href={REPO_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-prose">
           <GithubMark className="size-5" />
         </a>
+        <SocialBell />
         {apiEnabled && <HeaderAccount />}
       </nav>
     </header>
