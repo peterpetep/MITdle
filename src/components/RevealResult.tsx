@@ -1,12 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { BadgeMeta, RollView } from '../shared/types';
-import { ROLL_REVEAL_TIMING as T, badgeRevealTimes, prefersReducedMotion, type RollRevealTiming } from '../game/timing';
+import { ROLL_REVEAL_TIMING as T, badgeRevealTimes, prefersReducedMotion } from '../game/timing';
 import { ResultScreen, type RevealState } from './ResultScreen';
 import { useCountUp } from './useCountUp';
 import { revealTimeout } from '../game/revealClock';
-
-/** RNGdle's §6.3 badge curve, stretched so each badge gets its own beat. */
-const SLOW = { ...T, badgeRevealBase: 1100, badgeRevealMax: 2400 } as unknown as RollRevealTiming;
 
 export interface RevealResultProps {
   view: RollView;
@@ -41,7 +38,7 @@ export function RevealResult({ view, shareText, onNewDay, nextAction, lifetimeLa
   const timers = useRef<Array<() => void>>([]);
   const rootRef = useRef<HTMLDivElement>(null);
 
-  const ep = useCountUp(epTarget, T.epAnimateDuration + 200, { from: epTarget });
+  const ep = useCountUp(epTarget, T.epAnimateDuration, { from: epTarget });
   const lifetime = useCountUp(lifeTarget, T.epTickUpDuration, { from: lifeTarget });
 
   const scroller = () => rootRef.current?.closest('main') ?? null;
@@ -62,7 +59,7 @@ export function RevealResult({ view, shareText, onNewDay, nextAction, lifetimeLa
     const at = (ms: number, fn: () => void) => timers.current.push(revealTimeout(fn, ms));
     let t = T.badgeStartAfterNumber;
     at(t, () => setStage(1));
-    const times = badgeRevealTimes(ordered.length, SLOW);
+    const times = badgeRevealTimes(ordered.length) // RNGdle's §6.3 badge curve, unstretched;
     let running = 0;
     ordered.forEach((b, i) => {
       const when = t + times[i];
