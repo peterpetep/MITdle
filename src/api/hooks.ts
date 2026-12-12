@@ -4,6 +4,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tansta
 import type * as T from '../../server/src/types';
 import { LIMITS } from '../../server/src/types';
 import { api } from './endpoints';
+import { currentPushSubscription } from './push';
 import { apiEnabled } from './config';
 
 export const qk = {
@@ -106,7 +107,13 @@ export function useHeartMutation(rollId: string) {
 export function useSignOut() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: api.auth.signOut,
+    mutationFn: async () => {
+      // Stop pushes to this device: the server deletes the subscription with the session.
+      const sub = await currentPushSubscription().catch(() => null);
+      const r = await api.auth.signOut(sub ? { endpoint: sub.endpoint } : {});
+      await sub?.unsubscribe().catch(() => false);
+      return r;
+    },
     // Not qc.clear(): mounted observers (the header) would keep showing the old session.
     onSuccess: async () => {
       await qc.cancelQueries({ queryKey: qk.session });

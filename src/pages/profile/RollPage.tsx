@@ -1,32 +1,20 @@
 // /u/:name/roll/:n — a roll's permalink (§1 #17).
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Heart } from 'lucide-react';
-import { EpPill, NumberCard, TierPill } from '../../components';
+import { EpPill, HeartPill, NumberCard, TierPill } from '../../components';
 import { percentileText } from '../../components/format';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { api, qk, useRoll, useSession } from '../../api';
+import { useRoll } from '../../api';
 import { Loading, PageShell, QueryError, TitleTag, useGameData, userPath } from './shared';
 
 export default function RollPage() {
   const { name = '', n = '' } = useParams();
   const q = useRoll(name, Number(n));
-  const session = useSession();
-  const qc = useQueryClient();
-  const heart = useMutation({
-    mutationFn: (on: boolean) => (on ? api.activity.heart(q.data!.id) : api.activity.unheart(q.data!.id)),
-    onSuccess: (h) => {
-      qc.setQueryData(qk.roll(name, Number(n)), (old: typeof q.data) => old && { ...old, heartCount: h.count, hasHearted: h.hearted });
-      if (q.data) void qc.invalidateQueries({ queryKey: qk.activity(q.data.id) });
-    },
-  });
   const data = useGameData();
   const badgeById = useMemo(() => new Map((data?.meta.badges ?? []).map((b) => [b.id, b])), [data]);
 
   if (q.isPending) return <Loading />;
   if (q.isError) return <QueryError error={q.error} />;
   const r = q.data;
-  const signedIn = session.data?.status === 'signed_in';
   const scoring = new Set(r.scoring);
 
   return (
@@ -46,17 +34,7 @@ export default function RollPage() {
           <EpPill ep={r.ep} />
           <span className="type-meta font-semibold text-prose-2">{percentileText(r.pc, r.bp)}</span>
         </div>
-        <button
-          type="button"
-          disabled={!signedIn || heart.isPending}
-          onClick={() => heart.mutate(!r.hasHearted)}
-          aria-pressed={r.hasHearted}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-outline px-3 py-1 text-sm font-semibold text-prose-2 disabled:cursor-default"
-          title={signedIn ? undefined : 'Sign in to heart rolls'}
-        >
-          <Heart className={`size-4 transition-transform ${r.hasHearted ? 'scale-110 fill-red-500 text-red-500' : ''}`} />
-          {r.heartCount}
-        </button>
+        <HeartPill rollId={r.id} count={r.heartCount} hearted={r.hasHearted} size="md" className="mt-4" />
       </div>
 
       <div className="mt-8 flex flex-col gap-2">

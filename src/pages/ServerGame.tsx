@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import Home from './Home';
 import LocalGame from './LocalGame';
-import { HeartCount, ResultScreen, RevealResult, RollSummaryCard } from '../components';
+import { HeartPill, ResultScreen, RevealResult, RollSummaryCard } from '../components';
 import {
   buildShareText,
   loadData,
@@ -77,7 +77,7 @@ export function TodayBestCard({ best, rollsToday, data }: { best: RollActivity |
           </Link>
         </>
       }
-      footer={<HeartCount count={best.heartCount} hearted={best.hasHearted} />}
+      footer={<HeartPill rollId={best.id} count={best.heartCount} hearted={best.hasHearted} />}
     />
   );
 }
