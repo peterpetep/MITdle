@@ -12,7 +12,6 @@ export * from './Countdown';
 export * from './ResultScreen';
 export * from './PreviewRoute';
 export * from './format';
-export * from './IntroModal';
 export * from './RevealResult';
 export * from './useCountUp';
 export * from './HoldToSpeed';
