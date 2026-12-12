@@ -9,6 +9,7 @@ import SignIn, { SignInDialogHost, rememberInvite } from './pages/SignIn';
 import AuthCallback from './pages/AuthCallback';
 import Welcome from './pages/Welcome';
 import Settings from './pages/Settings';
+import { profileRoutes } from './pages/profile/routes';
 import { HeaderAccount } from './components/HeaderAccount';
 import { PreviewRoute, previewId, IntroModal, SocialNav } from './components';
 import { ApiProvider, apiEnabled } from './api';
@@ -86,6 +87,7 @@ export default function App() {
                     <Route path="/leaderboard" element={<Leaderboard />} />
                     <Route path="/feed" element={<Feed />} />
                     <Route path="/friends" element={<Friends />} />
+                    {profileRoutes}
                   </>
                 )}
               </Routes>

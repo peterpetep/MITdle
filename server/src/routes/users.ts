@@ -18,6 +18,7 @@ import { readQuery } from '../lib/errors';
 import { hit, RATE_LIMITS } from '../lib/rateLimit';
 import { relationships } from '../lib/social';
 import { toUserRef } from '../lib/views';
+import profiles from './profiles';
 import { LIMITS, type UserSearchResponse } from '../types';
 
 const routes = new Hono<AppEnv>();
@@ -64,5 +65,8 @@ routes.get('/users', requireUser, async (c) => {
   };
   return c.json(body);
 });
+
+// Agent D's profile routes (GET /users/:name/...).
+routes.route('/', profiles);
 
 export default routes;

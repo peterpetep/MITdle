@@ -14,12 +14,13 @@
     "report": "tsx scripts/report.ts",
     "dev:server": "tsx watch server/src/index.ts",
     "dev:worker": "tsx watch server/src/worker.ts",
-    "build:server": "esbuild server/src/index.ts server/src/worker.ts server/src/migrate.ts --bundle --platform=node --format=esm --target=node22 --packages=external --sourcemap --outdir=server/dist --log-level=warning",
+    "build:server": "esbuild server/src/index.ts server/src/worker.ts server/src/migrate.ts server/src/reconcile.ts --bundle --platform=node --format=esm --target=node22 --packages=external --sourcemap --outdir=server/dist --log-level=warning",
     "start": "node server/dist/index.js",
     "typecheck:server": "tsc -p server/tsconfig.json",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx server/src/migrate.ts",
     "db:studio": "drizzle-kit studio",
+    "reconcile": "tsx server/src/reconcile.ts",
     "secrets": "tsx scripts/secrets.ts"
   },
   "dependencies": {

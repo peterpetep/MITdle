@@ -33,6 +33,7 @@ import {
 } from '../auth/account';
 import { applyShowcase } from '../achievements/showcase';
 import { emailSchema, limitMagicLinkSends } from './auth';
+import showcase from './userShowcase';
 import type { DisplayNameCheckResponse, MeResponse, OkResponse } from '../types';
 
 const routes = new Hono<AppEnv>();
@@ -179,5 +180,8 @@ routes.delete('/user', requireUser, async (c) => {
   c.set('session', null);
   return c.json<OkResponse>({ ok: true });
 });
+
+// Agent D's badge/achievement/favorites routes.
+routes.route('/', showcase);
 
 export default routes;
