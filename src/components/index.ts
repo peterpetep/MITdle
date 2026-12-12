@@ -21,3 +21,4 @@ export * from './HeartPill';
 export * from './Bell';
 export * from './PushToggle';
 export * from './SocialNav';
+export * from './DexTag';

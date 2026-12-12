@@ -11,6 +11,7 @@ export interface RevealResultProps {
   onNewDay?: () => void;
   nextAction?: ReactNode;
   lifetimeLabel?: string;
+  dexNote?: ReactNode;
 }
 
 /**
@@ -19,7 +20,7 @@ export interface RevealResultProps {
  * with a glow → tier/percentile/rank → lifetime EP ticks up → share + countdown.
  * Tap anywhere to skip to the end.
  */
-export function RevealResult({ view, shareText, onNewDay, nextAction, lifetimeLabel }: RevealResultProps) {
+export function RevealResult({ view, shareText, onNewDay, nextAction, lifetimeLabel, dexNote }: RevealResultProps) {
   const { cls, meta, lifetimeEp } = view;
   const ordered = useMemo(() => {
     const byId = new Map(meta.badges.map((b) => [b.id, b]));
@@ -106,6 +107,7 @@ export function RevealResult({ view, shareText, onNewDay, nextAction, lifetimeLa
         onNewDay={onNewDay}
         nextAction={nextAction}
         lifetimeLabel={lifetimeLabel}
+        dexNote={dexNote}
         reveal={{ stage, badgesShown: shown, ep, lifetime, floats }}
       />
     </div>
