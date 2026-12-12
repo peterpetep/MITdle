@@ -70,7 +70,7 @@ export default function Privacy() {
         <li>Used and expired sign-in links are deleted hourly. Notifications are deleted after 90 days.</li>
         <li>Sign-in emails go through our email provider, which sees the address only to deliver the message.</li>
         <li>
-          Your browser's local storage keeps a few preferences (theme, whether you've seen the intro) and, if you play
+          Your browser's local storage keeps a few preferences (such as your theme) and, if you play
           without an account, your guest rolls. That data never leaves your device.
         </li>
       </List>

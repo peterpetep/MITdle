@@ -11,7 +11,7 @@ import Welcome from './pages/Welcome';
 import Settings from './pages/Settings';
 import { profileRoutes } from './pages/profile/routes';
 import { HeaderAccount } from './components/HeaderAccount';
-import { PreviewRoute, previewId, IntroModal, SocialBell, SocialNav } from './components';
+import { PreviewRoute, previewId, SocialBell, SocialNav } from './components';
 import { ApiProvider, apiEnabled } from './api';
 
 // Server-mode pages load on demand, so the static (Pages) bundle stays as it was.
@@ -95,7 +95,6 @@ export default function App() {
             </Suspense>
           </main>
         </div>
-        <IntroModal />
         {apiEnabled && <SignInDialogHost />}
         <Toaster position="bottom-center" />
       </Router>
