@@ -33,11 +33,8 @@ function storedInvite(): string | undefined {
   }
 }
 
-/**
- * Extra fields for POST /api/auth. Agent B's guest-claim helper plugs in here once it
- * lands (`guestClaim` when config.guestRollClaimingEnabled).
- */
-function extraFields(): { inviteCode?: string; guestClaim?: string } {
+/** Extra fields for POST /api/auth. Guest rolls are never sent: they don't carry over. */
+function extraFields(): { inviteCode?: string } {
   return { inviteCode: storedInvite() };
 }
 
