@@ -8,6 +8,7 @@ import { magicLinks, notifications, sessions } from './db/schema';
 import { loadGameData } from './game/classes';
 import { processUser } from './achievements/process';
 import { getBoss, JOBS, stopBoss, type JobName, type JobPayloads } from './lib/jobs';
+import { sendNotificationPush } from './lib/push';
 
 type Handler<N extends JobName> = (data: JobPayloads[N], job: Job<JobPayloads[N]>) => Promise<void>;
 
@@ -24,7 +25,11 @@ export const handlers: { [N in JobName]: Handler<N> } = {
   'achievements.reconcile': async ({ userId }) => {
     await processUser(getDb(), userId, { reconcile: true });
   },
-  'notify.push': async () => {},
+  'notify.push': async ({ notificationId }) => {
+    const r = await sendNotificationPush(getDb(), notificationId);
+    // Transient push-service errors: throw so pg-boss retries (dead endpoints are already pruned).
+    if (r.failed > 0 && r.sent === 0) throw new Error(`push failed for ${r.failed} subscription(s)`);
+  },
 
   'totals.refresh': async () => {
     await getDb().execute(sql`
