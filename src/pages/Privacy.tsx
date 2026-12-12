@@ -92,11 +92,7 @@ export default function Privacy() {
       </List>
 
       <p className="type-meta mt-8 text-prose-3">
-        Questions? Open an issue on{' '}
-        <a className="underline" href="https://github.com/peterpetep/MITdle" target="_blank" rel="noreferrer">
-          GitHub
-        </a>
-        . Not affiliated with RNGdle or MIT.
+        Not affiliated with RNGdle or MIT.
       </p>
     </div>
   );
